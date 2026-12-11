@@ -23,6 +23,7 @@ import com.engmate.app.core.ui.theme.screenPadding
 import com.engmate.app.feature.notebook.domain.NotebookRules
 import com.engmate.app.feature.notebook.domain.WordExample
 import com.engmate.app.feature.pronunciation.presentation.PronunciationSheet
+import com.engmate.app.feature.dictionary.domain.LookupResult
 import com.engmate.app.feature.vocabulary.domain.Word
 
 @Composable
@@ -70,8 +71,14 @@ fun WordDetailScreen(viewModel: WordDetailViewModel, word: String, onBack: () ->
         when {
             state.loading -> LoadingState(Modifier.padding(padding).padding(screenPadding), rows = 3)
             w == null -> Box(Modifier.padding(padding)) {
-                EmptyState("Từ này chưa có trong máy", "Hãy tra lại từ khi có kết nối Internet.", icon = R.drawable.ic_wifi_off,
-                    action = { SecondaryButton("Quay lại", onBack) })
+                when (state.missing) {
+                    LookupResult.NotFound -> EmptyState("Không tìm thấy từ này", "Từ điển không có từ này. Hãy kiểm tra lại chính tả.",
+                        icon = R.drawable.ic_search, action = { SecondaryButton("Quay lại", onBack) })
+                    LookupResult.Offline -> EmptyState("Không có kết nối Internet", "Từ này chưa có trong máy. Hãy kết nối mạng rồi thử lại.",
+                        icon = R.drawable.ic_wifi_off, action = { RetryActions(viewModel::retry, onBack) })
+                    else -> EmptyState("Không tra được từ điển", "Từ điển trực tuyến đang lỗi. Hãy thử lại sau ít phút.",
+                        icon = R.drawable.ic_wifi_off, action = { RetryActions(viewModel::retry, onBack) })
+                }
             }
             else -> Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = screenPadding)
                 .padding(bottom = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
@@ -225,5 +232,14 @@ private fun EditSheetContent(sheet: SheetState, state: WordDetailState, viewMode
                 EditSheet.COLLOCATION -> viewModel.addCollocation(first); EditSheet.NOTE -> viewModel.saveNote(first); else -> Unit
             }
         }, loading = sheet.busy)
+    }
+}
+
+/** Thử lại + Quay lại under an offline or failed lookup. */
+@Composable
+private fun RetryActions(onRetry: () -> Unit, onBack: () -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        SecondaryButton("Quay lại", onBack)
+        PrimaryButton("Thử lại", onRetry)
     }
 }

@@ -23,6 +23,8 @@ data class WordDetailState(
     val handbooks: List<Handbook> = emptyList(),
     /** Ids of the handbooks that contain this word. */
     val savedIn: Set<Long> = emptySet(),
+    /** Why [word] is missing once the dictionary lookup has finished: not found, offline or failed. */
+    val missing: LookupResult? = null,
 ) {
     val customMeaning get() = note?.customMeaning
     val savedTitles get() = handbooks.filter { it.id in savedIn }.map { it.title }
@@ -43,18 +45,25 @@ class WordDetailViewModel @Inject constructor(
     private val dictionary: DictionaryRepository,
 ) : ViewModel() {
     private val key = MutableStateFlow<String?>(null)
+    /** Result of the dictionary lookup for [key]; null while it is still running. */
+    private val lookup = MutableStateFlow<LookupResult?>(null)
 
     /** Opening a word is when it gets saved on the device (search results are not saved). */
     fun open(word: String) {
         val k = WordKey.of(word)
         if (key.value == k) return
         key.value = k
+        fetch(k)
+    }
+
+    /** Tries the dictionary again after an offline or failed lookup. */
+    fun retry() { key.value?.let(::fetch) }
+
+    private fun fetch(k: String) {
+        lookup.value = null
         viewModelScope.launch {
-            when (dictionary.lookup(k, save = true)) {
-                LookupResult.Offline -> _message.value = "Không có kết nối Internet. Không mở được từ này."
-                LookupResult.Failed -> _message.value = "Không tra được từ điển trực tuyến. Hãy thử lại."
-                else -> Unit
-            }
+            val result = dictionary.lookup(k, save = true)
+            if (key.value == k) lookup.value = result
         }
     }
 
@@ -66,6 +75,8 @@ class WordDetailViewModel @Inject constructor(
                 handbooks.observeHandbooksContaining(user.uid, k)) { w, n, h, saved -> WordDetailState(false, w, n, h, saved) }
         }
     }.catch { emit(WordDetailState(loading = false)) }
+        // A word not on the device yet is being fetched: keep loading instead of flashing "missing".
+        .combine(lookup) { s, result -> if (s.word == null && result == null) s.copy(loading = true) else s.copy(missing = result) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WordDetailState())
 
     private val _sheet = MutableStateFlow<SheetState?>(null)

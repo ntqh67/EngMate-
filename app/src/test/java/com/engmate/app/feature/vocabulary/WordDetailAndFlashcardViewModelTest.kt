@@ -7,6 +7,8 @@ import com.engmate.app.core.database.EngMateDatabase
 import com.engmate.app.core.database.WordLearningStatus
 import com.engmate.app.feature.auth.domain.SessionUser
 import com.engmate.app.feature.auth.domain.UserSession
+import com.engmate.app.feature.dictionary.domain.DictionaryRepository
+import com.engmate.app.feature.dictionary.domain.LookupResult
 import com.engmate.app.feature.flashcard.data.RoomReviewRepository
 import com.engmate.app.feature.flashcard.presentation.review.FlashcardViewModel
 import com.engmate.app.feature.notebook.data.RoomHandbookRepository
@@ -92,6 +94,29 @@ class WordDetailAndFlashcardViewModelTest {
         vm.toggleHandbook(id)
         await({ vm.state.value.savedIn }) { it.isEmpty() }
         assertTrue(vm.state.value.savedIn.isEmpty())
+    }
+
+    @Test fun unsavedWordShowsLoadingUntilTheLookupEndsThenTheReason() = runTest(dispatcher) {
+        val gate = kotlinx.coroutines.CompletableDeferred<LookupResult>()
+        var calls = 0
+        val dictionary = object : DictionaryRepository {
+            override suspend fun lookup(raw: String, save: Boolean): LookupResult { calls++; return if (calls == 1) gate.await() else LookupResult.NotFound }
+        }
+        val vm = WordDetailViewModel(session, words, notes, handbooks, dictionary)
+        backgroundScope.launch { vm.state.collect {} }
+        vm.open("serendipity")
+        Thread.sleep(300) // the word is not on the device: the empty database answers first
+        assertTrue("no 'missing' flash while the lookup runs", vm.state.value.loading)
+        assertNull(vm.state.value.missing)
+
+        gate.complete(LookupResult.Offline)
+        val offline = await({ vm.state.value }) { !it.loading }
+        assertEquals(LookupResult.Offline, offline.missing)
+        assertNull(offline.word)
+
+        vm.retry()
+        assertEquals(LookupResult.NotFound, await({ vm.state.value.missing }) { it == LookupResult.NotFound })
+        assertEquals(2, calls)
     }
 
     @Test fun flashcardRoundRecordsSm2AndRestartsWithUnknownCards() = runTest(dispatcher) {
