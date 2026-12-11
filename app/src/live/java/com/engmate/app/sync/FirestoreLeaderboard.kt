@@ -16,6 +16,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
@@ -40,10 +41,22 @@ class FirestoreLeaderboard @Inject constructor(
 
     private fun entries(week: StudyWeek) = remote.firestore?.collection(COLLECTION)?.document(week.id)?.collection(ENTRIES)
 
-    /** The learner's entry for the current week, recomputed whenever their stats or name change. */
-    private fun mine(uid: String): Flow<Pair<StudyWeek, LeaderboardEntry>> =
-        combine(study.observeAllStats(uid), profiles.observe(uid).map { it?.displayName }) { stats, name ->
+    /**
+     * The current week, again when Monday comes. Checked at least hourly, since a sleeping phone can make one long
+     * delay end late.
+     */
+    private val weeks: Flow<StudyWeek> = flow {
+        while (true) {
             val week = StudyWeek.of(today())
+            emit(week)
+            val monday = week.end.plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            delay((monday - clock.millis()).coerceIn(1_000, 3_600_000))
+        }
+    }.distinctUntilChanged()
+
+    /** The learner's entry for the current week, recomputed whenever their stats, their name or the week change. */
+    private fun mine(uid: String): Flow<Pair<StudyWeek, LeaderboardEntry>> =
+        combine(study.observeAllStats(uid), profiles.observe(uid).map { it?.displayName }, weeks) { stats, name, week ->
             val xp = stats.filter { runCatching { LocalDate.parse(it.studyDate) }.getOrNull()?.let { d -> d in week.start..week.end } == true }
                 .sumOf { it.xpEarned }
             week to LeaderboardEntry(uid, name?.trim()?.takeIf { it.isNotEmpty() } ?: DEFAULT_NAME, xp)
@@ -57,7 +70,7 @@ class FirestoreLeaderboard @Inject constructor(
             session.user.map { it?.uid }.distinctUntilChanged().flatMapLatest { uid -> if (uid == null) emptyFlow() else mine(uid) }
                 .collect { (week, me) ->
                     if (me.xp == 0L) return@collect
-                    entries(week)?.document(me.uid)?.set(mapOf("name" to me.name.take(50), "xp" to me.xp, "updatedAt" to clock.millis()))
+                    entries(week)?.document(me.uid)?.set(mapOf("name" to me.name.take(50), "xp" to me.xp.coerceAtMost(MAX_XP), "updatedAt" to clock.millis()))
                         ?.addOnFailureListener { Log.w(FirestoreContent.TAG, "Leaderboard write failed", it) }
                 }
         }
@@ -81,5 +94,7 @@ class FirestoreLeaderboard @Inject constructor(
         const val COLLECTION = "leaderboard"
         const val ENTRIES = "entries"
         const val DEFAULT_NAME = "Người học"
+        /** The cap firestore.rules allows on an entry; more would make every later write fail. */
+        const val MAX_XP = 100_000L
     }
 }

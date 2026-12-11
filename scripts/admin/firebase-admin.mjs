@@ -7,7 +7,7 @@
 //   node firebase-admin.mjs <key.json> who <email>            show the account's claims
 //
 // Get the key in Firebase Console → Project settings → Service accounts → Generate new private key.
-// A user sees an admin change after signing in again.
+// A user sees an admin change the next time the app starts.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -31,7 +31,7 @@ async function claims(email, change) {
   if (change) {
     const next = change(current);
     await auth.setCustomUserClaims(user.uid, Object.keys(next).length ? next : null);
-    console.log(`${email}: admin=${next.admin === true}. Sign out and in again in the app to see it.`);
+    console.log(`${email}: admin=${next.admin === true}. Reopen the app to see it.`);
   } else {
     console.log(`${email} (${user.uid}) claims:`, current);
   }

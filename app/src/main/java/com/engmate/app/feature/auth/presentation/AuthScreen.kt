@@ -30,7 +30,11 @@ import kotlinx.coroutines.launch
     fun google() {
         vm.setBusy(true)
         scope.launch {
-            val token = try { requestGoogleIdToken(context) } catch (e: AuthFailure) { vm.showFailure(e.message ?: AuthFailure.UNKNOWN); return@launch }
+            // Any failure (also one Credential Manager does not document) ends in a message, never a crash or a stuck form.
+            val token = try { requestGoogleIdToken(context) }
+                catch (c: kotlinx.coroutines.CancellationException) { vm.setBusy(false); throw c }
+                catch (e: AuthFailure) { vm.showFailure(e.message ?: AuthFailure.UNKNOWN); return@launch }
+                catch (e: Exception) { vm.showFailure(AuthFailure.UNKNOWN); return@launch }
             vm.setBusy(false)
             vm.signInWithGoogle(token)
         }

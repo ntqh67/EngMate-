@@ -35,6 +35,6 @@ suspend fun requestGoogleIdToken(activityContext: Context): String {
         throw AuthFailure(AuthFailure.UNKNOWN, e)
     }
     if (credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL)
-        return GoogleIdTokenCredential.createFrom(credential.data).idToken
+        return try { GoogleIdTokenCredential.createFrom(credential.data).idToken } catch (e: Exception) { throw AuthFailure(AuthFailure.UNKNOWN, e) }
     throw AuthFailure(AuthFailure.UNKNOWN)
 }

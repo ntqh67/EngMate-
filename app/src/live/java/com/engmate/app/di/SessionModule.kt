@@ -70,10 +70,13 @@ class FirebaseUserSession(context: Context) : UserSession, AuthService {
 
     /** Reads the `admin` custom claim; [refresh] fetches a new token so a claim granted since the last sign-in shows up. */
     private fun readAdmin(user: FirebaseUser, refresh: Boolean) {
-        user.getIdToken(refresh).addOnSuccessListener { token ->
+        fun apply(token: com.google.firebase.auth.GetTokenResult) {
             val admin = token.claims["admin"] == true
             state.update { current -> if (current?.uid == user.uid && current.isAdmin != admin) current.copy(isAdmin = admin) else current }
         }
+        // Offline the refresh fails; the cached token still carries the role the admin had last time.
+        user.getIdToken(refresh).addOnSuccessListener(::apply)
+            .addOnFailureListener { if (refresh) user.getIdToken(false).addOnSuccessListener(::apply) }
     }
     override suspend fun signIn(email: String, password: String): Unit = mapped {
         val firebase = firebase()
