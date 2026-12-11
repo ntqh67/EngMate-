@@ -136,3 +136,20 @@ scan confirmed 340 total Firebase questions and published per-lesson counts of
 full-round coverage, answer shape, balanced option positions, existing-question
 preservation, conflict rejection and idempotent publishing. Earlier importers
 remain historical releases and refuse to overwrite newer versions.
+
+## Vietnamese lesson bodies (draft, not yet published)
+
+The 20 imported lessons kept Brehe's English chapter text, which the app shows as
+plain paragraphs. They are rewritten in Vietnamese in the card format the app
+parses (`Cấu trúc:`, `Cách dùng:`, `Dấu hiệu:`, `Lưu ý:` and `•` bullets), with
+translated examples and a source line. The adaptation keeps CC BY-SA 4.0.
+Titles, levels, summaries and questions are unchanged.
+
+- Editable authoring: `scripts/grammar/vietnamese-lesson-bodies.json`.
+- Publisher: `scripts/grammar/rewrite_lessons.py` (default: offline dry-run).
+- Export: `docs/grammar/vietnamese-lesson-bodies-firestore.json`.
+- Publish (admin, after team review): `python3 scripts/grammar/rewrite_lessons.py --execute --project engmate-572b6 --confirm-project engmate-572b6`.
+
+Publishing moves the 20 catalog and 20 lesson documents to contentVersion 5, so
+the app downloads the new body the next time a lesson is opened. The publisher
+refuses to overwrite any document that is not the exact version-4 copy.
