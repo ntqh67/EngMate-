@@ -15,6 +15,10 @@ abstract class StudyDao {
     abstract suspend fun getActivity(uid: String, id: String): LearningActivityEntity?
     @Query("SELECT * FROM learning_activity WHERE user_uid = :uid AND study_date BETWEEN :fromDate AND :toDate ORDER BY occurred_at DESC, activity_id")
     abstract fun observeActivities(uid: String, fromDate: String, toDate: String): Flow<List<LearningActivityEntity>>
+    /** Id of the grammar lesson studied last; pronunciation also logs GRAMMAR rows, with a non-numeric source. */
+    @Query("""SELECT CAST(source_id AS INTEGER) FROM learning_activity WHERE user_uid = :uid AND activity_type = 'GRAMMAR'
+              AND source_id <> '' AND source_id NOT GLOB '*[^0-9]*' ORDER BY occurred_at DESC LIMIT 1""")
+    abstract fun observeLastLessonId(uid: String): Flow<Long?>
     @Query("SELECT * FROM daily_study_stat WHERE user_uid = :uid AND study_date BETWEEN :fromDate AND :toDate ORDER BY study_date")
     abstract fun observeStats(uid: String, fromDate: String, toDate: String): Flow<List<DailyStudyStatEntity>>
     @Query("SELECT * FROM daily_study_stat WHERE user_uid = :uid ORDER BY study_date")

@@ -9,6 +9,12 @@ data class NotebookEntry(
     val word: com.engmate.app.feature.vocabulary.data.local.WordEntity,
 )
 
+/** A word note with its word, read in one batch for sync. */
+data class WordNoteWithWord(
+    @Embedded val note: WordNoteEntity,
+    @Relation(parentColumn = "word_id", entityColumn = "id") val word: com.engmate.app.feature.vocabulary.data.local.WordEntity?,
+)
+
 @Dao
 abstract class NotebookDao {
     @Insert abstract suspend fun add(entry: NotebookWordEntity): Long
@@ -26,8 +32,9 @@ abstract class NotebookDao {
     abstract suspend fun getWordNote(uid: String, wordId: Long): WordNoteEntity?
     @Query("SELECT * FROM word_notes WHERE user_uid = :uid AND word_id = :wordId")
     abstract fun observeWordNote(uid: String, wordId: Long): Flow<WordNoteEntity?>
+    @Transaction
     @Query("SELECT * FROM word_notes WHERE user_uid = :uid")
-    abstract fun observeAllWordNotes(uid: String): Flow<List<WordNoteEntity>>
+    abstract fun observeAllWordNotes(uid: String): Flow<List<WordNoteWithWord>>
     @Insert protected abstract suspend fun insertWordNote(note: WordNoteEntity): Long
     @Update protected abstract suspend fun updateWordNote(note: WordNoteEntity): Int
     @Transaction

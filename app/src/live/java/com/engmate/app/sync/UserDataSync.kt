@@ -122,22 +122,22 @@ class UserDataSync @Inject constructor(
 
         launch { mirror(col("notebook"), notebook.observe(uid).map { list -> list.associate { e ->
             key(e.word.word) to mapOf("word" to e.word.snap(), "note" to e.entry.note, "createdAt" to e.entry.createdAt) } }) }
-        launch { mirror(col("word_notes"), notebook.observeAllWordNotes(uid).map { list -> list.mapNotNull { n ->
-            vocabulary.getWord(n.wordId)?.let { w -> key(w.word) to mapOf("word" to w.snap(), "customMeaning" to n.customMeaning,
+        launch { mirror(col("word_notes"), notebook.observeAllWordNotes(uid).map { list -> list.mapNotNull { (n, word) ->
+            word?.let { w -> key(w.word) to mapOf("word" to w.snap(), "customMeaning" to n.customMeaning,
                 "customExamples" to n.customExamples, "customCollocations" to n.customCollocations, "customIdioms" to n.customIdioms,
                 "personalNote" to n.personalNote, "updatedAt" to n.updatedAt) } }.toMap() }) }
-        launch { mirror(col("word_progress"), flashcards.observeAllProgress(uid).map { list -> list.mapNotNull { p ->
-            vocabulary.getWord(p.wordId)?.let { w -> key(w.word) to mapOf("word" to w.snap(), "repetition" to p.repetition, "interval" to p.intervalDays,
+        launch { mirror(col("word_progress"), flashcards.observeAllProgress(uid).map { list -> list.mapNotNull { (p, word) ->
+            word?.let { w -> key(w.word) to mapOf("word" to w.snap(), "repetition" to p.repetition, "interval" to p.intervalDays,
                 "easeFactor" to p.easeFactor, "lastReviewedAt" to p.lastReviewedAt, "nextReviewAt" to p.nextReviewAt, "status" to p.status.name) } }.toMap() }) }
         if (FLASHCARDS in pullFailed) Log.w(FirestoreContent.TAG, "Flashcard pull failed: not uploading collections this session")
         else launch { mirror(col("flashcard_collections"), combine(flashcards.observeCollections(uid), flashcards.observeAllCards(uid)) { cols, cards ->
             cols.associate { c -> "c${c.createdAt ?: c.id}" to mapOf("title" to c.title, "description" to c.description, "createdAt" to c.createdAt,
                 "cards" to cards.filter { it.collectionId == c.id }.map { mapOf("word" to it.word, "meaning" to it.meaning, "example" to it.example, "phonetic" to it.phonetic) }) } },
             tombstones = true) }
-        launch { mirror(col("quiz_attempts"), attempts.observeEntities(uid).map { list -> list.associate { a ->
+        launch { mirror(col("quiz_attempts"), attempts.observeWithAllAnswers(uid).map { list -> list.associate { (a, answers) ->
             "a${a.completedAt}" to mapOf("topicId" to a.topicId, "lessonId" to a.lessonId, "isPlacement" to a.isPlacement, "correctCount" to a.correctCount,
                 "totalQuestions" to a.totalQuestions, "xpEarned" to a.xpEarned, "completedAt" to a.completedAt, "updatedAt" to a.updatedAt,
-                "answers" to attempts.answersFor(a.id).map { x -> mapOf("questionId" to x.questionId, "answerText" to x.answerText,
+                "answers" to answers.sortedBy { it.id }.map { x -> mapOf("questionId" to x.questionId, "answerText" to x.answerText,
                     "questionSnapshot" to x.questionSnapshot, "selectedOptionSnapshot" to x.selectedOptionSnapshot,
                     "explanationSnapshot" to x.explanationSnapshot, "isCorrect" to x.isCorrect) }) } }) }
         launch { mirror(col("learning_activity"), study.observeActivities(uid, "0000-01-01", "9999-12-31").map { list -> list.associate { a ->

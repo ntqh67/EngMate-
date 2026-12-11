@@ -20,12 +20,11 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import com.engmate.app.core.database.ActivityType
 import com.engmate.app.feature.flashcard.domain.ReviewRepository
 import com.engmate.app.feature.progress.data.local.DailyStudyStatEntity
-import com.engmate.app.feature.progress.data.local.LearningActivityEntity
 import com.engmate.app.feature.progress.data.local.StudyDao
 import com.engmate.app.feature.progress.presentation.calculateProgress
 import java.time.Clock
@@ -86,19 +85,17 @@ internal fun buildHomeState(
     lessons: List<GrammarLesson>,
     attempts: List<AttemptSummary>,
     stats: List<DailyStudyStatEntity>,
-    activities: List<LearningActivityEntity>,
+    lastLessonId: Long?,
     dueCount: Int?,
     today: LocalDate,
 ): HomeUiState {
     // Streak and XP use the same rules as the Tiến độ screen.
     val progress = calculateProgress(stats, 0, emptyList(), today)
     val todaySeconds = stats.firstOrNull { it.studyDate == today.toString() }?.studySeconds ?: 0
-    val lastLesson = activities.filter { it.activityType == ActivityType.GRAMMAR }
-        .sortedByDescending { it.occurredAt }
-        .firstNotNullOfOrNull { it.sourceId?.toLongOrNull() }
     return HomeUiState(profile = profile, lessons = lessons, attempts = attempts, signedIn = true,
         todayMinutes = (todaySeconds / 60).toInt(), streak = progress.streak, totalXp = progress.xp, dueCount = dueCount,
-        lastLessonId = lastLesson, hasActivity = activities.isNotEmpty() || stats.isNotEmpty())
+        // Every recorded activity also writes a daily stat, so stats alone tell whether anything was studied.
+        lastLessonId = lastLessonId, hasActivity = stats.isNotEmpty())
 }
 
 /** Moves [word] to the front of the recent list without duplicates, keeping at most 8. */
@@ -144,7 +141,7 @@ internal fun searchFlow(q: String, words: WordRepository, wordList: suspend () -
     val fixes = (spell.suggest(key) + list?.closeTo(key, MAX_SUGGESTIONS).orEmpty())
         .map(WordKey::of).filter { it != key && DictionaryRepository.canLookup(it) }.distinct().take(MAX_SUGGESTIONS)
     emit(SearchState(q, didYouMean = fixes, notice = if (fixes.isEmpty()) "Không tìm thấy “$key”." else null))
-}
+}.flowOn(Dispatchers.Default) // word-list sorting and typo matching scan thousands of words: keep them off the UI thread
 
 private const val MAX_SUGGESTIONS = 6
 
@@ -169,11 +166,11 @@ class HomeViewModel @Inject constructor(
             val core = combine(profiles.observe(uid), attempts.observeHistory(uid), grammar.observeLessons()) { p, a, l -> Triple(p, a, l) }
             // Progress inputs are optional: a failure hides their blocks instead of failing the whole screen.
             val stats = study.observeAllStats(uid).catch { emit(emptyList()) }
-            val activities = study.observeActivities(uid, "0000-01-01", "9999-12-31").catch { emit(emptyList()) }
+            val lastLesson = study.observeLastLessonId(uid).catch { emit(null) }
             val due = reviews.observeDueCount(uid).map<Int, Int?> { it }.catch { emit(null) }
-            combine(core, stats, activities, due) { (p, a, l), s, act, d ->
+            combine(core, stats, lastLesson, due) { (p, a, l), s, last, d ->
                 val today = LocalDate.now(clock.withZone(ZoneId.systemDefault()))
-                buildHomeState(p, l, a, s, act, d, today)
+                buildHomeState(p, l, a, s, last, d, today)
             }
         }
     }.catch { emit(HomeUiState(failed = true)) }

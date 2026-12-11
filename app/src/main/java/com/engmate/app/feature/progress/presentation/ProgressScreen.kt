@@ -56,7 +56,7 @@ fun ProgressSections(s: ProgressState, onRangeChange: (Int) -> Unit, onStudy: ()
             }
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 StatCard("${number(s.learned)} từ", "Đã thuộc", R.drawable.ic_check_circle, Modifier.weight(1f), tint = MaterialTheme.colorScheme.success)
-                StatCard("${number(s.due)} từ", if (s.due > 0) "Cần ôn · bấm để ôn" else "Cần ôn", R.drawable.ic_layers, Modifier.weight(1f),
+                StatCard("${number(s.due)} từ", if (s.due > 0) "Cần học · bấm để học" else "Cần học", R.drawable.ic_layers, Modifier.weight(1f),
                     onClick = if (s.due > 0) onReviewDue else null)
             }
             Row(Modifier.fillMaxWidth().padding(top = Spacing.l), verticalAlignment = Alignment.CenterVertically) {

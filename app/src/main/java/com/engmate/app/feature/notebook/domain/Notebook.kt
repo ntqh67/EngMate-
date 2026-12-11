@@ -4,7 +4,8 @@ import com.engmate.app.core.database.WordLearningStatus
 import kotlinx.coroutines.flow.Flow
 
 /** A user-created Vocab Handbook (table flashcard_collections). */
-data class Handbook(val id: Long, val title: String, val description: String?, val wordCount: Int, val knownCount: Int, val createdAt: Long?)
+data class Handbook(val id: Long, val title: String, val description: String?, val wordCount: Int, val knownCount: Int, val createdAt: Long?,
+                    /** Words to study now: new or due. */ val studyCount: Int = 0)
 
 /** One card of a handbook (table flashcards) with the word's live data. */
 data class HandbookEntry(
@@ -15,10 +16,17 @@ data class HandbookEntry(
     val meaningVi: String?,
     val customMeaning: String?,
     val status: WordLearningStatus,
+    /** Null while the word was never reviewed. */
+    val nextReviewAt: Long? = null,
 ) {
+    fun isToStudy(now: Long) = nextReviewAt == null || nextReviewAt <= now
     /** The user's own meaning wins, then the seed Vietnamese meaning, then the meaning saved on the card. */
     val displayMeaning get() = customMeaning ?: meaningVi ?: cardMeaning
 }
+
+/** The words a handbook round studies: new and due ones, or every word when none is waiting. */
+fun studyWords(entries: List<HandbookEntry>, now: Long): List<String> =
+    entries.filter { it.isToStudy(now) }.ifEmpty { entries }.map { it.word }
 
 data class WordExample(val en: String, val vi: String)
 
