@@ -75,6 +75,15 @@ class FirestoreContent @Inject constructor(@ApplicationContext internal val cont
             "updatedAt" to updatedAt, "deleted" to false))?.addOnFailureListener { log("put topic ${topic.id}", it) }
     }
 
+    /**
+     * Mark an admin topic changed after its questions changed, so learners' topic listeners fetch them again. Only an
+     * existing topic document is touched (update, not set): built-in topics have none and need none, since their quiz
+     * fetches the questions on opening.
+     */
+    fun touchTopic(id: Long, updatedAt: Long) {
+        topics()?.document(id.toString())?.update("updatedAt", updatedAt)
+    }
+
     fun deleteTopic(id: Long, questionIds: List<Long>, updatedAt: Long) {
         val db = firestore ?: return
         db.batch().apply {

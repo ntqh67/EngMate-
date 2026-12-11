@@ -8,6 +8,7 @@ import com.engmate.app.feature.quiz.data.RoomQuestionRepository
 import com.engmate.app.feature.quiz.data.local.QuestionDao
 import com.engmate.app.feature.quiz.domain.QuestionInput
 import com.engmate.app.feature.quiz.domain.QuestionRepository
+import java.time.Clock
 import javax.inject.Inject
 
 /**
@@ -40,18 +41,27 @@ class SyncedQuestionRepository @Inject constructor(
     private val local: RoomQuestionRepository,
     private val dao: QuestionDao,
     private val remote: FirestoreContent,
+    private val clock: Clock,
 ) : QuestionRepository by local {
     override suspend fun create(input: QuestionInput): Long = local.create(input).also { push(it) }
 
     override suspend fun update(id: Long, input: QuestionInput) {
+        val before = topicOf(id)
         local.update(id, input)
         push(id)
+        if (before != topicOf(id)) before?.let(::touch)
     }
 
     override suspend fun delete(id: Long) {
+        val topic = topicOf(id)
         local.delete(id)
         remote.deleteQuestion(id)
+        topic?.let(::touch)
     }
 
-    private suspend fun push(id: Long) = dao.get(id)?.let(remote::putQuestion)
+    private suspend fun topicOf(id: Long) = dao.get(id)?.question?.topicId
+
+    private suspend fun push(id: Long) = dao.get(id)?.let { remote.putQuestion(it); it.question.topicId?.let(::touch) }
+
+    private fun touch(topicId: Long) = remote.touchTopic(topicId, clock.millis())
 }

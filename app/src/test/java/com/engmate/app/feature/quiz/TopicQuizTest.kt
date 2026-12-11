@@ -12,6 +12,8 @@ import com.engmate.app.feature.quiz.data.RoomTopicQuestionPreparer
 import com.engmate.app.feature.quiz.domain.*
 import com.engmate.app.feature.quiz.presentation.topics.TopicQuizzesUiState
 import com.engmate.app.feature.quiz.presentation.topics.bestPercentByTopic
+import com.engmate.app.feature.quiz.presentation.topics.questionCountByTopic
+import com.engmate.app.feature.quiz.presentation.topics.quizTopics
 import com.engmate.app.feature.vocabulary.data.local.TopicEntity
 import java.time.Clock
 import java.time.Instant
@@ -68,6 +70,15 @@ class TopicQuizTest {
             TopicRef(3, "Du lịch", "A2", 8)), bestPercent = best)
         assertEquals(2, state.doneCount)
         assertEquals(listOf("A1", "A2", TopicQuizzesUiState.OTHER), state.groups.map { it.first })
+    }
+
+    @Test fun adminTopicWithoutWordsIsListedOnceItHasAFullQuiz() {
+        fun question(topic: Long?, lesson: Long? = null, placement: Boolean = false) =
+            Question(0, topic, lesson, placement, AnswerType.MULTIPLE_CHOICE, "q", null, emptyList(), null)
+        val counts = questionCountByTopic(List(10) { question(16) } + List(3) { question(17) } + question(null, lesson = 4) + question(null, placement = true))
+        assertEquals(mapOf(16L to 10, 17L to 3), counts)
+        val topics = listOf(TopicRef(1, "Gia đình", "A1", 30), TopicRef(16, "Full", "A2", 0), TopicRef(17, "Short", "A2", 0), TopicRef(18, "Empty", "B1", 0))
+        assertEquals(listOf(1L, 16L), quizTopics(topics, counts).map { it.id })
     }
 
     @Test fun preparerStoresQuestionsOnceAndLeavesAFullTopicAlone() = runBlocking {

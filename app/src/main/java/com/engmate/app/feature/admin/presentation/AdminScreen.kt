@@ -1,6 +1,7 @@
 package com.engmate.app.feature.admin.presentation
 
 import androidx.activity.compose.BackHandler
+import com.engmate.app.feature.quiz.presentation.quiz.QuizViewModel.Companion.QUIZ_SIZE
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -84,7 +85,9 @@ private fun TopicList(state: AdminUiState, vm: AdminViewModel) {
 
 @Composable
 private fun TopicRow(topic: TopicRef, questions: Int, onClick: () -> Unit) {
-    ListRow(topic.title, supporting = "${topic.wordCount} từ · $questions câu hỏi", onClick = onClick,
+    // A topic without words is quizzed from its own questions only, which takes a full quiz of them.
+    val hint = if (topic.wordCount == 0 && questions < QUIZ_SIZE) " · cần $QUIZ_SIZE câu để người học làm quiz" else ""
+    ListRow(topic.title, supporting = "${topic.wordCount} từ · $questions câu hỏi$hint", onClick = onClick,
         leading = { LevelChip(topic.level ?: "–", large = true) }, trailing = { RowChevron() })
 }
 

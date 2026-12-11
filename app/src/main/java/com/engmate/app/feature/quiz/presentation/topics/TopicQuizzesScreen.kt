@@ -41,7 +41,7 @@ fun TopicQuizzesScreen(viewModel: TopicQuizzesViewModel, onStart: (Long) -> Unit
                     SurfaceGroup {
                         topics.forEachIndexed { i, topic ->
                             if (i > 0) GroupDivider(72.dp)
-                            TopicRow(topic, state.bestPercent[topic.id]) { onStart(topic.id) }
+                            TopicRow(topic, state.bestPercent[topic.id], state.questionCount[topic.id] ?: 0) { onStart(topic.id) }
                         }
                     }
                 }
@@ -51,8 +51,8 @@ fun TopicQuizzesScreen(viewModel: TopicQuizzesViewModel, onStart: (Long) -> Unit
 }
 
 @Composable
-private fun TopicRow(topic: TopicRef, best: Int?, onClick: () -> Unit) {
-    ListRow(topic.title, supporting = "${topic.wordCount} từ", onClick = onClick,
+private fun TopicRow(topic: TopicRef, best: Int?, questions: Int, onClick: () -> Unit) {
+    ListRow(topic.title, supporting = if (topic.wordCount > 0) "${topic.wordCount} từ" else "$questions câu hỏi", onClick = onClick,
         leading = { topic.level?.let { LevelChip(it, large = true) } },
         trailing = {
             when {

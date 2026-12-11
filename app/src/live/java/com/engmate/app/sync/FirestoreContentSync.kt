@@ -103,6 +103,9 @@ class FirestoreContentSync @Inject constructor(
     }
 
     /** Applies admin topic edits. A topic whose questions are in someone's quiz history here is kept. */
+    /** updatedAt of each admin topic whose questions were fetched in this run. */
+    private val topicStamps = java.util.concurrent.ConcurrentHashMap<Long, Long>()
+
     private suspend fun applyTopics(snapshot: QuerySnapshot) {
         if (snapshot.metadata.isFromCache) return
         snapshot.documents.forEach { doc ->
@@ -133,6 +136,11 @@ class FirestoreContentSync @Inject constructor(
                 }
             }
             retired.remove(title)
+            // Fetch the topic's questions when the admin changed them (each change touches updatedAt), once per run
+            // otherwise: a topic made by an admin may have no words, so its quiz is only listed once they are here.
+            val stamp = doc.getLong("updatedAt") ?: 0L
+            if (topicStamps[id] != stamp) try { loadTopic(id); topicStamps[id] = stamp }
+                catch (c: kotlinx.coroutines.CancellationException) { throw c } catch (e: Exception) { FirestoreContent.log("topic $id questions", e) }
         }
     }
 
