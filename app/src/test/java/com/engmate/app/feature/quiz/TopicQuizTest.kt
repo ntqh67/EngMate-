@@ -95,6 +95,14 @@ class TopicQuizTest {
             val preparer = RoomTopicQuestionPreparer(lookup, questions, object : com.engmate.app.core.sync.ContentSync { override fun start() = Unit })
             assertEquals(12, preparer.prepare(topicId))
             assertEquals(12, questions.questionsForTopic(topicId).size)
+            // Built questions live in the negative range, so a shared question fetched under the next Room id
+            // (an admin's) is a new row and cannot replace one of them.
+            assertTrue(questions.questionsForTopic(topicId).all { it.id < 0 })
+            val shared = questions.create(QuestionInput(topicId = topicId, answerType = AnswerType.MULTIPLE_CHOICE, content = "Shared one",
+                options = listOf(OptionInput("a", true), OptionInput("b", false), OptionInput("c", false), OptionInput("d", false))))
+            assertTrue(shared > 0)
+            assertEquals(13, questions.questionsForTopic(topicId).size)
+            questions.delete(shared)
             assertEquals("a second call adds nothing", 0, preparer.prepare(topicId))
             // An admin removing a few questions from a full topic is respected.
             questions.questionsForTopic(topicId).take(2).forEach { questions.delete(it.id) }

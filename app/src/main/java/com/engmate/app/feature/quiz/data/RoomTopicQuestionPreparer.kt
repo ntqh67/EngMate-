@@ -29,7 +29,19 @@ class RoomTopicQuestionPreparer @Inject constructor(
         val existing = current.map { it.content.trim().lowercase() }.toSet()
         TopicQuizBuilder.build(topicId, topics.wordsOf(topicId))
             .filter { it.content.trim().lowercase() !in existing }
-            .onEach { questions.create(it) }
+            .onEach { questions.createLocal(it, localId(topicId, it.content)) }
             .size
+    }
+
+    companion object {
+        /**
+         * A stable negative id for a question built on this device. Shared (admin) questions keep Room's positive ids, so
+         * the two never meet; the topic is part of the key, as the same wording may be built for two topics.
+         */
+        fun localId(topicId: Long, content: String): Long {
+            val bytes = java.security.MessageDigest.getInstance("SHA-256").digest("topic-quiz:$topicId:${content.trim().lowercase()}".toByteArray())
+            val value = bytes.take(8).fold(0L) { acc, b -> (acc shl 8) or (b.toLong() and 0xFF) } and Long.MAX_VALUE
+            return -(value.coerceAtLeast(1))
+        }
     }
 }

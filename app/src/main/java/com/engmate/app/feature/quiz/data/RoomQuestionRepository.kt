@@ -26,11 +26,25 @@ class RoomQuestionRepository @Inject constructor(
     private fun QuestionInput.options() =
         options.mapIndexed { i, o -> QuestionOptionEntity(questionId = 0, content = o.content, isCorrect = o.isCorrect, orderIndex = i) }
 
-    override suspend fun create(input: QuestionInput): Long {
+    override suspend fun create(input: QuestionInput): Long = insert(input, 0)
+
+    /**
+     * Store a question only this device uses (never pushed to Firestore) under [id], a negative id outside the range
+     * of Room's own ids, so a shared question fetched later under its admin-given id cannot land on it.
+     */
+    suspend fun createLocal(input: QuestionInput, id: Long): Long {
+        require(id < 0) { "Local questions use negative ids" }
+        return insert(input, id)
+    }
+
+    private suspend fun insert(input: QuestionInput, id: Long): Long {
         val value = validate(input)
-        return dao.insertWithOptions(QuestionEntity(topicId = value.topicId, lessonId = value.lessonId, isPlacement = value.isPlacement,
+        val row = QuestionEntity(id = id, topicId = value.topicId, lessonId = value.lessonId, isPlacement = value.isPlacement,
             answerType = when (value.answerType) { AnswerType.MULTIPLE_CHOICE -> com.engmate.app.core.database.AnswerType.SINGLE_CHOICE; AnswerType.FILL_BLANK -> com.engmate.app.core.database.AnswerType.TEXT }, content = value.content, explanation = value.explanation.ifEmpty { null },
-            createdAt = clock.millis()), value.options())
+            createdAt = clock.millis())
+        if (id == 0L) return dao.insertWithOptions(row, value.options())
+        dao.upsertWithOptions(row, value.options())
+        return id
     }
 
     override suspend fun update(id: Long, input: QuestionInput) {

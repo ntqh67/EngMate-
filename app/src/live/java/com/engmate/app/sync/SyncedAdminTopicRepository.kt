@@ -7,7 +7,13 @@ import com.engmate.app.feature.vocabulary.data.local.VocabularyDao
 import java.time.Clock
 import javax.inject.Inject
 
-/** Admin topic edits: saved in Room with the same rules, then pushed to Firestore so learners' devices get them. */
+/**
+ * Admin topic edits: saved in Room with the same rules, then pushed to Firestore so learners' devices get them.
+ *
+ * Known limit: the Room id is the shared id (topics/{id}), as for grammar lessons and questions. That is safe with one
+ * admin device at a time, since learners never create topics; two admins creating topics on different devices at once
+ * could get the same id, and the later one would win.
+ */
 class SyncedAdminTopicRepository @Inject constructor(
     private val local: RoomAdminTopicRepository,
     private val dao: VocabularyDao,

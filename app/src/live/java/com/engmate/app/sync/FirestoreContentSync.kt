@@ -148,9 +148,13 @@ class FirestoreContentSync @Inject constructor(
         val db = remote.firestore ?: return
         val snapshot = db.collection(FirestoreContent.QUESTIONS).whereEqualTo("published", true).whereEqualTo("topicId", topicId).get().await()
         val remoteQuestions = snapshot.documents.mapNotNull { it.toQuestion() }
-        if (remoteQuestions.isEmpty() || topics.getTopic(topicId) == null) return
+        if (topics.getTopic(topicId) == null) return
         database.withTransaction {
             val localQuestions = questions.forTopic(topicId).associateBy { it.question.id }
+            // Shared questions have positive ids (questions built here from words are negative and stay). One the admin
+            // deleted is removed here too, unless the learner already answered it: their history keeps it.
+            val remoteIds = remoteQuestions.map { it.first.id }.toSet()
+            localQuestions.keys.filter { it > 0 && it !in remoteIds && !questions.isAnswered(it) }.forEach { questions.delete(it) }
             remoteQuestions.forEach { (question, options) ->
                 val old = localQuestions[question.id]
                 if (old != null && (old.sameAs(question, options) || questions.isAnswered(question.id))) return@forEach
