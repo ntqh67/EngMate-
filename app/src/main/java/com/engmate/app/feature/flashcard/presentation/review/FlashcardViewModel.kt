@@ -3,11 +3,13 @@ package com.engmate.app.feature.flashcard.presentation.review
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.engmate.app.feature.auth.domain.UserSession
+import com.engmate.app.feature.flashcard.domain.Grade
 import com.engmate.app.feature.flashcard.domain.ReviewRepository
-import com.engmate.app.feature.flashcard.domain.Sm2
+import com.engmate.app.feature.flashcard.domain.ReviewState
 import com.engmate.app.feature.notebook.domain.HandbookRepository
 import com.engmate.app.feature.notebook.domain.WordNote
 import com.engmate.app.feature.notebook.domain.WordNoteRepository
+import com.engmate.app.feature.notebook.domain.studyWords
 import com.engmate.app.feature.vocabulary.domain.Word
 import com.engmate.app.feature.vocabulary.domain.WordRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,7 +19,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
-/** One study round over a handbook. [known] holds this round's answers: true = Đã thuộc. */
+/** One study round over a handbook. [known] holds this round's answers: true = remembered (Khó, Vừa or Dễ). */
 data class Session(
     val handbookId: Long = 0,
     val title: String = "",
@@ -30,10 +32,13 @@ data class Session(
 ) {
     val current: String? get() = cards.getOrNull(index)
     val knownCount get() = known.count { it.value }
-    val unknown get() = cards.filter { known[it] != true }
+    /** Each word once; [cards] repeats a word answered Rất khó, which comes back at the end of the round. */
+    val words get() = cards.distinct()
+    val unknown get() = words.filter { known[it] != true }
 }
 
-data class FlashcardState(val session: Session = Session(), val word: Word? = null, val note: WordNote? = null)
+/** [review] is the card's SM-2 state before this answer; null while the word was never reviewed. */
+data class FlashcardState(val session: Session = Session(), val word: Word? = null, val note: WordNote? = null, val review: ReviewState? = null)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
@@ -47,22 +52,23 @@ class FlashcardViewModel @Inject constructor(
     private val round = MutableStateFlow(Session())
 
     // Word data is re-read only when the card changes, so flipping and answering stay instant.
-    private val cardData: Flow<Pair<Word?, WordNote?>> = round.map { it.current }.distinctUntilChanged().flatMapLatest { word ->
+    private val cardData: Flow<Triple<Word?, WordNote?, ReviewState?>> = round.map { it.current }.distinctUntilChanged().flatMapLatest { word ->
         val uid = session.user.value?.uid
-        if (word == null || uid == null) flowOf(null to null)
-        else combine(words.observe(word), notes.observe(uid, word)) { w, n -> w to n }
-    }.catch { emit(null to null) }
+        if (word == null || uid == null) flowOf(Triple(null, null, null))
+        // .take(1): the buttons show the schedule from before this answer, not the one just saved.
+        else combine(words.observe(word), notes.observe(uid, word), reviews.observe(uid, word).take(1)) { w, n, r -> Triple(w, n, r) }
+    }.catch { emit(Triple(null, null, null)) }
 
-    val state: StateFlow<FlashcardState> = combine(round, cardData) { s, (w, n) ->
+    val state: StateFlow<FlashcardState> = combine(round, cardData) { s, (w, n, r) ->
         // While the next card's data loads, never show the previous word on it.
-        if (w != null && w.word != s.current) FlashcardState(s) else FlashcardState(s, w, n)
+        if (w != null && w.word != s.current) FlashcardState(s) else FlashcardState(s, w, n, r)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FlashcardState())
 
     private val _message = MutableStateFlow<String?>(null)
     val message: StateFlow<String?> = _message.asStateFlow()
     fun messageShown() { _message.value = null }
 
-    /** Starts a round over the handbook; [only] limits it to some words ("Học lại thẻ chưa thuộc"). */
+    /** Starts a round over the handbook's new and due words (all of them when none is waiting); [only] limits it to some words ("Học lại thẻ chưa thuộc"). */
     fun start(handbookId: Long, only: List<String>? = null) {
         val uid = session.user.value?.uid ?: return
         if (handbookId == DUE && only == null) { startDue(); return }
@@ -70,7 +76,7 @@ class FlashcardViewModel @Inject constructor(
         round.value = Session(handbookId, loading = true)
         viewModelScope.launch {
             val title = if (handbookId == DUE) DUE_TITLE else handbooks.observeHandbooks(uid).first().firstOrNull { it.id == handbookId }?.title.orEmpty()
-            val cards = only ?: handbooks.observeEntries(uid, handbookId).first().map { it.word }
+            val cards = only ?: studyWords(handbooks.observeEntries(uid, handbookId).first(), System.currentTimeMillis())
             round.value = Session(handbookId, title, cards, loading = false, finished = cards.isEmpty())
         }
     }
@@ -92,15 +98,16 @@ class FlashcardViewModel @Inject constructor(
     fun next() = round.update { if (it.index + 1 >= it.cards.size) it.copy(finished = true) else it.copy(index = it.index + 1, flipped = false) }
     fun shuffle() = round.update { it.copy(cards = it.cards.shuffled(), index = 0, flipped = false) }
 
-    /** Records the answer in SM-2 ("Đã thuộc" → [Sm2.KNOWN]) and moves on. The round continues even if saving fails. */
-    fun mark(known: Boolean) {
+    /** Records the answer in SM-2 and moves on. The round continues even if saving fails. */
+    fun mark(grade: Grade) {
         val s = round.value
         val word = s.current ?: return
         val uid = session.user.value?.uid ?: return
-        round.value = s.copy(known = s.known + (word to known))
+        // Rất khó: like Again in the BlackBerry app, the card comes back at the end of this round ("<10 phút").
+        round.value = s.copy(known = s.known + (word to grade.remembered), cards = if (grade == Grade.VERY_HARD) s.cards + word else s.cards)
         next()
         viewModelScope.launch {
-            try { reviews.review(uid, word, if (known) Sm2.KNOWN else Sm2.NOT_KNOWN) }
+            try { reviews.review(uid, word, grade.quality) }
             catch (e: CancellationException) { throw e }
             catch (_: Exception) { _message.value = "Không lưu được tiến độ của “$word”." }
         }
@@ -108,7 +115,7 @@ class FlashcardViewModel @Inject constructor(
 
     fun restart(onlyUnknown: Boolean) {
         val s = round.value
-        start(s.handbookId, if (onlyUnknown) s.unknown else s.cards)
+        start(s.handbookId, if (onlyUnknown) s.unknown else s.words)
     }
 
     companion object {

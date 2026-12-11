@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.engmate.app.feature.auth.domain.UserSession
 import com.engmate.app.feature.progress.data.local.StudyDao
-import com.engmate.app.feature.flashcard.data.local.FlashcardDao
+import com.engmate.app.feature.flashcard.domain.ReviewRepository
 import com.engmate.app.feature.quiz.data.local.QuizDao
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Clock
@@ -31,7 +31,7 @@ data class ProgressState(val learned: Long = 0, val due: Int = 0, val streak: In
 }
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
-class ProgressViewModel @Inject constructor(session: UserSession, study: StudyDao, flashcards: FlashcardDao, quiz: QuizDao, clock: Clock,
+class ProgressViewModel @Inject constructor(session: UserSession, study: StudyDao, reviews: ReviewRepository, quiz: QuizDao, clock: Clock,
     profiles: ProfileRepository) : ViewModel() {
     private val range = MutableStateFlow(7)
     /** Shows the last 7 or 30 days on the chart. */
@@ -41,8 +41,9 @@ class ProgressViewModel @Inject constructor(session: UserSession, study: StudyDa
         if (user == null) flowOf(ProgressState(loading = false)) else {
             val today = LocalDate.now(clock.withZone(java.time.ZoneId.systemDefault()))
             val goal = profiles.observe(user.uid).map { it?.dailyGoalMinutes }.catch { emit(null) }
-            combine(study.observeAllStats(user.uid), flashcards.observeDue(user.uid, clock.millis()), quiz.observeAttempts(user.uid), goal) { stats, due, attempts, g ->
-                calculateProgress(stats, due.size, attempts, today).copy(goalMinutes = g)
+            // Same count as Home: due reviews plus new handbook words.
+            combine(study.observeAllStats(user.uid), reviews.observeDueCount(user.uid), quiz.observeAttempts(user.uid), goal) { stats, due, attempts, g ->
+                calculateProgress(stats, due, attempts, today).copy(goalMinutes = g)
             }.catch { emit(ProgressState(loading = false, error = true)) }
         }
     }

@@ -178,12 +178,12 @@ private fun DoNow(state: HomeUiState, actions: HomeActions) {
         if (due != null) InfoCard(Modifier.weight(1f).fillMaxHeight(), onClick = if (due > 0) actions.onReviewDue else actions.onOpenNotebook) {
             Icon(painterResource(R.drawable.ic_layers), null, tint = MaterialTheme.colorScheme.secondary)
             if (due > 0) {
-                Text("$due từ cần ôn", style = MaterialTheme.typography.titleMedium)
-                Text("Đến hạn hôm nay", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("$due từ cần học", style = MaterialTheme.typography.titleMedium)
+                Text("Từ đến hạn và từ mới hôm nay", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.weight(1f))
-                Text("Ôn ngay", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text("Học ngay", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             } else {
-                Text("Không có từ đến hạn", style = MaterialTheme.typography.titleMedium)
+                Text("Không có từ cần học", style = MaterialTheme.typography.titleMedium)
                 Text("Thêm từ vào Sổ tay để ôn theo lịch", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.weight(1f))
                 Text("Mở Sổ tay", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)

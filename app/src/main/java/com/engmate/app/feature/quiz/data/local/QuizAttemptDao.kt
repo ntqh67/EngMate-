@@ -19,8 +19,10 @@ interface QuizAttemptDao {
     @Query("SELECT * FROM quiz_attempts WHERE user_id = :uid ORDER BY completed_at")
     fun observeEntities(uid: String): Flow<List<QuizAttemptEntity>>
 
-    @Query("SELECT * FROM attempt_answers WHERE attempt_id = :attemptId ORDER BY id")
-    suspend fun answersFor(attemptId: Long): List<AttemptAnswerEntity>
+    /** Every attempt with its answers in one batch, for sync. */
+    @Transaction
+    @Query("SELECT * FROM quiz_attempts WHERE user_id = :uid ORDER BY completed_at")
+    fun observeWithAllAnswers(uid: String): Flow<List<AttemptWithAnswers>>
 
     @Insert suspend fun insertAttempt(attempt: QuizAttemptEntity): Long
     @Insert suspend fun insertAnswers(answers: List<AttemptAnswerEntity>)

@@ -1,13 +1,11 @@
 package com.engmate.app.feature.home
 
-import com.engmate.app.core.database.ActivityType
 import com.engmate.app.feature.grammar.domain.GrammarLesson
 import com.engmate.app.feature.home.presentation.HomeUiState
 import com.engmate.app.feature.home.presentation.buildHomeState
 import com.engmate.app.feature.home.presentation.recentAfterOpen
 import com.engmate.app.feature.profile.domain.UserProfile
 import com.engmate.app.feature.progress.data.local.DailyStudyStatEntity
-import com.engmate.app.feature.progress.data.local.LearningActivityEntity
 import com.engmate.app.feature.quiz.domain.AttemptSummary
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
@@ -24,7 +22,6 @@ class HomeStateTest {
         AttemptSummary(id, title, false, correct, total, correct * 10, at, lessonId = lessonId)
     private fun profile(level: String = "A1", goal: Int = 15) = UserProfile("u", "u@x.vn", "Eastern", null, level, goal, 0, 0)
     private fun stat(date: LocalDate, seconds: Long = 0, xp: Long = 0) = DailyStudyStatEntity("u", date.toString(), xpEarned = xp, studySeconds = seconds)
-    private fun grammar(lessonId: String?, at: Long) = LearningActivityEntity("a$at", "u", ActivityType.GRAMMAR, lessonId, 5, 120, at, today.toString())
 
     @Test fun `next lesson matches practised lessons by id, not by title`() {
         // Two lessons share a title; practising lesson 1 must not hide lesson 2.
@@ -34,7 +31,7 @@ class HomeStateTest {
 
     @Test fun `continue lesson is the last opened lesson, else the next one`() {
         val lessons = listOf(lesson(1, "A"), lesson(2, "B"), lesson(3, "C"))
-        val state = buildHomeState(profile(), lessons, emptyList(), emptyList(), listOf(grammar("3", 10), grammar("2", 20), grammar("pronunciation", 30)), 0, today)
+        val state = buildHomeState(profile(), lessons, emptyList(), emptyList(), 2, 0, today)
         assertEquals(2L, state.continueLesson?.id)
         assertEquals(1L, state.copy(lastLessonId = 99).continueLesson?.id)
     }
@@ -47,7 +44,7 @@ class HomeStateTest {
 
     @Test fun `today minutes, streak and xp come from daily stats`() {
         val stats = listOf(stat(today, seconds = 600, xp = 40), stat(today.minusDays(1), seconds = 60, xp = 10), stat(today.minusDays(3), xp = 5))
-        val state = buildHomeState(profile(goal = 15), emptyList(), emptyList(), stats, emptyList(), 4, today)
+        val state = buildHomeState(profile(goal = 15), emptyList(), emptyList(), stats, null, 4, today)
         assertEquals(10, state.todayMinutes)
         assertEquals(2, state.streak)
         assertEquals(55L, state.totalXp)
@@ -58,14 +55,14 @@ class HomeStateTest {
 
     @Test fun `suggestions are unpractised lessons at the profile level`() {
         val lessons = listOf(lesson(1, "A", "A2"), lesson(2, "B", "A2"), lesson(3, "C", "B1"), lesson(4, "D", "A2"), lesson(5, "E", "A2"), lesson(6, "F", "A2"))
-        val state = buildHomeState(profile(level = "A2"), lessons, listOf(attempt(1, 2, 5)), emptyList(), emptyList(), null, today)
+        val state = buildHomeState(profile(level = "A2"), lessons, listOf(attempt(1, 2, 5)), emptyList(), null, null, today)
         // Lesson 1 is "Tiếp tục" (first unpractised), lesson 2 was practised, lesson 3 is another level.
         assertEquals(listOf(4L, 5L, 6L), state.suggestions.map { it.id })
     }
 
     @Test fun `first run only when nothing was learned yet`() {
-        assertTrue(buildHomeState(profile(), emptyList(), emptyList(), emptyList(), emptyList(), 0, today).isFirstRun)
-        assertFalse(buildHomeState(profile(), emptyList(), emptyList(), listOf(stat(today)), emptyList(), 0, today).isFirstRun)
+        assertTrue(buildHomeState(profile(), emptyList(), emptyList(), emptyList(), null, 0, today).isFirstRun)
+        assertFalse(buildHomeState(profile(), emptyList(), emptyList(), listOf(stat(today)), null, 0, today).isFirstRun)
         assertFalse(HomeUiState(signedIn = false).isFirstRun)
     }
 

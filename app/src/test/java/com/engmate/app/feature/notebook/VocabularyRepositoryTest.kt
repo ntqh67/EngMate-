@@ -8,6 +8,7 @@ import com.engmate.app.core.database.WordLearningStatus
 import com.engmate.app.feature.auth.domain.SessionUser
 import com.engmate.app.feature.auth.domain.UserSession
 import com.engmate.app.feature.flashcard.data.RoomReviewRepository
+import com.engmate.app.feature.flashcard.domain.Grade
 import com.engmate.app.feature.flashcard.domain.Sm2
 import com.engmate.app.feature.notebook.data.ExampleCodec
 import com.engmate.app.feature.notebook.data.RoomHandbookRepository
@@ -187,17 +188,31 @@ class VocabularyRepositoryTest {
     @Test fun reviewSchedulesAndCountsDueWords() = runBlocking<Unit> {
         listOf("hello", "bank").forEach { cache(it) }
         reviews.review("alice", "hello", Sm2.KNOWN)
-        reviews.review("alice", "bank", Sm2.NOT_KNOWN)
+        reviews.review("alice", "bank", Grade.VERY_HARD.quality)
         assertEquals(WordLearningStatus.MASTERED, reviews.observe("alice", "Hello").first()!!.status)
         assertEquals(0, reviews.observeDueCount("alice").first())
-        now += 24 * 60 * 60 * 1000L
+        now += 3 * 24 * 60 * 60 * 1000L // Vừa on a new card: back in 3 days
         assertEquals(2, reviews.observeDueCount("alice").first())
         assertEquals(setOf("hello", "bank"), reviews.dueWords("alice").toSet())
         val second = reviews.review("alice", "hello", Sm2.KNOWN)
-        assertEquals(6, second.intervalDays)
+        assertEquals(8, second.intervalDays) // 3 x 2.5
         assertEquals(listOf("bank"), reviews.dueWords("alice"))
         assertEquals(2, count("word_progress"))
         fails<WordMissing> { reviews.review("alice", "never-cached", Sm2.KNOWN) }
+    }
+
+    @Test fun neverReviewedHandbookWordsCountAsToLearn() = runBlocking<Unit> {
+        listOf("apple", "pear").forEach { cache(it) }
+        val id = handbooks.create("alice", "Fruit")
+        handbooks.addWord("alice", id, "apple"); handbooks.addWord("alice", id, "pear")
+        assertEquals(2, reviews.observeDueCount("alice").first())
+        assertEquals(2, handbooks.observeHandbooks("alice").first().single().studyCount)
+        reviews.review("alice", "apple", Sm2.KNOWN) // next review in 3 days
+        assertEquals(listOf("pear"), reviews.dueWords("alice"))
+        val entries = handbooks.observeEntries("alice", id).first()
+        assertNull(entries.single { it.word == "pear" }.nextReviewAt)
+        assertEquals(now + 3 * 24 * 60 * 60 * 1000L, entries.single { it.word == "apple" }.nextReviewAt)
+        assertEquals(1, handbooks.observeHandbooks("alice").first().single().studyCount)
     }
 
     @Test fun otherUsersDataIsRefused() = runBlocking<Unit> {
