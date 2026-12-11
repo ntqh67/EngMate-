@@ -26,15 +26,15 @@ class RoomHandbookRepository @Inject constructor(
 ) : HandbookRepository {
     override fun observeHandbooks(uid: String): Flow<List<Handbook>> {
         session.requireOwner(uid)
-        return dao.observeCollectionsWithCounts(uid).map { rows ->
-            rows.map { Handbook(it.collection.id, it.collection.title, it.collection.description, it.wordCount, it.knownCount, it.collection.createdAt) }
+        return dao.observeCollectionsWithCounts(uid, clock.millis()).map { rows ->
+            rows.map { Handbook(it.collection.id, it.collection.title, it.collection.description, it.wordCount, it.knownCount, it.collection.createdAt, it.studyCount) }
         }
     }
 
     override fun observeEntries(uid: String, handbookId: Long): Flow<List<HandbookEntry>> {
         session.requireOwner(uid)
         return dao.observeCardsWithWordData(uid, handbookId).map { rows ->
-            rows.map { HandbookEntry(it.card.id, it.card.word, it.card.meaning, it.meaningVi, it.customMeaning, it.status ?: WordLearningStatus.NEW) }
+            rows.map { HandbookEntry(it.card.id, it.card.word, it.card.meaning, it.meaningVi, it.customMeaning, it.status ?: WordLearningStatus.NEW, it.nextReviewAt) }
         }
     }
 

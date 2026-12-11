@@ -191,6 +191,14 @@ class LearningDatabaseTest {
         expectFailure { dao.record(activity("invalid", "2026-02-30")) }
         assertNull(dao.getActivity("alice", "invalid"))
     }
+    @Test fun lastLessonIsTheNewestNumericGrammarSource() = runBlocking {
+        val dao = db.study()
+        fun grammar(id: String, source: String, at: Long) = activity(id).copy(activityType = ActivityType.GRAMMAR, sourceId = source, occurredAt = at)
+        assertNull(dao.observeLastLessonId("alice").first())
+        dao.record(grammar("l3", "3", 10)); dao.record(grammar("l2", "2", 20)); dao.record(grammar("speak", "pronunciation", 30))
+        dao.record(activity("card").copy(sourceId = "7", occurredAt = 40)) // a flashcard, not a lesson
+        assertEquals(2L, dao.observeLastLessonId("alice").first())
+    }
     @Test fun failedStatWriteRollsBackActivity() = runBlocking {
         db.openHelper.writableDatabase.execSQL("CREATE TRIGGER reject_stats BEFORE INSERT ON daily_study_stat BEGIN SELECT RAISE(ABORT, 'test failure'); END")
         expectFailure { db.study().record(activity("rollback")) }
