@@ -61,7 +61,8 @@ class FirebaseUserSession(context: Context) : UserSession, AuthService {
             // Keep a known admin flag for the same account while the token is read again.
             val known = state.value?.takeIf { it.uid == signedIn.uid }?.isAdmin ?: false
             state.value = signedIn.toSessionUser(known)
-            readAdmin(signedIn, refresh = false)
+            // A fresh token on every start, so an admin role granted since the last sign-in shows after a restart.
+            readAdmin(signedIn, refresh = true)
         }
     }
 

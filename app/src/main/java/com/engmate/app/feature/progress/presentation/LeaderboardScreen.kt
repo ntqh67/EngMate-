@@ -49,8 +49,8 @@ fun LeaderboardScreen(viewModel: LeaderboardViewModel, onBack: () -> Unit, onStu
                             }
                         }
                     }
-                    item(key = "header") {
-                        Text("Top ${data.top.size.coerceAtLeast(0)} tuần này", style = MaterialTheme.typography.titleMedium,
+                    if (data.top.isNotEmpty()) item(key = "header") {
+                        Text("Top ${data.top.size} tuần này", style = MaterialTheme.typography.titleMedium,
                             modifier = Modifier.padding(top = Spacing.s).semantics { heading() })
                     }
                     if (data.top.isEmpty()) item(key = "empty") {

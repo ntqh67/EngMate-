@@ -18,8 +18,8 @@ data class LeaderboardUiState(
     /** Bumped by [LeaderboardViewModel.retry] to subscribe again. */
     val attempt: Int = 0,
 ) {
-    /** "Hạng 3", or "Ngoài top 50" when the learner is below everyone listed. */
-    val myRankLabel: String? get() = data?.me?.let { if (it.rank > LeaderboardRanking.TOP) "Ngoài top ${LeaderboardRanking.TOP}" else "Hạng ${it.rank}" }
+    /** "Hạng 3", "Ngoài top 50" when below everyone listed, or null without XP this week (no rank to speak of). */
+    val myRankLabel: String? get() = data?.me?.takeIf { it.entry.xp > 0 }?.let { if (it.rank > LeaderboardRanking.TOP) "Ngoài top ${LeaderboardRanking.TOP}" else "Hạng ${it.rank}" }
 }
 
 /** Hồ sơ → Bảng xếp hạng tuần (SRS FR16, UC07). */

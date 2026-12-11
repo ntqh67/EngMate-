@@ -33,7 +33,10 @@ class LeaderboardTest {
         val (top, me) = LeaderboardRanking.rank(listOf(LeaderboardEntry("a", "An", 10), LeaderboardEntry("me", "Tôi", 0)), "me")
         assertEquals(listOf("a"), top.map { it.entry.uid })
         assertEquals(2, me?.rank)
-        assertEquals("Hạng 2", LeaderboardUiState(data = LeaderboardData(StudyWeek.of(LocalDate.of(2026, 12, 11)), top, me)).myRankLabel)
+        // Without XP this week there is no rank to show yet.
+        assertNull(LeaderboardUiState(data = LeaderboardData(StudyWeek.of(LocalDate.of(2026, 12, 11)), top, me)).myRankLabel)
+        val (_, ranked) = LeaderboardRanking.rank(listOf(LeaderboardEntry("a", "An", 10), LeaderboardEntry("me", "Tôi", 5)), "me")
+        assertEquals("Hạng 2", LeaderboardUiState(data = LeaderboardData(StudyWeek.of(LocalDate.of(2026, 12, 11)), top, ranked)).myRankLabel)
     }
 
     @Test fun listIsCappedAndALowRankReadsAsOutsideTheTop() {
