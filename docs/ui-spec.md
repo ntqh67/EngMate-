@@ -507,6 +507,8 @@ Mở từ Hồ sơ (dòng "Bảng xếp hạng tuần" ngay dưới thẻ hồ s
 │ Phiên bản 0.1.0                    │
 ```
 
+- Mục **Giao diện** (E05): "Chế độ hiển thị" với `AppSegmentedTabs` Theo máy | Sáng | Tối. Lưu trong DataStore
+  `theme_mode`, áp dụng ngay cho toàn app và màu biểu tượng thanh trạng thái; mặc định theo máy.
 - Tài khoản admin có thêm mục **Quản trị** → "Quản trị nội dung" (xem 11.1).
 
 ### 11.1 Quản trị nội dung (Huân: khung, phân quyền, chủ đề; Đông: câu hỏi quiz) — SRS FR14, UC08, UC20

@@ -131,7 +131,7 @@ enum class MainTab(val label: String, @DrawableRes val icon: Int) {
         BackHandler { settingsOpen = false }
         SettingsScreen(profile, user?.email.orEmpty(), onBack = { settingsOpen = false }, onPlacement = { openQuiz(QuizRoute.Placement) },
             onReminder = { openQuiz(QuizRoute.Reminder) }, onEditProfile = { editProfile = true }, onSignOut = { settingsOpen = false; auth.signOut() },
-            onAdmin = if (user?.isAdmin == true) ({ adminOpen = true }) else null)
+            onAdmin = if (user?.isAdmin == true) ({ adminOpen = true }) else null, appearance = viewModel())
     } else if (lessonId != null) {
         // A lesson is a full page: no bottom bar, its own sticky "Làm bài tập" button.
         BackHandler { lessonId = null }
