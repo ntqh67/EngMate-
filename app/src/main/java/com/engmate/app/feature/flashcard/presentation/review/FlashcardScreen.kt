@@ -19,6 +19,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.engmate.app.R
+import com.engmate.app.feature.flashcard.domain.Grade
+import com.engmate.app.feature.flashcard.domain.ReviewState
+import com.engmate.app.feature.flashcard.domain.Sm2
+import com.engmate.app.feature.flashcard.domain.intervalLabel
 import com.engmate.app.core.ui.components.*
 import com.engmate.app.core.ui.theme.*
 import com.engmate.app.feature.flashcard.domain.CardFace
@@ -66,11 +70,26 @@ fun FlashcardScreen(viewModel: FlashcardViewModel, handbookId: Long, onClose: ()
                 !s.flipped -> StickyBottomBar { PrimaryButton("Lật thẻ", viewModel::flip, Modifier.fillMaxWidth(), icon = R.drawable.ic_refresh) }
                 else -> StickyBottomBar {
                     val c = MaterialTheme.colorScheme
-                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                        PrimaryButton("Chưa thuộc", { viewModel.mark(false) }, Modifier.weight(1f), icon = R.drawable.ic_cancel,
-                            colors = ButtonDefaults.buttonColors(containerColor = c.errorContainer, contentColor = c.onErrorContainer))
-                        PrimaryButton("Đã thuộc", { viewModel.mark(true) }, Modifier.weight(1f), icon = R.drawable.ic_check_circle,
-                            colors = ButtonDefaults.buttonColors(containerColor = c.successContainer, contentColor = c.onSuccessContainer))
+                    val colors = mapOf(
+                        Grade.VERY_HARD to (c.errorContainer to c.onErrorContainer), Grade.HARD to (c.secondaryContainer to c.onSecondaryContainer),
+                        Grade.MEDIUM to (c.primaryContainer to c.onPrimaryContainer), Grade.EASY to (c.successContainer to c.onSuccessContainer))
+                    val before = state.review ?: ReviewState()
+                    Grade.entries.chunked(2).forEach { pair ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                            pair.forEach { g ->
+                                val (bg, fg) = colors.getValue(g)
+                                val days = Sm2.review(before, g.quality, 0).intervalDays
+                                // Grade name large on top, when the card comes back small and grey below it.
+                                Button({ viewModel.mark(g) }, Modifier.weight(1f).heightIn(min = Spacing.button), shape = MaterialTheme.shapes.extraLarge,
+                                    colors = ButtonDefaults.buttonColors(containerColor = bg, contentColor = fg)) {
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Text(g.label, style = MaterialTheme.typography.titleMedium)
+                                        Text(if (g == Grade.VERY_HARD) "<10 phút" else intervalLabel(days), style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -166,15 +185,15 @@ private fun Finished(s: Session) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(screenPadding),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         Spacer(Modifier.height(Spacing.l))
-        ProgressRing(if (s.cards.isEmpty()) 0f else s.knownCount / s.cards.size.toFloat(), size = 148.dp, strokeWidth = 12.dp,
+        ProgressRing(if (s.words.isEmpty()) 0f else s.knownCount / s.words.size.toFloat(), size = 148.dp, strokeWidth = 12.dp,
             color = MaterialTheme.colorScheme.success) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("${s.knownCount}/${s.cards.size}", style = EngMateTheme.type.stat)
+                Text("${s.knownCount}/${s.words.size}", style = EngMateTheme.type.stat)
                 Text("đã thuộc", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Text(if (s.unknown.isEmpty()) "Thuộc hết rồi!" else "Hoàn thành phiên ôn", style = MaterialTheme.typography.headlineSmall)
-        Text("Bạn đã ôn ${s.cards.size} thẻ trong “${s.title}”.", style = MaterialTheme.typography.bodyLarge,
+        Text("Bạn đã ôn ${s.words.size} thẻ trong “${s.title}”.", style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             StatCard("${s.knownCount}", "Đã thuộc", R.drawable.ic_check_circle, Modifier.weight(1f), tint = MaterialTheme.colorScheme.success)

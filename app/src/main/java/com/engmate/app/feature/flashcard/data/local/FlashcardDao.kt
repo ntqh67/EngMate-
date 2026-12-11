@@ -7,6 +7,14 @@ data class CollectionWithCounts(
     @Embedded val collection: FlashcardCollectionEntity,
     @ColumnInfo(name = "word_count") val wordCount: Int,
     @ColumnInfo(name = "known_count") val knownCount: Int,
+    /** Words to study now: never reviewed, or due. */
+    @ColumnInfo(name = "study_count") val studyCount: Int = 0,
+)
+
+/** A progress row with its word, read in one batch for sync. */
+data class ProgressWithWord(
+    @Embedded val progress: WordProgressEntity,
+    @Relation(parentColumn = "word_id", entityColumn = "id") val word: com.engmate.app.feature.vocabulary.data.local.WordEntity?,
 )
 
 /** A card joined with its word's live data, the owner's note and progress. */
@@ -15,20 +23,23 @@ data class CardWithWordData(
     @ColumnInfo(name = "meaning_vi") val meaningVi: String?,
     @ColumnInfo(name = "custom_meaning") val customMeaning: String?,
     val status: com.engmate.app.core.database.WordLearningStatus?,
+    /** Null while the word was never reviewed. */
+    @ColumnInfo(name = "next_review_at") val nextReviewAt: Long? = null,
 )
 
 @Dao
 abstract class FlashcardDao {
     // Cards store the word text; words.word is NOCASE-unique, so the join finds the shared word row.
-    @Query("""SELECT c.*, COUNT(f.id) AS word_count, COUNT(CASE WHEN p.status = 'MASTERED' THEN 1 END) AS known_count
+    @Query("""SELECT c.*, COUNT(f.id) AS word_count, COUNT(CASE WHEN p.status = 'MASTERED' THEN 1 END) AS known_count,
+              COUNT(CASE WHEN f.id IS NOT NULL AND (p.id IS NULL OR p.next_review_at <= :now) THEN 1 END) AS study_count
               FROM flashcard_collections c
               LEFT JOIN flashcards f ON f.collection_id = c.id
               LEFT JOIN words w ON w.word = f.word COLLATE NOCASE
               LEFT JOIN word_progress p ON p.word_id = w.id AND p.user_id = c.user_id
               WHERE c.user_id = :uid GROUP BY c.id ORDER BY c.created_at DESC, c.id DESC""")
-    abstract fun observeCollectionsWithCounts(uid: String): Flow<List<CollectionWithCounts>>
+    abstract fun observeCollectionsWithCounts(uid: String, now: Long): Flow<List<CollectionWithCounts>>
 
-    @Query("""SELECT f.*, w.meaning_vi, n.custom_meaning, p.status
+    @Query("""SELECT f.*, w.meaning_vi, n.custom_meaning, p.status, p.next_review_at
               FROM flashcards f
               JOIN flashcard_collections c ON c.id = f.collection_id
               LEFT JOIN words w ON w.word = f.word COLLATE NOCASE
@@ -56,6 +67,12 @@ abstract class FlashcardDao {
     abstract suspend fun getProgress(uid: String, wordId: Long): WordProgressEntity?
     @Query("SELECT * FROM word_progress WHERE user_id = :uid AND next_review_at <= :now ORDER BY next_review_at, word_id")
     abstract fun observeDue(uid: String, now: Long): Flow<List<WordProgressEntity>>
+    /** Handbook words the user never reviewed, oldest card first. */
+    @Query("""SELECT w.id FROM flashcards f JOIN flashcard_collections c ON c.id = f.collection_id
+              JOIN words w ON w.word = f.word COLLATE NOCASE
+              LEFT JOIN word_progress p ON p.word_id = w.id AND p.user_id = c.user_id
+              WHERE c.user_id = :uid AND p.id IS NULL GROUP BY w.id ORDER BY MIN(f.id)""")
+    abstract fun observeNewWordIds(uid: String): Flow<List<Long>>
     @Transaction
     open suspend fun saveProgress(progress: WordProgressEntity) {
         require(progress.repetition >= 0 && progress.intervalDays >= 0)
@@ -68,8 +85,9 @@ abstract class FlashcardDao {
     @Query("DELETE FROM word_progress WHERE user_id = :uid AND word_id = :wordId")
     abstract suspend fun deleteProgress(uid: String, wordId: Long): Int
 
+    @Transaction
     @Query("SELECT * FROM word_progress WHERE user_id = :uid")
-    abstract fun observeAllProgress(uid: String): Flow<List<WordProgressEntity>>
+    abstract fun observeAllProgress(uid: String): Flow<List<ProgressWithWord>>
     @Query("SELECT f.* FROM flashcards f JOIN flashcard_collections c ON c.id = f.collection_id WHERE c.user_id = :uid ORDER BY f.id")
     abstract fun observeAllCards(uid: String): Flow<List<FlashcardEntity>>
 

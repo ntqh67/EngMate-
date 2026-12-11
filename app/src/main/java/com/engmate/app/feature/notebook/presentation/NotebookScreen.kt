@@ -19,7 +19,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.engmate.app.R
-import com.engmate.app.core.database.WordLearningStatus
+import com.engmate.app.feature.flashcard.domain.intervalLabel
 import com.engmate.app.core.ui.components.*
 import com.engmate.app.core.ui.theme.Spacing
 import com.engmate.app.core.ui.theme.screenPadding
@@ -53,7 +53,8 @@ fun NotebookScreen(viewModel: NotebookViewModel, onOpenWord: (String) -> Unit = 
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
             if (opened != null && state.entries.isNotEmpty()) StickyBottomBar {
-                PrimaryButton("Ôn tập ${state.entries.size} thẻ", { onStudy(opened.id) }, Modifier.fillMaxWidth().testTag("study_handbook"), icon = R.drawable.ic_layers)
+                val waiting = state.entries.count { it.isToStudy(System.currentTimeMillis()) }
+                PrimaryButton(if (waiting > 0) "Học $waiting từ" else "Ôn lại cả ${state.entries.size} từ", { onStudy(opened.id) }, Modifier.fillMaxWidth().testTag("study_handbook"), icon = R.drawable.ic_layers)
             }
         },
     ) { padding ->
@@ -118,7 +119,7 @@ private fun HandbookList(state: NotebookUiState, onOpen: (Long) -> Unit, onCreat
 
 @Composable
 private fun HandbookRow(handbook: Handbook, onClick: () -> Unit) {
-    ListRow(handbook.title, supporting = "${handbook.wordCount} từ · ${handbook.knownCount} đã thuộc", onClick = onClick, headlineLines = 1,
+    ListRow(handbook.title, supporting = "${handbook.wordCount} từ · ${handbook.studyCount} cần học", onClick = onClick, headlineLines = 1,
         leading = {
             ProgressRing(if (handbook.wordCount == 0) 0f else handbook.knownCount / handbook.wordCount.toFloat(), size = 44.dp, strokeWidth = 5.dp) {
                 Icon(painterResource(R.drawable.ic_notebook), null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
@@ -185,12 +186,17 @@ private fun SwipeRow(entry: HandbookEntry, onOpenWord: (String) -> Unit, onRemov
         InfoCard(onClick = { onOpenWord(entry.word) }, contentPadding = PaddingValues(0.dp)) {
             ListRow(entry.word, supporting = entry.displayMeaning, headlineLines = 1,
                 trailing = {
-                    when (entry.status) {
-                        WordLearningStatus.MASTERED -> StatusTag(ItemStatus.DONE, "Đã thuộc")
-                        WordLearningStatus.LEARNING, WordLearningStatus.REVIEW -> StatusTag(ItemStatus.IN_PROGRESS, "Đang học")
-                        else -> StatusTag(ItemStatus.NEW, "Mới")
+                    // As in the BlackBerry app: new, due, or when it comes back.
+                    val next = entry.nextReviewAt
+                    val now = System.currentTimeMillis()
+                    when {
+                        next == null -> StatusTag(ItemStatus.NEW, "Mới")
+                        next <= now -> StatusTag(ItemStatus.IN_PROGRESS, "Cần ôn")
+                        else -> StatusTag(ItemStatus.DONE, "Sau ${intervalLabel(((next - now + DAY_MS - 1) / DAY_MS).toInt())}")
                     }
                 })
         }
     }
 }
+
+private const val DAY_MS = 24 * 60 * 60 * 1000L

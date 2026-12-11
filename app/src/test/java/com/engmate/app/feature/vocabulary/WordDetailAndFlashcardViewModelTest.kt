@@ -7,7 +7,10 @@ import com.engmate.app.core.database.EngMateDatabase
 import com.engmate.app.core.database.WordLearningStatus
 import com.engmate.app.feature.auth.domain.SessionUser
 import com.engmate.app.feature.auth.domain.UserSession
+import com.engmate.app.feature.dictionary.domain.DictionaryRepository
+import com.engmate.app.feature.dictionary.domain.LookupResult
 import com.engmate.app.feature.flashcard.data.RoomReviewRepository
+import com.engmate.app.feature.flashcard.domain.Grade
 import com.engmate.app.feature.flashcard.presentation.review.FlashcardViewModel
 import com.engmate.app.feature.notebook.data.RoomHandbookRepository
 import com.engmate.app.feature.notebook.data.RoomWordNoteRepository
@@ -94,7 +97,30 @@ class WordDetailAndFlashcardViewModelTest {
         assertTrue(vm.state.value.savedIn.isEmpty())
     }
 
-    @Test fun flashcardRoundRecordsSm2AndRestartsWithUnknownCards() = runTest(dispatcher) {
+    @Test fun unsavedWordShowsLoadingUntilTheLookupEndsThenTheReason() = runTest(dispatcher) {
+        val gate = kotlinx.coroutines.CompletableDeferred<LookupResult>()
+        var calls = 0
+        val dictionary = object : DictionaryRepository {
+            override suspend fun lookup(raw: String, save: Boolean): LookupResult { calls++; return if (calls == 1) gate.await() else LookupResult.NotFound }
+        }
+        val vm = WordDetailViewModel(session, words, notes, handbooks, dictionary)
+        backgroundScope.launch { vm.state.collect {} }
+        vm.open("serendipity")
+        Thread.sleep(300) // the word is not on the device: the empty database answers first
+        assertTrue("no 'missing' flash while the lookup runs", vm.state.value.loading)
+        assertNull(vm.state.value.missing)
+
+        gate.complete(LookupResult.Offline)
+        val offline = await({ vm.state.value }) { !it.loading }
+        assertEquals(LookupResult.Offline, offline.missing)
+        assertNull(offline.word)
+
+        vm.retry()
+        assertEquals(LookupResult.NotFound, await({ vm.state.value.missing }) { it == LookupResult.NotFound })
+        assertEquals(2, calls)
+    }
+
+    @Test fun flashcardRoundRepeatsVeryHardCardsAndRecordsSm2() = runTest(dispatcher) {
         val id = runBlocking { handbooks.create("alice", "Daily").also { h -> listOf("nuance", "hello", "bank").forEach { handbooks.addWord("alice", h, it) } } }
         val vm = FlashcardViewModel(session, handbooks, words, notes, reviews)
         backgroundScope.launch { vm.state.collect {} }
@@ -103,17 +129,26 @@ class WordDetailAndFlashcardViewModelTest {
         assertEquals("nuance", await({ vm.state.value.word }) { it != null }!!.word)
 
         vm.flip(); assertTrue(vm.state.value.session.flipped)
-        vm.mark(true); vm.mark(false); vm.mark(true)
+        vm.mark(Grade.MEDIUM); vm.mark(Grade.VERY_HARD); vm.mark(Grade.EASY)
+        // Rất khó brings "hello" back at the end of the round.
+        val again = vm.state.value.session
+        assertFalse(again.finished)
+        assertEquals(listOf("nuance", "hello", "bank", "hello"), again.cards)
+        assertEquals("hello", again.current)
+        assertEquals(listOf("hello"), again.unknown)
+
+        vm.mark(Grade.HARD)
         val done = vm.state.value.session
         assertTrue(done.finished)
-        assertEquals(2, done.knownCount)
-        assertEquals(listOf("hello"), done.unknown)
+        assertEquals(3, done.knownCount)
+        assertTrue(done.unknown.isEmpty())
         await({ runBlocking { reviews.observe("alice", "bank").first() } }) { it != null }
         assertEquals(WordLearningStatus.MASTERED, runBlocking { reviews.observe("alice", "nuance").first() }!!.status)
-        assertEquals(WordLearningStatus.LEARNING, runBlocking { reviews.observe("alice", "hello").first() }!!.status)
+        await({ runBlocking { reviews.observe("alice", "hello").first() }?.repetition }) { it == 1 }
+        assertEquals(WordLearningStatus.LEARNING, runBlocking { reviews.observe("alice", "hello").first() }!!.status) // Khó
 
-        vm.restart(onlyUnknown = true)
-        assertEquals(listOf("hello"), await({ vm.state.value.session }) { !it.loading && it.cards.size == 1 }.cards)
+        vm.restart(onlyUnknown = false)
+        assertEquals(listOf("nuance", "hello", "bank"), await({ vm.state.value.session }) { !it.loading && it.index == 0 && !it.finished }.cards)
         assertFalse(vm.state.value.session.finished)
     }
 
