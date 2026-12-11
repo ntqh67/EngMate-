@@ -54,7 +54,10 @@ class LessonContentTest {
             val blocks = LessonContent.parse(doc["data"].asJsonObject["content"].asString)
             val title = doc["data"].asJsonObject["title"].asString
             assertTrue(title, blocks.none { it is LessonBlock.Paragraph })
-            assertTrue(title, blocks.size >= 4)
+            assertTrue(title, blocks.size >= 3)
+            // The credit is a footnote, not a card.
+            assertTrue(title, blocks.none { it is LessonBlock.Points && it.title == "Nguồn" })
+            assertTrue(title, LessonContent.source(doc["data"].asJsonObject["content"].asString)!!.contains("CC BY-SA 4.0"))
         }
     }
 }
