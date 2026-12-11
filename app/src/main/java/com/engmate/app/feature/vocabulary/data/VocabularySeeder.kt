@@ -29,6 +29,7 @@ class VocabularySeeder @Inject constructor(
     private val database: EngMateDatabase,
     private val dao: VocabularyDao,
     private val clock: Clock,
+    private val retired: com.engmate.app.core.datastore.RetiredTopicTitles? = null,
 ) {
     private data class SeedFile(val topics: List<SeedTopic> = emptyList())
     private data class SeedTopic(val title: String = "", val level: String = "", val category: String? = null, val words: List<SeedWord> = emptyList())
@@ -46,6 +47,8 @@ class VocabularySeeder @Inject constructor(
         val now = clock.millis()
         database.withTransaction {
             for (topic in file.topics) {
+                // A bundled topic an admin renamed or deleted is not brought back.
+                if (retired?.contains(topic.title) == true) continue
                 val topicId = (dao.findTopic(topic.title) ?: TopicEntity(title = topic.title, description = topic.level, category = topic.category)
                     .let { it.copy(id = dao.insertTopic(it)) }).id
                 for (w in topic.words) {

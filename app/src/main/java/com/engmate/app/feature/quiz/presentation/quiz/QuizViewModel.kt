@@ -65,6 +65,7 @@ class QuizViewModel @Inject constructor(
     private val attempts: QuizAttemptRepository,
     private val grammar: GrammarRepository,
     private val topics: TopicLookup,
+    private val topicQuestions: TopicQuestionPreparer,
     private val session: UserSession,
     private val saved: SavedStateHandle,
 ) : ViewModel() {
@@ -95,7 +96,12 @@ class QuizViewModel @Inject constructor(
                 val title = titleOf(source)
                 val pool = when (source) {
                     is QuizSource.Lesson -> questions.questionsForLesson(source.lessonId)
-                    is QuizSource.Topic -> questions.questionsForTopic(source.topicId)
+                    is QuizSource.Topic -> {
+                        // A topic without enough questions gets them built from its words (UC16); a failure here only
+                        // means the stored questions are used as they are.
+                        try { topicQuestions.prepare(source.topicId) } catch (c: CancellationException) { throw c } catch (_: Exception) { }
+                        questions.questionsForTopic(source.topicId)
+                    }
                     QuizSource.Placement -> questions.placementQuestions()
                 }
                 val empty = when (source) {

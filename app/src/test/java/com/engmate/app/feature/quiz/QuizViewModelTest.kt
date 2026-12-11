@@ -78,8 +78,9 @@ class QuizViewModelTest {
         listOf(QuestionOption(id * 10 + 1, "goes", true, 0)), null)
 
     private fun vm(questions: QuestionRepository, attempts: QuizAttemptRepository = FakeAttempts(),
-                   topics: TopicLookup = EmptyTopicLookup(), saved: SavedStateHandle = SavedStateHandle()) =
-        QuizViewModel(questions, attempts, grammar, topics, session, saved)
+                   topics: TopicLookup = EmptyTopicLookup(), saved: SavedStateHandle = SavedStateHandle(),
+                   preparer: TopicQuestionPreparer = object : TopicQuestionPreparer { override suspend fun prepare(topicId: Long) = 0 }) =
+        QuizViewModel(questions, attempts, grammar, topics, preparer, session, saved)
 
     /** Answers the current question correctly (or wrongly), checks it and moves on. */
     private fun TestScope.answer(vm: QuizViewModel, correct: Boolean = true) {

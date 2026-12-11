@@ -3,6 +3,8 @@ package com.engmate.app.di
 import com.engmate.app.core.database.EngMateDatabase
 import com.engmate.app.feature.quiz.data.RoomQuizAttemptRepository
 import com.engmate.app.feature.quiz.domain.QuizAttemptRepository
+import com.engmate.app.feature.quiz.data.RoomTopicQuestionPreparer
+import com.engmate.app.feature.quiz.domain.TopicQuestionPreparer
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -21,4 +23,5 @@ object GrammarQuizStorageModule {
 @Module @InstallIn(SingletonComponent::class)
 abstract class GrammarQuizRepositoryModule {
     @Binds @Singleton abstract fun attempts(implementation: RoomQuizAttemptRepository): QuizAttemptRepository
+    @Binds @Singleton abstract fun topicQuestions(implementation: RoomTopicQuestionPreparer): TopicQuestionPreparer
 }

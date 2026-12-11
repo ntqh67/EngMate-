@@ -8,7 +8,7 @@
 
     <application android:name=".EngMateApplication" android:label="EngMate"
         android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:icon="@drawable/ic_engmate" android:supportsRtl="true" android:theme="@style/Theme.EngMate">
-        <activity android:name=".MainActivity" android:exported="true">
+        <activity android:name=".MainActivity" android:exported="true" android:theme="@style/Theme.EngMate.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
