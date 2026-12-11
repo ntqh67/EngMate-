@@ -61,7 +61,7 @@ fun ProfileHomeScreen(
         }
         onLeaderboard?.let {
             SurfaceGroup {
-                ListRow("Bảng xếp hạng tuần", supporting = "So XP tuần này với những người học khác", onClick = it, headlineLines = 1,
+                ListRow("Bảng xếp hạng tuần", supporting = "So XP tuần này với người học khác", onClick = it, headlineLines = 1,
                     leading = { Icon(painterResource(R.drawable.ic_trophy), null, tint = MaterialTheme.colorScheme.primary) },
                     trailing = { RowChevron() })
             }
