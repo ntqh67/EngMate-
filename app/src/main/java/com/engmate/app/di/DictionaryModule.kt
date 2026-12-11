@@ -1,6 +1,8 @@
 package com.engmate.app.di
 
+import com.engmate.app.feature.dictionary.data.AndroidSpellSuggester
 import com.engmate.app.feature.dictionary.data.ApiDictionaryRepository
+import com.engmate.app.feature.dictionary.domain.SpellSuggester
 import com.engmate.app.feature.dictionary.data.remote.DictionaryApi
 import com.engmate.app.feature.dictionary.domain.DictionaryRepository
 import dagger.Binds
@@ -27,4 +29,5 @@ object DictionaryNetworkModule {
 @Module @InstallIn(SingletonComponent::class)
 abstract class DictionaryRepositoryModule {
     @Binds @Singleton abstract fun dictionary(implementation: ApiDictionaryRepository): DictionaryRepository
+    @Binds abstract fun spell(implementation: AndroidSpellSuggester): SpellSuggester
 }

@@ -10,6 +10,11 @@ sealed interface LookupResult {
     data object Failed : LookupResult
 }
 
+/** Spelling fixes for a word that looks mistyped; empty when none are available. */
+fun interface SpellSuggester {
+    suspend fun suggest(word: String): List<String>
+}
+
 interface DictionaryRepository {
     /**
      * The word from the device if known, otherwise from dictionaryapi.dev.

@@ -21,18 +21,19 @@ import com.engmate.app.feature.vocabulary.domain.Word
  * (local words first, then a dictionaryapi.dev preview saved only when opened).
  */
 @Composable
-fun SearchScreen(viewModel: HomeViewModel, onBack: () -> Unit, onOpenWord: (Word) -> Unit) {
+fun SearchScreen(viewModel: HomeViewModel, onBack: () -> Unit, onOpenWord: (String) -> Unit) {
     val search by viewModel.search.collectAsStateWithLifecycle()
     val recent by viewModel.recentSearches.collectAsStateWithLifecycle()
     SearchContent(search, recent, viewModel::onQueryChange, onBack) { viewModel.open(it, onOpenWord) }
 }
 
 @Composable
-internal fun SearchContent(search: SearchState, recent: List<String>, onQueryChange: (String) -> Unit, onBack: () -> Unit, onOpen: (Word) -> Unit) {
+internal fun SearchContent(search: SearchState, recent: List<String>, onQueryChange: (String) -> Unit, onBack: () -> Unit, onOpen: (String) -> Unit) {
     Scaffold(topBar = {
         Row(Modifier.statusBarsPadding().padding(end = screenPadding, top = Spacing.s, bottom = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(painterResource(R.drawable.ic_arrow_back), "Quay lại") }
-            AppSearchField(search.query, onQueryChange, "Tìm từ tiếng Anh…", Modifier.weight(1f).testTag("home_search_field"), autoFocus = true)
+            AppSearchField(search.query, onQueryChange, "Tìm từ tiếng Anh…", Modifier.weight(1f).testTag("home_search_field"), autoFocus = true,
+                onSearch = { search.first?.let(onOpen) })
         }
     }) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding).imePadding(), contentPadding = PaddingValues(bottom = Spacing.xl)) {
@@ -54,14 +55,26 @@ internal fun SearchContent(search: SearchState, recent: List<String>, onQueryCha
                             kind = if (notice.startsWith("Không có kết nối")) FeedbackKind.WARNING else FeedbackKind.INFO)
                     }
                 }
+                if (search.didYouMean.isNotEmpty()) item(key = "did-you-mean") {
+                    Column(Modifier.padding(horizontal = screenPadding, vertical = Spacing.s).testTag("did_you_mean"),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                        SectionHeader("Có phải bạn muốn tìm")
+                        ChipRow(search.didYouMean, null, { it }, onOpen)
+                    }
+                }
                 items(search.results, key = { "${it.id}:${it.word}" }) { word ->
-                    ListRow(word.word, supporting = word.meaningVi ?: word.meaningEn, headlineLines = 1, onClick = { onOpen(word) },
+                    ListRow(word.word, supporting = word.meaningVi ?: word.meaningEn, headlineLines = 1, onClick = { onOpen(word.word) },
                         trailing = {
                             Column(horizontalAlignment = Alignment.End) {
                                 word.phonetic?.let { IpaText(it) }
                                 word.partOfSpeech?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                             }
                         })
+                    HorizontalDivider(Modifier.padding(horizontal = screenPadding), color = MaterialTheme.colorScheme.outlineVariant)
+                }
+                // Not saved yet: the meaning is fetched when the word is opened.
+                items(search.suggestions, key = { "s:$it" }) { word ->
+                    ListRow(word, supporting = "Xem nghĩa", headlineLines = 1, onClick = { onOpen(word) })
                     HorizontalDivider(Modifier.padding(horizontal = screenPadding), color = MaterialTheme.colorScheme.outlineVariant)
                 }
             }
