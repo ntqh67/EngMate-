@@ -10,4 +10,7 @@ interface ContentSync {
 
     /** Fetches published lesson content and its quiz into the local cache when absent or outdated. */
     suspend fun loadLesson(lessonId: Long) = Unit
+
+    /** Fetches the published questions an admin wrote for a vocabulary topic into the local cache. */
+    suspend fun loadTopic(topicId: Long) = Unit
 }

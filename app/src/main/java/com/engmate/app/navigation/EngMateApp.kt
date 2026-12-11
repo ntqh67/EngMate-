@@ -37,6 +37,7 @@ import com.engmate.app.feature.profile.presentation.*
 import com.engmate.app.feature.progress.presentation.*
 import com.engmate.app.feature.quiz.domain.QuizSource
 import com.engmate.app.feature.quiz.presentation.topics.TopicQuizzesScreen
+import com.engmate.app.feature.admin.presentation.AdminScreen
 
 /** Bottom bar, in design order. */
 enum class MainTab(val label: String, @DrawableRes val icon: Int) {
@@ -62,6 +63,7 @@ enum class MainTab(val label: String, @DrawableRes val icon: Int) {
     // Cài đặt and Sửa hồ sơ open as full pages from the Hồ sơ tab.
     var settingsOpen by rememberSaveable(user?.uid) { mutableStateOf(false) }
     var editProfile by rememberSaveable(user?.uid) { mutableStateOf(false) }
+    var adminOpen by rememberSaveable(user?.uid) { mutableStateOf(false) }
     // Đông's quiz, result, placement and reminder pages (see QuizRoutes.kt).
     var quizRouteKey by rememberSaveable(user?.uid) { mutableStateOf<String?>(null) }
     val quizRoute = QuizRoute.decode(quizRouteKey)
@@ -117,10 +119,14 @@ enum class MainTab(val label: String, @DrawableRes val icon: Int) {
             if (wasEditing && !profileState.editing && !profileState.busy) editProfile = false
             wasEditing = profileState.editing || (wasEditing && profileState.busy)
         }
+    } else if (adminOpen && user?.isAdmin == true) {
+        BackHandler { adminOpen = false }
+        AdminScreen(viewModel(), onBack = { adminOpen = false })
     } else if (settingsOpen) {
         BackHandler { settingsOpen = false }
         SettingsScreen(profile, user?.email.orEmpty(), onBack = { settingsOpen = false }, onPlacement = { openQuiz(QuizRoute.Placement) },
-            onReminder = { openQuiz(QuizRoute.Reminder) }, onEditProfile = { editProfile = true }, onSignOut = { settingsOpen = false; auth.signOut() })
+            onReminder = { openQuiz(QuizRoute.Reminder) }, onEditProfile = { editProfile = true }, onSignOut = { settingsOpen = false; auth.signOut() },
+            onAdmin = if (user?.isAdmin == true) ({ adminOpen = true }) else null)
     } else if (lessonId != null) {
         // A lesson is a full page: no bottom bar, its own sticky "Làm bài tập" button.
         BackHandler { lessonId = null }

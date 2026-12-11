@@ -487,6 +487,32 @@ Tab Hồ sơ                            Sửa hồ sơ (màn riêng)
 │ Phiên bản 0.1.0                    │
 ```
 
+- Tài khoản admin có thêm mục **Quản trị** → "Quản trị nội dung" (xem 11.1).
+
+### 11.1 Quản trị nội dung (Huân: khung, phân quyền, chủ đề; Đông: câu hỏi quiz) — SRS FR14, UC08, UC20
+
+**Quyền:** custom claim `admin` của Firebase Auth (cấp bằng `scripts/admin/set_admin.py`); `SessionUser.isAdmin`.
+Người không phải admin không thấy mục này; nếu vẫn mở được thì hiện `EmptyState` "Bạn không có quyền quản trị".
+Firestore Rules chỉ cho admin ghi `topics`, `questions`, `grammar_*`.
+
+```
+│ [←] Quản trị nội dung              │
+│ [ Chủ đề | Câu hỏi quiz ]          │
+│ 15 chủ đề          [+ Thêm chủ đề] │
+│ (A1) Gia đình & con người        › │
+│      30 từ · 60 câu hỏi            │
+```
+
+- **Chủ đề:** bấm dòng mở `AppBottomSheet` sửa: tên (2–50 ký tự, không trùng, không phân biệt hoa thường), trình độ
+  `ChipRow` A1–C2, nhóm (không bắt buộc), `[Lưu]`, `[Xoá chủ đề]` (error, `ConfirmDialog`). Xoá chủ đề xoá câu hỏi của
+  nó, từ vẫn còn trong từ điển; bị chặn nếu đã có người làm quiz chủ đề đó.
+- **Câu hỏi quiz:** `ChipRow` Từ vựng / Ngữ pháp / Kiểm tra trình độ, ô tìm, `[+ Thêm câu hỏi]`, mỗi câu một `InfoCard`
+  (nội dung 2 dòng + chủ đề/bài · kiểu). Bấm mở trang sửa: chọn loại + chủ đề/bài (menu thả), `AppSegmentedTabs`
+  Trắc nghiệm | Điền từ, nội dung, 4 đáp án có nút chọn đáp án đúng (hoặc 1–5 đáp án chấp nhận), giải thích; nút
+  `[Lưu]` ở `StickyBottomBar`, xoá ở thanh trên. Lỗi theo `QuestionValidator` hiện dưới từng phần. Câu đã có trong lịch
+  sử làm bài không sửa/xoá được (báo bằng snackbar).
+- Lưu xong đẩy lên Firestore; máy người học nhận chủ đề qua `topics` và câu hỏi chủ đề khi mở quiz chủ đề đó.
+
 ## 12. Nhắc học (Đông)
 
 **Hành động chính:** bật/tắt và chọn giờ (lưu ngay như hiện nay).

@@ -1,6 +1,7 @@
 package com.engmate.app.feature.quiz.data
 
 import com.engmate.app.core.contracts.TopicLookup
+import com.engmate.app.core.sync.ContentSync
 import com.engmate.app.feature.quiz.domain.TopicQuestionPreparer
 import com.engmate.app.feature.quiz.domain.TopicQuizBuilder
 import javax.inject.Inject
@@ -16,10 +17,13 @@ import kotlinx.coroutines.sync.withLock
 class RoomTopicQuestionPreparer @Inject constructor(
     private val topics: TopicLookup,
     private val questions: RoomQuestionRepository,
+    private val content: ContentSync,
 ) : TopicQuestionPreparer {
     private val lock = Mutex()
 
     override suspend fun prepare(topicId: Long): Int = lock.withLock {
+        // Questions an admin wrote for the topic come first; a failed fetch just means the local copy is used.
+        try { content.loadTopic(topicId) } catch (c: kotlinx.coroutines.CancellationException) { throw c } catch (_: Exception) { }
         val current = questions.questionsForTopic(topicId)
         if (current.size >= TopicQuizBuilder.MIN_QUESTIONS) return@withLock 0
         val existing = current.map { it.content.trim().lowercase() }.toSet()

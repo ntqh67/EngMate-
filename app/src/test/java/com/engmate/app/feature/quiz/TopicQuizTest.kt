@@ -81,7 +81,7 @@ class TopicQuizTest {
                 override suspend fun wordsOf(topicId: Long) = family
             }
             val questions = RoomQuestionRepository(db.questions(), Clock.fixed(Instant.ofEpochMilli(1), ZoneOffset.UTC))
-            val preparer = RoomTopicQuestionPreparer(lookup, questions)
+            val preparer = RoomTopicQuestionPreparer(lookup, questions, object : com.engmate.app.core.sync.ContentSync { override fun start() = Unit })
             assertEquals(12, preparer.prepare(topicId))
             assertEquals(12, questions.questionsForTopic(topicId).size)
             assertEquals("a second call adds nothing", 0, preparer.prepare(topicId))

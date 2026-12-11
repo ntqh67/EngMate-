@@ -27,6 +27,8 @@ fun SettingsScreen(
     onReminder: () -> Unit,
     onEditProfile: () -> Unit,
     onSignOut: () -> Unit,
+    /** Shown only to admins. */
+    onAdmin: (() -> Unit)? = null,
 ) {
     val state by profile.state.collectAsStateWithLifecycle()
     var confirmSignOut by remember { mutableStateOf(false) }
@@ -39,6 +41,10 @@ fun SettingsScreen(
                 SettingRow(R.drawable.ic_target, "Kiểm tra trình độ", "15 câu để xác định trình độ A1–B2", onPlacement)
                 GroupDivider(56.dp)
                 SettingRow(R.drawable.ic_notifications, "Nhắc học hằng ngày", "Chọn giờ nhận thông báo", onReminder)
+            }
+            if (onAdmin != null) {
+                SectionHeader("Quản trị")
+                SurfaceGroup { SettingRow(R.drawable.ic_settings, "Quản trị nội dung", "Chủ đề và câu hỏi quiz", onAdmin) }
             }
             SectionHeader("Tài khoản")
             SurfaceGroup {
