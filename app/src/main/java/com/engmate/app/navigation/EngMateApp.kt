@@ -36,6 +36,7 @@ import com.engmate.app.feature.notebook.presentation.NotebookScreen
 import com.engmate.app.feature.profile.presentation.*
 import com.engmate.app.feature.progress.presentation.*
 import com.engmate.app.feature.quiz.domain.QuizSource
+import com.engmate.app.feature.quiz.presentation.topics.TopicQuizzesScreen
 
 /** Bottom bar, in design order. */
 enum class MainTab(val label: String, @DrawableRes val icon: Int) {
@@ -77,7 +78,8 @@ enum class MainTab(val label: String, @DrawableRes val icon: Int) {
         if (user != null && stoppedAt != 0L && SystemClock.elapsedRealtime() - stoppedAt > 30_000L) sync.refreshInBackground()
     }
     LaunchedEffect(tab, user?.uid) { if (user != null && tab == MainTab.NOTEBOOK) sync.refreshInBackground() }
-    var learnVocabulary by rememberSaveable { mutableStateOf(false) }
+    // Học tab section: 0 Ngữ pháp, 1 Từ vựng, 2 Quiz (vocabulary topic quizzes).
+    var learnSection by rememberSaveable { mutableIntStateOf(0) }
     var showAuth by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(user) { if (user != null) showAuth = false }
     val needsProfile = user != null && (tab == MainTab.NOTEBOOK || tab == MainTab.PROFILE || quizRoute != null || studyHandbook != null || studyDue)
@@ -152,10 +154,10 @@ enum class MainTab(val label: String, @DrawableRes val icon: Int) {
                 Box(Modifier.fillMaxHeight().widthIn(max = 480.dp).fillMaxWidth()) {
                     when (tab) {
                         MainTab.HOME -> HomeScreen(viewModel(), HomeActions(
-                            onOpenLessons = { learnVocabulary = false; tab = MainTab.LEARN },
+                            onOpenLessons = { learnSection = 0; tab = MainTab.LEARN },
                             onOpenLesson = { lessonId = it },
                             onOpenSearch = { searching = true },
-                            onOpenVocabulary = { learnVocabulary = true; tab = MainTab.LEARN },
+                            onOpenVocabulary = { learnSection = 1; tab = MainTab.LEARN },
                             onReviewDue = { studyDue = true },
                             onOpenNotebook = { tab = MainTab.NOTEBOOK },
                             onPlacement = { openQuiz(QuizRoute.Placement) },
@@ -167,18 +169,22 @@ enum class MainTab(val label: String, @DrawableRes val icon: Int) {
                         MainTab.LEARN -> Column(Modifier.fillMaxSize().statusBarsPadding()) {
                             Text("Học", style = MaterialTheme.typography.headlineMedium,
                                 modifier = Modifier.padding(horizontal = screenPadding).padding(top = Spacing.l, bottom = Spacing.m))
-                            AppSegmentedTabs(listOf("Ngữ pháp", "Từ vựng"), if (learnVocabulary) 1 else 0, { learnVocabulary = it == 1 },
+                            AppSegmentedTabs(listOf("Ngữ pháp", "Từ vựng", "Quiz"), learnSection, { learnSection = it },
                                 Modifier.padding(horizontal = screenPadding))
                             Box(Modifier.weight(1f).consumeWindowInsets(WindowInsets.statusBars)) {
-                                if (learnVocabulary) VocabularyTopicsScreen(viewModel(), onOpenWord = { openWord = it })
-                                else GrammarLessonsScreen(lessons, onOpenLesson = { lessonId = it })
+                                when (learnSection) {
+                                    1 -> VocabularyTopicsScreen(viewModel(), onOpenWord = { openWord = it })
+                                    2 -> TopicQuizzesScreen(viewModel(), onStart = { id ->
+                                        if (user == null) showAuth = true else openQuiz(QuizRoute.Quiz(QuizSource.Topic(id))) })
+                                    else -> GrammarLessonsScreen(lessons, onOpenLesson = { lessonId = it })
+                                }
                             }
                         }
                         MainTab.NOTEBOOK -> if (user == null) LoginPrompt("Sổ tay", onLogin = { showAuth = true }) else NotebookScreen(viewModel(), onOpenWord = { openWord = it }, onStudy = { studyHandbook = it },
-                            onFindWords = { searching = true }, onBrowseTopics = { learnVocabulary = true; tab = MainTab.LEARN },
+                            onFindWords = { searching = true }, onBrowseTopics = { learnSection = 1; tab = MainTab.LEARN },
                             refreshing = syncing, onRefresh = sync::refresh)
                         MainTab.PROFILE -> if (user == null) LoginPrompt("Hồ sơ và tiến độ học", onLogin = { showAuth = true }, icon = R.drawable.ic_chart) else ProfileHomeScreen(profile, progress, onEdit = { editProfile = true }, onSettings = { settingsOpen = true },
-                            onStudy = { learnVocabulary = false; tab = MainTab.LEARN }, onReviewDue = { studyDue = true },
+                            onStudy = { learnSection = 0; tab = MainTab.LEARN }, onReviewDue = { studyDue = true },
                             refreshing = syncing, onRefresh = sync::refresh)
                     }
                 }

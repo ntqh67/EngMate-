@@ -169,6 +169,29 @@ một hàng tiêu đề, không có `TabRow` thứ hai và không lặp tiêu đ
 - **Danh sách từ của chủ đề:** `AppTopBar` tên chủ đề; `ListRow` từ (đậm) + IPA (Noto Sans/hệ thống) + nghĩa; nút loa
   bên phải phát âm nhanh. Trống: `EmptyState` "Chủ đề chưa có từ".
 
+### 3.3 Quiz theo chủ đề từ vựng (Đông) — SRS FR09, UC16
+
+**Hành động chính:** chọn một chủ đề để làm quiz 10 câu.
+
+```
+│ [ Ngữ pháp | Từ vựng | Quiz ]       │
+│ Đã làm quiz 2/15 chủ đề             │ ← LinearProgressWithLabel
+│ ▓▓░░░░░░░░░░░░░░░░                  │
+│ Mỗi bài gồm 10 câu chọn nghĩa…      │
+│ Trình độ A1                         │
+│ (A1) Gia đình & con người    ✓ 90% │
+│      30 từ                          │
+│ ─────────────────────────────────── │
+│ (A1) Đồ ăn               Làm quiz  │
+```
+
+- Nguồn: `TopicLookup.observeTopics()` (đọc qua `WordRepository`, không ghi dữ liệu từ vựng); điểm tốt nhất theo `topicId`
+  từ `observeHistory`. Khách bấm vào chủ đề thì mở Đăng nhập.
+- Câu hỏi: lần đầu làm quiz một chủ đề chưa đủ 10 câu, `RoomTopicQuestionPreparer` sinh câu trắc nghiệm từ từ của chủ đề
+  ("“mother” nghĩa là gì?" và chiều ngược lại; 3 đáp án sai là từ khác cùng chủ đề) và lưu vào bảng `questions` như câu
+  hỏi thường, nên được chấm, lưu lịch sử và hiện trong ngân hàng câu hỏi.
+- **Tải:** skeleton 5 dòng. **Lỗi:** `ErrorState`. **Chưa có chủ đề:** `EmptyState`.
+
 ## 4. Bài lý thuyết (Đông)
 
 **Mục đích:** hiểu một điểm ngữ pháp rồi luyện. **Hành động chính:** `[Làm bài tập (n câu)]` ở `StickyBottomBar`.

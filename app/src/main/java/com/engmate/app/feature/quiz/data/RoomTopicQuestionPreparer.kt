@@ -1,0 +1,31 @@
+package com.engmate.app.feature.quiz.data
+
+import com.engmate.app.core.contracts.TopicLookup
+import com.engmate.app.feature.quiz.domain.TopicQuestionPreparer
+import com.engmate.app.feature.quiz.domain.TopicQuizBuilder
+import javax.inject.Inject
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+
+/**
+ * Stores the topic's built questions in Room through the local repository, so they are graded, kept in quiz history
+ * and listed in the question bank like any other question. Writing locally (not to Firestore) keeps learners, who may
+ * not edit shared content, from pushing anything. A topic that already has a full quiz is left as it is, so once
+ * questions exist an admin's edits and deletions stand; otherwise only questions whose text is new are added.
+ */
+class RoomTopicQuestionPreparer @Inject constructor(
+    private val topics: TopicLookup,
+    private val questions: RoomQuestionRepository,
+) : TopicQuestionPreparer {
+    private val lock = Mutex()
+
+    override suspend fun prepare(topicId: Long): Int = lock.withLock {
+        val current = questions.questionsForTopic(topicId)
+        if (current.size >= TopicQuizBuilder.MIN_QUESTIONS) return@withLock 0
+        val existing = current.map { it.content.trim().lowercase() }.toSet()
+        TopicQuizBuilder.build(topicId, topics.wordsOf(topicId))
+            .filter { it.content.trim().lowercase() !in existing }
+            .onEach { questions.create(it) }
+            .size
+    }
+}
