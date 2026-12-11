@@ -32,3 +32,8 @@ keystore.properties
 /scripts/grammar/emulator/package-lock.json
 **/firebase-debug.log
 **/firestore-debug.log
+/scripts/admin/node_modules/
+/scripts/admin/package-lock.json
+# Firebase service account keys must never be committed.
+*firebase-adminsdk*.json
+*service-account*.json

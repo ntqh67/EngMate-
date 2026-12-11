@@ -513,7 +513,7 @@ Mở từ Hồ sơ (dòng "Bảng xếp hạng tuần" ngay dưới thẻ hồ s
 
 ### 11.1 Quản trị nội dung (Huân: khung, phân quyền, chủ đề; Đông: câu hỏi quiz) — SRS FR14, UC08, UC20
 
-**Quyền:** custom claim `admin` của Firebase Auth (cấp bằng `scripts/admin/set_admin.py`); `SessionUser.isAdmin`.
+**Quyền:** custom claim `admin` của Firebase Auth (cấp bằng `scripts/admin/firebase-admin.mjs`); `SessionUser.isAdmin`.
 Người không phải admin không thấy mục này; nếu vẫn mở được thì hiện `EmptyState` "Bạn không có quyền quản trị".
 Firestore Rules chỉ cho admin ghi `topics`, `questions`, `grammar_*`.
 
