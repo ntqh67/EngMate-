@@ -8,4 +8,10 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:colorAccent">#FF2C71B7</item>
     </style>
+    <!-- Launch splash (core-splashscreen): the EngMate mark on the app background, then Theme.EngMate. -->
+    <style name="Theme.EngMate.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FFF3F9FF</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.EngMate</item>
+    </style>
 </resources>

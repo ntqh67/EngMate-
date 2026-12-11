@@ -169,6 +169,29 @@ một hàng tiêu đề, không có `TabRow` thứ hai và không lặp tiêu đ
 - **Danh sách từ của chủ đề:** `AppTopBar` tên chủ đề; `ListRow` từ (đậm) + IPA (Noto Sans/hệ thống) + nghĩa; nút loa
   bên phải phát âm nhanh. Trống: `EmptyState` "Chủ đề chưa có từ".
 
+### 3.3 Quiz theo chủ đề từ vựng (Đông) — SRS FR09, UC16
+
+**Hành động chính:** chọn một chủ đề để làm quiz 10 câu.
+
+```
+│ [ Ngữ pháp | Từ vựng | Quiz ]       │
+│ Đã làm quiz 2/15 chủ đề             │ ← LinearProgressWithLabel
+│ ▓▓░░░░░░░░░░░░░░░░                  │
+│ Mỗi bài gồm 10 câu chọn nghĩa…      │
+│ Trình độ A1                         │
+│ (A1) Gia đình & con người    ✓ 90% │
+│      30 từ                          │
+│ ─────────────────────────────────── │
+│ (A1) Đồ ăn               Làm quiz  │
+```
+
+- Nguồn: `TopicLookup.observeTopics()` (đọc qua `WordRepository`, không ghi dữ liệu từ vựng); điểm tốt nhất theo `topicId`
+  từ `observeHistory`. Khách bấm vào chủ đề thì mở Đăng nhập.
+- Câu hỏi: lần đầu làm quiz một chủ đề chưa đủ 10 câu, `RoomTopicQuestionPreparer` sinh câu trắc nghiệm từ từ của chủ đề
+  ("“mother” nghĩa là gì?" và chiều ngược lại; 3 đáp án sai là từ khác cùng chủ đề) và lưu vào bảng `questions` như câu
+  hỏi thường, nên được chấm, lưu lịch sử và hiện trong ngân hàng câu hỏi.
+- **Tải:** skeleton 5 dòng. **Lỗi:** `ErrorState`. **Chưa có chủ đề:** `EmptyState`.
+
 ## 4. Bài lý thuyết (Đông)
 
 **Mục đích:** hiểu một điểm ngữ pháp rồi luyện. **Hành động chính:** `[Làm bài tập (n câu)]` ở `StickyBottomBar`.
@@ -449,6 +472,26 @@ Tab Hồ sơ                            Sửa hồ sơ (màn riêng)
 - Chưa có bài tập → ẩn khối độ chính xác.
 - **Trường thêm vào `ProgressState`:** `goalMinutes`, `range`, `days` (danh sách theo khoảng), `activeDays7`, `quizCount` (test).
 
+### 10.1 Bảng xếp hạng tuần (Huân) — SRS FR16, UC07
+
+Mở từ Hồ sơ (dòng "Bảng xếp hạng tuần" ngay dưới thẻ hồ sơ).
+
+```
+│ [←] Bảng xếp hạng tuần             │
+│ ┌ Tuần 7/12 – 13/12 ─────────────┐ │ ← HeroCard
+│ │ Hạng 4                         │ │
+│ │ 150 XP tuần này                │ │
+│ └────────────────────────────────┘ │
+│ Top 5 tuần này                     │
+│ (1) Minh Anh             ⚡320 XP  │ ← hạng 1–3 nền accent
+│ (4) Eastern (bạn)        ⚡150 XP  │ ← dòng của mình nền primaryContainer
+```
+
+- Tuần từ thứ Hai đến Chủ nhật (ISO), id `2026-W50`. XP tuần = tổng `daily_study_stat.xp_earned` trong tuần.
+- Firestore `leaderboard/{tuần}/entries/{uid}` {name, xp, updatedAt}; mỗi máy chỉ ghi dòng của mình (Rules kiểm tra uid).
+- Bằng XP thì cùng hạng (1, 2, 2, 4); người 0 XP không hiện, trừ chính mình. Tối đa 50 người; thấp hơn thì "Ngoài top 50".
+- Chưa có XP: hero thêm câu nhắc + `[Học ngay]`. **Tải:** skeleton. **Lỗi/mất mạng:** `ErrorState` + `[Thử lại]`.
+
 ## 11. Cài đặt (Huân + Đông)
 
 ```
@@ -463,6 +506,34 @@ Tab Hồ sơ                            Sửa hồ sơ (màn riêng)
 │  Đăng xuất                         │ ← error, ConfirmDialog
 │ Phiên bản 0.1.0                    │
 ```
+
+- Mục **Giao diện** (E05): "Chế độ hiển thị" với `AppSegmentedTabs` Theo máy | Sáng | Tối. Lưu trong DataStore
+  `theme_mode`, áp dụng ngay cho toàn app và màu biểu tượng thanh trạng thái; mặc định theo máy.
+- Tài khoản admin có thêm mục **Quản trị** → "Quản trị nội dung" (xem 11.1).
+
+### 11.1 Quản trị nội dung (Huân: khung, phân quyền, chủ đề; Đông: câu hỏi quiz) — SRS FR14, UC08, UC20
+
+**Quyền:** custom claim `admin` của Firebase Auth (cấp bằng `scripts/admin/firebase-admin.mjs`); `SessionUser.isAdmin`.
+Người không phải admin không thấy mục này; nếu vẫn mở được thì hiện `EmptyState` "Bạn không có quyền quản trị".
+Firestore Rules chỉ cho admin ghi `topics`, `questions`, `grammar_*`.
+
+```
+│ [←] Quản trị nội dung              │
+│ [ Chủ đề | Câu hỏi quiz ]          │
+│ 15 chủ đề          [+ Thêm chủ đề] │
+│ (A1) Gia đình & con người        › │
+│      30 từ · 60 câu hỏi            │
+```
+
+- **Chủ đề:** bấm dòng mở `AppBottomSheet` sửa: tên (2–50 ký tự, không trùng, không phân biệt hoa thường), trình độ
+  `ChipRow` A1–C2, nhóm (không bắt buộc), `[Lưu]`, `[Xoá chủ đề]` (error, `ConfirmDialog`). Xoá chủ đề xoá câu hỏi của
+  nó, từ vẫn còn trong từ điển; bị chặn nếu đã có người làm quiz chủ đề đó.
+- **Câu hỏi quiz:** `ChipRow` Từ vựng / Ngữ pháp / Kiểm tra trình độ, ô tìm, `[+ Thêm câu hỏi]`, mỗi câu một `InfoCard`
+  (nội dung 2 dòng + chủ đề/bài · kiểu). Bấm mở trang sửa: chọn loại + chủ đề/bài (menu thả), `AppSegmentedTabs`
+  Trắc nghiệm | Điền từ, nội dung, 4 đáp án có nút chọn đáp án đúng (hoặc 1–5 đáp án chấp nhận), giải thích; nút
+  `[Lưu]` ở `StickyBottomBar`, xoá ở thanh trên. Lỗi theo `QuestionValidator` hiện dưới từng phần. Câu đã có trong lịch
+  sử làm bài không sửa/xoá được (báo bằng snackbar).
+- Lưu xong đẩy lên Firestore; máy người học nhận chủ đề qua `topics` và câu hỏi chủ đề khi mở quiz chủ đề đó.
 
 ## 12. Nhắc học (Đông)
 
@@ -494,6 +565,27 @@ Tab Hồ sơ                            Sửa hồ sơ (màn riêng)
   khi chưa hỗ trợ.
 - Thông báo lỗi/thành công dùng `FeedbackBanner` (icon + màu).
 - Màn khởi động: nền brand + logo mark (theme `windowBackground` và `styles.xml`), không thêm màn splash riêng.
+  Làm bằng `androidx.core:core-splashscreen` (theme `Theme.EngMate.Starting`): logo E trên nền xanh nhạt (tối: nền
+  tối), cùng một kiểu từ Android 8 trở lên; tắt ngay khi khung hình đầu sẵn sàng.
+
+### 13.1 Onboarding (Huân) — chỉ lần mở app đầu tiên
+
+```
+│                          [Bỏ qua]  │
+│            ( icon )                │ ← vòng tròn primaryContainer, icon 48dp
+│   Học từ vựng và ngữ pháp          │ ← headlineSmall
+│   15 chủ đề từ vựng, bài ngữ pháp  │ ← bodyLarge, onSurfaceVariant
+│   A1–B2 có bài tập kèm theo.       │
+│              ● ○ ○                 │ ← chấm trang (trang hiện tại dài hơn)
+│ [            Tiếp            ]     │ ← PrimaryButton ở StickyBottomBar
+```
+
+- 3 trang (`HorizontalPager`, vuốt được): Học từ vựng và ngữ pháp (ic_book) · Quiz, kiểm tra trình độ, luyện phát âm
+  (ic_target) · Chuỗi ngày học, nhắc học, bảng xếp hạng tuần (ic_trophy).
+- Trang 1–2: `[Tiếp]`; trang cuối: `ButtonPair` `[Dùng thử]` (vào Trang chủ khi chưa đăng nhập) và `[Đăng nhập]`.
+  "Bỏ qua" ở góc trên, có ở mọi trang trừ trang cuối.
+- Lưu `onboarding_done` trong DataStore khi xong hoặc bỏ qua; không hiện lại, kể cả khi đăng xuất. Người đang đăng
+  nhập thì "Đăng nhập" ở trang cuối chỉ đưa về Trang chủ.
 
 ## 14. Trạng thái dùng chung
 

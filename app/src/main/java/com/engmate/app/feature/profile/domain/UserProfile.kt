@@ -19,11 +19,11 @@ object ProfileValidator {
     fun errors(input: ProfileInput): Map<ProfileField, String> = buildMap {
         val value = input.normalized()
         if (value.displayName.length !in 2..50 || !value.displayName.matches(Regex("[\\p{L}\\p{M} ]+")))
-            put(ProfileField.NAME, "Họ tên từ 2–50 ký tự, chỉ gồm chữ và khoảng trắng.")
+            put(ProfileField.NAME, "Họ tên không hợp lệ")
         if (value.photoUrl.isNotEmpty() && !validPhoto(value.photoUrl))
             put(ProfileField.PHOTO, "Nhập đường dẫn ảnh HTTPS hợp lệ hoặc để trống.")
         if (value.englishLevel !in levels) put(ProfileField.LEVEL, "Chọn trình độ hợp lệ.")
-        if (value.dailyGoalMinutes.toIntOrNull() !in 5..120) put(ProfileField.GOAL, "Mục tiêu từ 5 đến 120 phút/ngày.")
+        if (value.dailyGoalMinutes.toIntOrNull() !in 5..120) put(ProfileField.GOAL, "Chọn từ 5 đến 120 phút")
     }
     private fun validPhoto(value: String): Boolean = runCatching {
         val uri = java.net.URI(value)

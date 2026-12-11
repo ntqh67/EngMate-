@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.engmate.app.BuildConfig
 import com.engmate.app.R
+import com.engmate.app.core.datastore.ThemeMode
 import com.engmate.app.core.ui.components.*
 import com.engmate.app.core.ui.theme.Spacing
 import com.engmate.app.core.ui.theme.screenPadding
@@ -27,6 +28,9 @@ fun SettingsScreen(
     onReminder: () -> Unit,
     onEditProfile: () -> Unit,
     onSignOut: () -> Unit,
+    /** Shown only to admins. */
+    onAdmin: (() -> Unit)? = null,
+    appearance: AppearanceViewModel? = null,
 ) {
     val state by profile.state.collectAsStateWithLifecycle()
     var confirmSignOut by remember { mutableStateOf(false) }
@@ -39,6 +43,23 @@ fun SettingsScreen(
                 SettingRow(R.drawable.ic_target, "Kiểm tra trình độ", "15 câu để xác định trình độ A1–B2", onPlacement)
                 GroupDivider(56.dp)
                 SettingRow(R.drawable.ic_notifications, "Nhắc học hằng ngày", "Chọn giờ nhận thông báo", onReminder)
+            }
+            appearance?.let { vm ->
+                val mode by vm.themeMode.collectAsStateWithLifecycle()
+                SectionHeader("Giao diện")
+                SurfaceGroup {
+                    Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                            Icon(painterResource(R.drawable.ic_eye), null, tint = MaterialTheme.colorScheme.primary)
+                            Text("Chế độ hiển thị", style = MaterialTheme.typography.titleMedium)
+                        }
+                        AppSegmentedTabs(ThemeMode.entries.map { it.label }, mode.ordinal, { vm.setThemeMode(ThemeMode.entries[it]) })
+                    }
+                }
+            }
+            if (onAdmin != null) {
+                SectionHeader("Quản trị")
+                SurfaceGroup { SettingRow(R.drawable.ic_settings, "Quản trị nội dung", "Chủ đề và câu hỏi quiz", onAdmin) }
             }
             SectionHeader("Tài khoản")
             SurfaceGroup {

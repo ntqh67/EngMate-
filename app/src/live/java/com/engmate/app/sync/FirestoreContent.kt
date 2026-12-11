@@ -33,7 +33,9 @@ import kotlinx.coroutines.flow.callbackFlow
  *   grammar_catalog/{id}  title, level, summary, orderIndex, contentVersion (metadata-only list row)
  *   grammar_lessons/{id}  title, level, summary, content, examples[{en, vi}], orderIndex, updatedAt
  *   questions/{id}        lessonId, topicId, isPlacement, answerType, content, explanation,
- *                         options[{content, isCorrect}], createdAt
+ *                         options[{content, isCorrect}], createdAt, published
+ *   topics/{id}           title, level, category, updatedAt, deleted (a deleted topic stays as a marker so
+ *                         devices that seeded it remove it too)
  *
  * Documents that fail the app's validators are ignored on read, so a typo in the Firebase console
  * cannot put broken content on users' phones.
@@ -48,6 +50,7 @@ class FirestoreContent @Inject constructor(@ApplicationContext internal val cont
     fun lessons() = firestore?.collection(LESSONS)
     fun questions() = firestore?.collection(QUESTIONS)
     fun catalog() = firestore?.collection(CATALOG)
+    fun topics() = firestore?.collection(TOPICS)
 
     // Writes are not awaited: Firestore queues them on the device and sends them when the network is back.
     fun putLesson(lesson: GrammarLessonEntity) {
@@ -67,6 +70,28 @@ class FirestoreContent @Inject constructor(@ApplicationContext internal val cont
         }.commit().addOnFailureListener { log("delete lesson $id", it) }
     }
 
+    fun putTopic(topic: com.engmate.app.feature.vocabulary.data.local.TopicEntity, updatedAt: Long) {
+        topics()?.document(topic.id.toString())?.set(mapOf("title" to topic.title, "level" to topic.description, "category" to topic.category,
+            "updatedAt" to updatedAt, "deleted" to false))?.addOnFailureListener { log("put topic ${topic.id}", it) }
+    }
+
+    /**
+     * Mark an admin topic changed after its questions changed, so learners' topic listeners fetch them again. Only an
+     * existing topic document is touched (update, not set): built-in topics have none and need none, since their quiz
+     * fetches the questions on opening.
+     */
+    fun touchTopic(id: Long, updatedAt: Long) {
+        topics()?.document(id.toString())?.update("updatedAt", updatedAt)
+    }
+
+    fun deleteTopic(id: Long, questionIds: List<Long>, updatedAt: Long) {
+        val db = firestore ?: return
+        db.batch().apply {
+            questionIds.forEach { delete(db.collection(QUESTIONS).document(it.toString())) }
+            set(db.collection(TOPICS).document(id.toString()), mapOf("deleted" to true, "updatedAt" to updatedAt))
+        }.commit().addOnFailureListener { log("delete topic $id", it) }
+    }
+
     fun deleteQuestion(id: Long) {
         questions()?.document(id.toString())?.delete()?.addOnFailureListener { log("delete question $id", it) }
     }
@@ -75,6 +100,7 @@ class FirestoreContent @Inject constructor(@ApplicationContext internal val cont
         const val LESSONS = "grammar_lessons"
         const val QUESTIONS = "questions"
         const val CATALOG = "grammar_catalog"
+        const val TOPICS = "topics"
         const val TAG = "FirestoreContent"
         fun log(what: String, error: Throwable) = Log.w(TAG, "Firestore $what failed", error)
     }
@@ -102,6 +128,8 @@ fun QuestionWithOptions.toRemote(): Map<String, Any?> = mapOf(
     "options" to options.sortedWith(compareBy({ it.orderIndex }, { it.id }))
         .map { mapOf("content" to it.content, "isCorrect" to it.isCorrect) },
     "createdAt" to question.createdAt,
+    // Learners only query published content; anything an admin saves from the app is published at once.
+    "published" to true,
 )
 
 // ---- Firestore -> Room (null = invalid document, skip it) ----

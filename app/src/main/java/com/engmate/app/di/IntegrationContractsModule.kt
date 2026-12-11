@@ -1,6 +1,5 @@
 package com.engmate.app.di
 
-import com.engmate.app.core.contracts.EmptyTopicLookup
 import com.engmate.app.core.contracts.ProgressRecorder
 import com.engmate.app.core.contracts.TopicLookup
 import dagger.Module
@@ -15,6 +14,7 @@ object IntegrationContractsModule {
     @Provides @Singleton fun progressRecorder(study: com.engmate.app.feature.progress.data.local.StudyDao): ProgressRecorder =
         com.engmate.app.feature.progress.data.RoomProgressRecorder(study)
 
-    // Khang: when the real implementation exists, replace only this line; do not change the callers.
-    @Provides @Singleton fun topicLookup(): TopicLookup = EmptyTopicLookup()
+    // Read-only view of the vocabulary topics through WordRepository (topic quizzes, question bank, history titles).
+    @Provides @Singleton fun topicLookup(words: com.engmate.app.feature.vocabulary.domain.WordRepository): TopicLookup =
+        com.engmate.app.feature.quiz.data.VocabularyTopicLookup(words)
 }
