@@ -1,0 +1,174 @@
+{
+  "dataset": "engmate-brehe-vietnamese-bodies-v1",
+  "note": "Vietnamese adaptations of Brehe's Grammar Anatomy chapters, written by the EngMate team in the app's card format. Same license as the source: CC BY-SA 4.0.",
+  "lessons": {
+    "101": {
+      "content": "Ngữ pháp là gì: hệ thống quy tắc giúp ta tạo câu và hiểu câu của người khác.\n• Mọi ngôn ngữ đều có ngữ pháp, kể cả khi người nói chưa từng học quy tắc.\n• Ở đây, ngữ pháp là cách câu thật sự vận hành, không phải lời khuyên văn phong như \"đừng kết thúc câu bằng giới từ\".\nTrật tự từ:\n• Đổi chỗ chủ ngữ và tân ngữ làm đổi nghĩa: Alicia caught Devlin khác Devlin caught Alicia.\n• Có chỗ đổi được mà nghĩa giữ nguyên: Alicia and Devlin = Devlin and Alicia.\nDạng của đại từ:\n• Trước động từ (vị trí chủ ngữ) dùng he, she.\n• Sau động từ (vị trí tân ngữ) dùng him, her.\nLưu ý: tiếng Việt giữ nguyên \"anh ấy\" ở mọi vị trí, còn tiếng Anh đổi dạng đại từ theo vị trí trong câu.",
+      "examples": [
+        {"en": "On Tuesday, Alicia caught Devlin in the wine cellar.", "vi": "Hôm thứ Ba, Alicia bắt gặp Devlin trong hầm rượu."},
+        {"en": "Alicia and Devlin are characters in Hitchcock’s film Notorious.", "vi": "Alicia và Devlin là nhân vật trong phim Notorious của Hitchcock."},
+        {"en": "He caught her in the wine cellar. She caught him in the wine cellar.", "vi": "Anh ấy bắt gặp cô ấy trong hầm rượu. Cô ấy bắt gặp anh ấy trong hầm rượu."}
+      ]
+    },
+    "102": {
+      "content": "Cấu trúc: Chủ ngữ + Vị ngữ\n• Birds (chủ ngữ) + fly (vị ngữ).\nChủ ngữ:\n• Cho biết câu nói về ai hoặc cái gì.\n• Thường đứng đầu câu, trước vị ngữ.\nVị ngữ:\n• Cho biết chủ ngữ làm gì, đã làm gì, hoặc mô tả chủ ngữ.\nĐơn và đầy đủ:\n• Chủ ngữ đơn là danh từ chính (birds); chủ ngữ đầy đủ là cả cụm (most birds in the United States).\n• Vị ngữ đơn là động từ chính (fly); vị ngữ đầy đủ gồm cả từ bổ nghĩa (fly well).\nLưu ý: bài này nói về câu kể (câu trần thuật), không phải câu hỏi hay câu mệnh lệnh.",
+      "examples": [
+        {"en": "Birds fly.", "vi": "Chim bay."},
+        {"en": "The cat sleeps.", "vi": "Con mèo ngủ."},
+        {"en": "Most birds in the United States fly well.", "vi": "Hầu hết các loài chim ở Mỹ bay giỏi."}
+      ]
+    },
+    "103": {
+      "content": "Cấu trúc:\n• Hiện tại đơn: V / V-s (he phones).\n• Quá khứ đơn: V-ed / V2 (phoned, built).\n• Tương lai đơn: will + V (will phone).\n• Hiện tại hoàn thành: have/has + V3 (have called).\n• Quá khứ hoàn thành: had + V3 (had called).\n• Tương lai hoàn thành: will have + V3 (will have called).\n• Tiếp diễn: be + V-ing (am phoning, will be phoning).\nCách dùng:\n• Thì đơn: hành động ở hiện tại, quá khứ hoặc tương lai.\n• Thì hoàn thành: hành động đã xong trước một mốc thời gian.\n• Thì tiếp diễn: hành động đang diễn ra tại một thời điểm.\nDấu hiệu: today, right now, already, by noon yesterday\nQuy tắc thêm -ed: phần lớn động từ thêm -d/-ed (phoned, talked); một số đổi sang -t (build → built).\nLưu ý: quá khứ phân từ (V3) của đa số động từ giống dạng quá khứ (V2); động từ bất quy tắc phải học thuộc (go – went – gone).",
+      "examples": [
+        {"en": "Today I will phone my mother.", "vi": "Hôm nay tôi sẽ gọi điện cho mẹ."},
+        {"en": "I’m phoning my mother right now.", "vi": "Tôi đang gọi điện cho mẹ ngay lúc này."},
+        {"en": "I have called my mother today.", "vi": "Hôm nay tôi đã gọi cho mẹ rồi."},
+        {"en": "I had called my mother by noon yesterday.", "vi": "Trước trưa hôm qua tôi đã gọi cho mẹ."}
+      ]
+    },
+    "104": {
+      "content": "Danh từ: từ gọi tên người, nơi chốn, sự vật hoặc ý niệm.\n• Người: teacher, student, Mr. Morton.\n• Nơi chốn: kitchen, Main Street, St. Louis.\n• Sự vật: pen, computer, smart phone.\n• Ý niệm: science, truth, democracy.\nĐộng từ: từ chỉ hành động hoặc trạng thái.\n• Động từ hành động: sit, run, sing, think, wait.\n• Động từ nối (linking verb): be (am, is, are, was, were…), seem, become.\nCấu trúc: Chủ ngữ (danh từ) + Vị ngữ (động từ)\n• Hammerstein + composed.\nLưu ý: chủ ngữ đơn thường là danh từ, còn vị ngữ đơn luôn là động từ. Phần lớn động từ tiếng Anh là động từ hành động; động từ nối ít hơn nhiều.",
+      "examples": [
+        {"en": "Hammerstein composed.", "vi": "Hammerstein đã sáng tác."},
+        {"en": "George loves Ethel.", "vi": "George yêu Ethel."},
+        {"en": "Pearl painted Mr. Morton’s porch.", "vi": "Pearl đã sơn hiên nhà của ông Morton."}
+      ]
+    },
+    "105": {
+      "content": "Tính từ: từ bổ nghĩa cho danh từ, mô tả hoặc giới hạn nghĩa của danh từ.\n• Thường đứng trước danh từ: the irritable, unfriendly man.\n• Ví dụ: tall, short, old, new, clean, empty.\nCụm danh từ: danh từ cùng các từ bổ nghĩa, dùng như một khối.\n• The man → the man in our neighborhood → the irritable, unfriendly man in our neighborhood.\nMạo từ: a, an, the (một nhóm nhỏ của tính từ).\n• a/an là mạo từ không xác định; the là mạo từ xác định, chỉ một vật cụ thể.\nQuy tắc a/an: chọn theo âm đầu, không theo chữ cái đầu.\n• a + phụ âm: a child, a union, a unicorn.\n• an + nguyên âm: an honest man, an uninvited guest, an M.D.\nCấu trúc:\n• So sánh hơn: adj-er / more + adj + than (taller than, more careful than).\n• So sánh nhất: the + adj-est / the most + adj (the tallest, the most careful).\nLưu ý: tính từ một âm tiết thêm -er/-est; tính từ dài dùng more/most. Bất quy tắc: good – better – best, bad – worse – worst.",
+      "examples": [
+        {"en": "The irritable, unfriendly man in our neighborhood never smiles.", "vi": "Người đàn ông cáu kỉnh, khó gần trong khu phố chúng tôi chẳng bao giờ cười."},
+        {"en": "An honest man told us the truth.", "vi": "Một người đàn ông trung thực đã nói sự thật với chúng tôi."},
+        {"en": "My brother is taller than me.", "vi": "Anh trai tôi cao hơn tôi."}
+      ]
+    },
+    "106": {
+      "content": "Trạng từ: từ bổ nghĩa cho động từ, tính từ hoặc trạng từ khác.\nCách dùng:\n• Bổ nghĩa động từ: cho biết khi nào, ở đâu, vì sao, như thế nào (He ran quickly).\n• Bổ nghĩa tính từ: đứng ngay trước tính từ (bright red).\n• Bổ nghĩa trạng từ khác: đứng ngay trước trạng từ đó (quite quickly).\nCấu trúc: trợ động từ + trạng từ + động từ chính\n• He had finally stopped the noise.\nLưu ý: từ đứng giữa trợ động từ và động từ chính là trạng từ. Nhiều trạng từ có đuôi -ly (quickly, slowly), nhưng không phải tất cả (very, quite, soon).",
+      "examples": [
+        {"en": "He ran quickly.", "vi": "Anh ấy chạy nhanh."},
+        {"en": "He had finally stopped the noise.", "vi": "Cuối cùng anh ấy đã dập tắt tiếng ồn."},
+        {"en": "The bright red car sped away.", "vi": "Chiếc xe đỏ tươi phóng đi."},
+        {"en": "Mr. Morton ran quite quickly.", "vi": "Ông Morton chạy khá nhanh."}
+      ]
+    },
+    "107": {
+      "content": "Giới từ: từ ngắn nối một cụm danh từ (tân ngữ của giới từ) với từ khác trong câu.\nCấu trúc: giới từ + tân ngữ = cụm giới từ\n• in + the room\n• to + our house\n• for + your birthday\nCách dùng:\n• Cụm giới từ thường bổ nghĩa cho danh từ hoặc động từ.\n• Đôi khi bổ nghĩa cho tính từ hoặc trạng từ.\nGiới từ thường gặp: about, above, after, at, before, between, by, for, from, in, into, of, on, to, under, with, without.\nLưu ý: giới từ thường đứng trước tân ngữ của nó. Tiếng Anh chỉ có khoảng một trăm giới từ, nên rất đáng học thuộc.",
+      "examples": [
+        {"en": "The book is in the room.", "vi": "Quyển sách ở trong phòng."},
+        {"en": "We walked to our house.", "vi": "Chúng tôi đi bộ về nhà."},
+        {"en": "This gift is for your birthday.", "vi": "Món quà này dành cho sinh nhật của bạn."}
+      ]
+    },
+    "108": {
+      "content": "Đại từ: từ thay cho một danh từ đã nhắc trước đó (gọi là tiền ngữ).\n• George loves Ethel → He loves her.\nNgôi:\n• Ngôi thứ nhất: I, me, my, mine; we, us, our, ours.\n• Ngôi thứ hai: you, your, yours (số ít và số nhiều giống nhau).\n• Ngôi thứ ba: he, she, it; they, them, their, theirs.\nGiống (ngôi thứ ba số ít):\n• Giống đực: he, him, his. Giống cái: she, her, hers. Trung tính: it, its.\nCấu trúc:\n• Chủ ngữ: I, you, he, she, it, we, they.\n• Tân ngữ: me, you, him, her, it, us, them.\n• Sở hữu: my/mine, your/yours, his, her/hers, its, our/ours, their/theirs.\nLưu ý: chọn dạng theo vị trí. Trước động từ dùng dạng chủ ngữ (He loves…), sau động từ dùng dạng tân ngữ (…loves her).",
+      "examples": [
+        {"en": "Gershwin composed. He composed.", "vi": "Gershwin sáng tác. Ông ấy sáng tác."},
+        {"en": "George loves Ethel. He loves her.", "vi": "George yêu Ethel. Anh ấy yêu cô ấy."},
+        {"en": "Pearl painted Mr. Morton’s porch. She painted his porch.", "vi": "Pearl sơn hiên nhà ông Morton. Cô ấy sơn hiên nhà ông ấy."}
+      ]
+    },
+    "109": {
+      "content": "Bổ ngữ: thành phần hoàn chỉnh nghĩa của động từ. Thiếu nó, câu như He seems… hay She gave… còn dang dở.\nCấu trúc:\n• Tính từ vị ngữ: S + động từ nối + tính từ (He seems friendly).\n• Danh từ vị ngữ: S + động từ nối + danh từ (We are teachers).\n• Tân ngữ trực tiếp: S + V + O (She wrote a novel).\n• Tân ngữ gián tiếp: S + V + O gián tiếp + O trực tiếp (He gave me a book).\n• Bổ ngữ của tân ngữ: S + V + O + bổ ngữ (They elected her president).\nĐộng từ nối thường gặp: be, seem, become, appear, look, feel.\nCách dùng:\n• Sau động từ nối, bổ ngữ mô tả chủ ngữ (tính từ hoặc danh từ).\n• Sau động từ hành động, tân ngữ nhận hành động.\nLưu ý: động từ có tân ngữ trực tiếp là ngoại động từ (transitive); không có là nội động từ (intransitive). Động từ nối không bao giờ là ngoại động từ.",
+      "examples": [
+        {"en": "This chapter looks easy.", "vi": "Chương này trông dễ."},
+        {"en": "He seems friendly.", "vi": "Anh ấy có vẻ thân thiện."},
+        {"en": "They became calm and quiet.", "vi": "Họ trở nên bình tĩnh và im lặng."},
+        {"en": "We are also teachers.", "vi": "Chúng tôi cũng là giáo viên."}
+      ]
+    },
+    "110": {
+      "content": "Liên từ: từ nối một từ hoặc nhóm từ với một từ hoặc nhóm từ tương đương.\nLiên từ đẳng lập: and, but, or, nor, for, so, yet.\n• Nối hai thành phần ngang hàng: từ với từ, cụm với cụm, câu với câu.\nCấu trúc:\n• Chủ ngữ ghép: You or I + have to clean up.\n• Động từ ghép: We hiked, swam and sailed.\n• Câu ghép: I went to the garage, and I found my bike.\nLiên từ phụ thuộc: because, before, after, although, if, when, while.\n• Mở đầu một mệnh đề phụ và nối nó vào mệnh đề chính.\nLưu ý: liên từ đẳng lập (FANBOYS) nối các phần ngang hàng; liên từ phụ thuộc làm một mệnh đề phụ thuộc vào mệnh đề khác.",
+      "examples": [
+        {"en": "You or I have to clean up this mess.", "vi": "Bạn hoặc tôi phải dọn chỗ bừa bộn này."},
+        {"en": "We hiked, swam and sailed until dark.", "vi": "Chúng tôi leo núi, bơi và chèo thuyền đến tối."},
+        {"en": "You can behave or leave.", "vi": "Bạn hãy cư xử đàng hoàng hoặc đi về."}
+      ]
+    },
+    "111": {
+      "content": "Mệnh đề: đơn vị gồm một chủ ngữ và một vị ngữ.\n• Mệnh đề độc lập: tự đứng thành câu hoàn chỉnh.\n• Mệnh đề phụ thuộc: không tự đứng được, phải gắn vào mệnh đề độc lập.\nCấu trúc:\n• Câu đơn: 1 mệnh đề độc lập.\n• Câu ghép: 2+ mệnh đề độc lập + liên từ đẳng lập (and, but, or…).\n• Câu phức: 1 mệnh đề độc lập + 1+ mệnh đề phụ thuộc (because, before, when…).\nDấu hiệu: and, but, or, because, before, when, although\nLưu ý: câu đơn vẫn có thể dài, với chủ ngữ ghép hoặc động từ ghép (Alphonse and I went…, found…, and drove…), miễn là chỉ có một mệnh đề.",
+      "examples": [
+        {"en": "I went to the garage.", "vi": "Tôi đi ra gara."},
+        {"en": "Alphonse and I went to the garage, found his car, and drove it home.", "vi": "Alphonse và tôi ra gara, tìm thấy xe của anh ấy và lái về nhà."},
+        {"en": "I went to the garage, and I found my bike.", "vi": "Tôi ra gara, và tôi tìm thấy xe đạp."},
+        {"en": "I went to the garage because I needed my bike.", "vi": "Tôi ra gara vì tôi cần xe đạp."}
+      ]
+    },
+    "112": {
+      "content": "Đại từ quan hệ: who, whom, whose, which, that.\n• who: chỉ người, làm chủ ngữ (the man who spoke to you).\n• whom: chỉ người, làm tân ngữ (the man whom you saw).\n• whose: chỉ sở hữu (the woman whose car you hit).\n• which: chỉ vật (the car, which is a total wreck).\n• that: chỉ người hoặc vật (the car that you hit).\nTrạng từ quan hệ: where, when, why (the restaurant where we first met).\nCấu trúc: danh từ + đại từ quan hệ + phần còn lại của mệnh đề\n• The man + who + spoke to you + is my uncle.\nCách dùng:\n• Mệnh đề quan hệ bổ nghĩa cho danh từ đứng ngay trước nó, giống một tính từ.\n• Dùng để gộp hai câu thành một câu phức.\nLưu ý: mệnh đề quan hệ luôn đứng sau danh từ nó bổ nghĩa và không di chuyển được như mệnh đề trạng ngữ. Đại từ quan hệ thay cho chính danh từ đó.",
+      "examples": [
+        {"en": "The man who spoke to you is my uncle.", "vi": "Người đàn ông nói chuyện với bạn là chú tôi."},
+        {"en": "I got the job, which is part-time.", "vi": "Tôi được nhận công việc đó, một việc bán thời gian."},
+        {"en": "I borrowed the broom from the woman whose house I rent.", "vi": "Tôi mượn cây chổi của người phụ nữ có căn nhà tôi đang thuê."}
+      ]
+    },
+    "114": {
+      "content": "Cấu trúc:\n• Mệnh đề trạng ngữ: liên từ phụ thuộc + S + V (because I needed my bike).\n• Mệnh đề quan hệ: danh từ + who/which/that/where + … (the man who told me).\n• Mệnh đề danh từ: that/if/whether/từ để hỏi + S + V (that he will come).\nCách dùng:\n• Mệnh đề trạng ngữ bổ nghĩa cho động từ, tính từ, trạng từ và thường di chuyển được trong câu.\n• Mệnh đề quan hệ bổ nghĩa cho danh từ đứng trước và không di chuyển được.\n• Mệnh đề danh từ đóng vai trò danh từ: chủ ngữ, tân ngữ…\nMẹo: thử thay mệnh đề bằng something. Nếu câu vẫn đúng, đó là mệnh đề danh từ (I think that he will come → I think something).\nLưu ý: that mở đầu được cả mệnh đề quan hệ (the car that you hit) lẫn mệnh đề danh từ (I think that he will come). Xem nó đứng sau danh từ hay sau động từ.",
+      "examples": [
+        {"en": "Ed is the man who told me that story.", "vi": "Ed là người đã kể cho tôi câu chuyện đó."},
+        {"en": "We ate at the restaurant in Portland where we first met.", "vi": "Chúng tôi ăn ở nhà hàng tại Portland, nơi lần đầu chúng tôi gặp nhau."},
+        {"en": "I wonder if he will come to the party.", "vi": "Tôi tự hỏi liệu anh ấy có đến bữa tiệc không."},
+        {"en": "I think that he will come.", "vi": "Tôi nghĩ là anh ấy sẽ đến."}
+      ]
+    },
+    "115": {
+      "content": "Cấu trúc:\n• Chủ động: S + V + O (The batter hit the ball).\n• Bị động: O + be + V3 (+ by S) (The ball was hit by the batter).\nCách dùng:\n• Chủ động: chủ ngữ thực hiện hành động.\n• Bị động: chủ ngữ nhận hành động; người thực hiện bị lược bỏ hoặc chuyển ra cuối câu sau by.\nNgoại động từ: chỉ động từ có tân ngữ trực tiếp mới chuyển sang bị động được.\n• He sang a song (có tân ngữ) → A song was sung.\n• He sang (không có tân ngữ) → không có dạng bị động.\nLưu ý: trong câu bị động, động từ chính luôn ở dạng quá khứ phân từ (V3) và trợ động từ ngay trước nó là một dạng của be. Động từ nối không có dạng bị động.",
+      "examples": [
+        {"en": "The batter hit the ball.", "vi": "Cầu thủ đánh bóng đã đánh trúng quả bóng."},
+        {"en": "The ball was hit.", "vi": "Quả bóng đã bị đánh."},
+        {"en": "The ball was hit by the batter.", "vi": "Quả bóng đã bị cầu thủ đánh bóng đánh."}
+      ]
+    },
+    "117": {
+      "content": "Thán từ: từ hoặc cụm từ bộc lộ cảm xúc như ngạc nhiên, đau, vui hay khen ngợi.\n• Ví dụ: Wow!, Oh!, Ouch!, Cool!, Good grief!\nCách dùng:\n• Đứng một mình, kết thúc bằng dấu chấm, chấm hỏi hoặc chấm than.\n• Gắn vào câu bằng dấu phẩy hoặc gạch ngang: Oh, I forgot!\nTám từ loại: danh từ, đại từ, động từ, tính từ, trạng từ, giới từ, liên từ, thán từ.\nLưu ý: thán từ không đóng vai trò ngữ pháp trong câu. Khi phân tích câu, có thể bỏ qua thán từ.",
+      "examples": [
+        {"en": "Good grief! Cool!", "vi": "Trời đất ơi! Tuyệt!"},
+        {"en": "What now?", "vi": "Giờ sao nữa đây?"},
+        {"en": "Wow!", "vi": "Chà!"},
+        {"en": "Oy!", "vi": "Ôi trời!"}
+      ]
+    },
+    "118": {
+      "content": "Danh động từ (gerund): động từ thêm -ing dùng như danh từ.\nCấu trúc:\n• Làm chủ ngữ: V-ing + V (Swimming is fun).\n• Làm tân ngữ: S + V + V-ing (I enjoy baking).\n• Có tân ngữ riêng: S + V + V-ing + O (I enjoy baking cakes).\nĐộng từ thường đi với V-ing: enjoy, finish, avoid, mind, keep, suggest.\nPhân từ (participle): dạng -ing hoặc -ed dùng như tính từ (a running man, a broken cup).\nLưu ý: danh động từ vẫn giữ tính chất động từ, nên có thể có tân ngữ và được trạng từ bổ nghĩa (reading books quickly).",
+      "examples": [
+        {"en": "I enjoy baking. And I enjoy hiking.", "vi": "Tôi thích làm bánh. Và tôi thích đi bộ đường dài."},
+        {"en": "And I also enjoy reading.", "vi": "Và tôi cũng thích đọc sách."},
+        {"en": "I enjoy baking cakes. I enjoy reading books.", "vi": "Tôi thích nướng bánh ngọt. Tôi thích đọc sách."}
+      ]
+    },
+    "119": {
+      "content": "Động từ nguyên mẫu: to + động từ (to laugh, to be, to read).\nCấu trúc:\n• Làm chủ ngữ: To V + … (To quit now would be a mistake).\n• Làm tân ngữ: S + V + to V (He likes to run).\n• Bổ nghĩa danh từ: N + to V (a book to read).\n• Chỉ mục đích: S + V + to V (She came to help).\nMẹo: nếu thay to V bằng V-ing mà nghĩa không đổi (He likes to run → He likes running), đó là nguyên mẫu dùng như danh từ.\nLưu ý: nguyên mẫu không bao giờ là động từ chính của câu. Động từ khuyết thiếu (can, must, will…) không có dạng to V.",
+      "examples": [
+        {"en": "To quit now would be a mistake.", "vi": "Bỏ cuộc lúc này sẽ là một sai lầm. (to quit làm chủ ngữ)"},
+        {"en": "He likes to run.", "vi": "Anh ấy thích chạy. (to run làm tân ngữ)"},
+        {"en": "I need a book to read.", "vi": "Tôi cần một cuốn sách để đọc. (to read bổ nghĩa cho book)"}
+      ]
+    },
+    "120": {
+      "content": "Đại từ phản thân: đại từ nhân xưng + -self/-selves.\n• myself, yourself, himself, herself, itself, oneself.\n• ourselves, yourselves, themselves.\nCách dùng:\n• Nhấn mạnh: I’ll do the job myself! (bỏ đi câu vẫn đúng nghĩa).\n• Hành động tác động lên chính chủ ngữ: Jim hurt himself.\nĐại từ chỉ định: this, that, these, those.\n• this/these chỉ người, vật ở gần; that/those chỉ người, vật ở xa.\n• Dùng cho thứ có ngay trong ngữ cảnh: This is mine. Those are yours.\nLưu ý: không có ourself, themself hay hisself. Khi phần đầu là số nhiều thì phần sau cũng số nhiều (ourselves, themselves).",
+      "examples": [
+        {"en": "I’ll do the job myself!", "vi": "Tôi sẽ tự mình làm việc này!"},
+        {"en": "All right, do it yourself.", "vi": "Được rồi, bạn tự làm đi."},
+        {"en": "Jim hurt himself.", "vi": "Jim tự làm mình bị thương."},
+        {"en": "June found herself in an enviable situation.", "vi": "June thấy mình ở trong một hoàn cảnh đáng ghen tị."}
+      ]
+    },
+    "121": {
+      "content": "Chủ ngữ giả it: đưa chủ ngữ dài về cuối câu để câu tự nhiên hơn.\nCấu trúc:\n• It + be + tính từ + to V (It is difficult to admit my mistakes).\n• It + be + tính từ + that + mệnh đề (It is true that I made mistakes).\nCách dùng:\n• Chủ ngữ thật là cụm to V hoặc mệnh đề that, đứng sau động từ.\n• Câu dùng it thường nghe tự nhiên hơn câu đặt chủ ngữ dài ở đầu.\nChủ ngữ giả there: There is/are + danh từ (There is a book on the table).\nLưu ý: it trong câu về thời tiết, thời gian (It is raining, It is five o’clock) không phải chủ ngữ giả mà là đại từ không xác định.",
+      "examples": [
+        {"en": "To admit my mistakes is difficult. It is difficult to admit my mistakes.", "vi": "Thừa nhận sai lầm của mình thật khó."},
+        {"en": "That I made mistakes is true. It is true that I made mistakes.", "vi": "Đúng là tôi đã mắc sai lầm."},
+        {"en": "To trust him is difficult. It is difficult to trust him.", "vi": "Tin anh ta thật khó."},
+        {"en": "To understand the theory requires patience. It requires patience to understand the theory.", "vi": "Hiểu được lý thuyết này cần sự kiên nhẫn."}
+      ]
+    },
+    "122": {
+      "content": "Dấu phẩy chen: cặp dấu phẩy tách phần giải thích chen giữa câu, giống một cặp ngoặc đơn.\nCấu trúc: S, phần chen, V…\n• My brother, a doctor, lives in Hanoi.\n• The car, which is a total wreck, is a Chevrolet.\nCách dùng:\n• Bỏ phần chen đi, câu vẫn đúng và đủ nghĩa.\n• Có thể thay cặp phẩy bằng cặp ngoặc đơn hoặc cặp gạch ngang.\nLưu ý: lỗi hay gặp nhất là quên dấu phẩy thứ hai. Đã mở phẩy thì phải đóng phẩy.",
+      "examples": [
+        {"en": "My brother, a doctor, lives in Hanoi.", "vi": "Anh trai tôi, một bác sĩ, sống ở Hà Nội."},
+        {"en": "The car, which is a total wreck, is a Chevrolet.", "vi": "Chiếc xe, giờ đã nát hoàn toàn, là một chiếc Chevrolet."},
+        {"en": "Our teacher, Ms. Lan, gave us extra homework.", "vi": "Cô giáo của chúng tôi, cô Lan, giao thêm bài tập về nhà."}
+      ]
+    }
+  }
+}
