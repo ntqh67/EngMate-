@@ -7,7 +7,10 @@ import com.engmate.app.core.database.EngMateDatabase
 import com.engmate.app.feature.dictionary.data.ApiDictionaryRepository
 import com.engmate.app.feature.dictionary.data.remote.DictionaryApi
 import com.engmate.app.feature.dictionary.data.remote.EntryDto
+import com.engmate.app.feature.dictionary.data.WordList
 import com.engmate.app.feature.dictionary.domain.LookupResult
+import com.engmate.app.feature.dictionary.domain.SpellSuggester
+import com.engmate.app.feature.home.presentation.SearchState
 import com.engmate.app.feature.home.presentation.searchFlow
 import com.engmate.app.feature.vocabulary.data.RoomWordRepository
 import com.engmate.app.feature.vocabulary.data.local.WordEntity
@@ -102,31 +105,39 @@ class DictionarySearchTest {
         assertTrue(api.calls.isEmpty())
     }
 
-    @Test fun searchShowsLocalFirstThenPutsTheDictionaryHitOnTop() = runBlocking<Unit> {
-        db.vocabulary().insertWord(WordEntity(word = "hello world", meaningEn = "a first program"))
-        val api = FakeApi()
-        val dictionary = ApiDictionaryRepository(api, words)
-        val states = searchFlow("hello", words, dictionary).toList()
-        assertEquals(2, states.size)
-        assertTrue("local results while the lookup runs", states[0].searching)
-        assertEquals(listOf("hello world"), states[0].results.map { it.word })
-        assertEquals(listOf("hello", "hello world"), states[1].results.map { it.word })
-        assertFalse(states[1].searching)
-        assertTrue("the search shows the hit but does not save it", words.search("hello").none { it.word == "hello" })
+    private val list = WordList.parse(sequenceOf("bean\t35", "beautiful\t10", "beauty\t20", "hello\t10", "help\t10", "hell\t35", "receive\t10"))
+    private val noSpell = SpellSuggester { emptyList() }
 
-        dictionary.lookup("hello", save = true)   // what opening the word does
-        val again = searchFlow("hello", words, dictionary).toList()
-        assertEquals("saved word is an exact local match: no further call", 2, api.calls.size)
-        assertEquals(1, again.size)
+    @Test fun typingShowsSavedWordsThenListSuggestionsWithoutGoingOnline() = runBlocking<Unit> {
+        db.vocabulary().insertWord(WordEntity(word = "beauty", meaningEn = "the quality of being pleasing"))
+        val states = searchFlow("bea", words, { list }, noSpell).toList()
+        assertEquals(1, states.size)
+        assertEquals(listOf("beauty"), states[0].results.map { it.word })
+        assertEquals("saved word is not repeated; most common first", listOf("beautiful", "bean"), states[0].suggestions)
+        assertNull(states[0].notice)
+        assertEquals("beauty", states[0].first)
     }
 
-    @Test fun searchExplainsNotFoundAndOffline() = runBlocking<Unit> {
-        val api = FakeApi()
-        assertEquals("Không tìm thấy “helo”.", searchFlow("helo", words, ApiDictionaryRepository(api, words)).toList().last().notice)
-        api.failure = IOException("offline")
-        assertTrue(searchFlow("nuance", words, ApiDictionaryRepository(api, words)).toList().last().notice!!.startsWith("Không có kết nối Internet"))
-        assertEquals(listOf(SearchStateCheck.EMPTY), searchFlow("  ", words, ApiDictionaryRepository(api, words)).toList().map { SearchStateCheck.of(it.results.size) })
+    @Test fun typoOffersSpellCheckerFixesFirstThenTheWordList() = runBlocking<Unit> {
+        val spell = SpellSuggester { listOf("Hello", "halo") }
+        val states = searchFlow("helo", words, { list }, spell).toList()
+        assertTrue("shows progress while the spell checker answers", states.first().searching)
+        val done = states.last()
+        assertEquals(listOf("hello", "halo", "help", "hell"), done.didYouMean)
+        assertNull(done.notice)
+        assertEquals("hello", done.first)
+
+        val offline = searchFlow("recieve", words, { list }, noSpell).toList().last()
+        assertEquals("the word list fixes typos when the phone has no spell checker", listOf("receive"), offline.didYouMean)
     }
 
-    private enum class SearchStateCheck { EMPTY, SOME; companion object { fun of(n: Int) = if (n == 0) EMPTY else SOME } }
+    @Test fun phrasesNothingFoundAndBlankInput() = runBlocking<Unit> {
+        assertEquals(listOf("look up"), searchFlow("look up", words, { list }, noSpell).toList().last().suggestions)
+        assertEquals("Không tìm thấy “zzqx”.", searchFlow("zzqx", words, { list }, noSpell).toList().last().notice)
+        assertEquals("not a word: no spell checker call", "Không tìm thấy “123”.",
+            searchFlow("123", words, { list }, { error("must not be called") }).toList().last().notice)
+        assertEquals(listOf(SearchState("  ")), searchFlow("  ", words, { list }, noSpell).toList())
+        assertEquals("search still works if the word list cannot load", listOf("hello"),
+            searchFlow("helo", words, { null }, { listOf("hello") }).toList().last().didYouMean)
+    }
 }
