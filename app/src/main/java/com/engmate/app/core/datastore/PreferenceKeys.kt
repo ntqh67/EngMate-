@@ -8,6 +8,7 @@ package com.engmate.app.core.datastore
  * - `theme_*`          appearance settings, e.g. `theme_mode`
  * - `app_language`     appearance settings, app language
  * - `recent_searches`  dictionary search history (Khang)
+ * - `onboarding_done`  first-run intro was seen
  *
  * Settings that belong to one account must include the uid in the key (e.g. `reminder_enabled_<uid>`)
  * or be reset on sign-out, so the next user does not inherit them (ADR-0001, section 4).
@@ -20,4 +21,6 @@ object PreferenceKeys {
     const val THEME_PREFIX = "theme_"
     const val APP_LANGUAGE = "app_language"
     const val RECENT_SEARCHES = "recent_searches"
+    /** Device-wide: the onboarding pages were seen once (not per account). */
+    const val ONBOARDING_DONE = "onboarding_done"
 }

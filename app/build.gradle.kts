@@ -53,6 +53,7 @@ dependencies {
     // On-device English→Vietnamese translation for dictionary words (model downloads once, then works offline).
     implementation("com.google.mlkit:translate:17.0.3")
     implementation("androidx.work:work-runtime-ktx:2.11.2")
+    implementation("androidx.core:core-splashscreen:1.0.1")
     // "Đăng nhập với Google" (SRS FR02, UC02 2a) through Credential Manager.
     implementation("androidx.credentials:credentials:1.5.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.5.0")

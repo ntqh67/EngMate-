@@ -565,6 +565,27 @@ Firestore Rules chỉ cho admin ghi `topics`, `questions`, `grammar_*`.
   khi chưa hỗ trợ.
 - Thông báo lỗi/thành công dùng `FeedbackBanner` (icon + màu).
 - Màn khởi động: nền brand + logo mark (theme `windowBackground` và `styles.xml`), không thêm màn splash riêng.
+  Làm bằng `androidx.core:core-splashscreen` (theme `Theme.EngMate.Starting`): logo E trên nền xanh nhạt (tối: nền
+  tối), cùng một kiểu từ Android 8 trở lên; tắt ngay khi khung hình đầu sẵn sàng.
+
+### 13.1 Onboarding (Huân) — chỉ lần mở app đầu tiên
+
+```
+│                          [Bỏ qua]  │
+│            ( icon )                │ ← vòng tròn primaryContainer, icon 48dp
+│   Học từ vựng và ngữ pháp          │ ← headlineSmall
+│   15 chủ đề từ vựng, bài ngữ pháp  │ ← bodyLarge, onSurfaceVariant
+│   A1–B2 có bài tập kèm theo.       │
+│              ● ○ ○                 │ ← chấm trang (trang hiện tại dài hơn)
+│ [            Tiếp            ]     │ ← PrimaryButton ở StickyBottomBar
+```
+
+- 3 trang (`HorizontalPager`, vuốt được): Học từ vựng và ngữ pháp (ic_book) · Quiz, kiểm tra trình độ, luyện phát âm
+  (ic_target) · Chuỗi ngày học, nhắc học, bảng xếp hạng tuần (ic_trophy).
+- Trang 1–2: `[Tiếp]`; trang cuối: `ButtonPair` `[Dùng thử]` (vào Trang chủ khi chưa đăng nhập) và `[Đăng nhập]`.
+  "Bỏ qua" ở góc trên, có ở mọi trang trừ trang cuối.
+- Lưu `onboarding_done` trong DataStore khi xong hoặc bỏ qua; không hiện lại, kể cả khi đăng xuất. Người đang đăng
+  nhập thì "Đăng nhập" ở trang cuối chỉ đưa về Trang chủ.
 
 ## 14. Trạng thái dùng chung
 

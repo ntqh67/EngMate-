@@ -48,7 +48,9 @@ enum class MainTab(val label: String, @DrawableRes val icon: Int) {
     PROFILE("Hồ sơ", R.drawable.ic_person),
 }
 
-@Composable fun EngMateApp(auth: AuthViewModel = viewModel(), profile: ProfileViewModel = viewModel(), progress: ProgressViewModel = viewModel()) {
+/** [openSignIn]: start on the sign-in page (the learner chose "Đăng nhập" at the end of onboarding). */
+@Composable fun EngMateApp(auth: AuthViewModel = viewModel(), profile: ProfileViewModel = viewModel(), progress: ProgressViewModel = viewModel(),
+                           openSignIn: Boolean = false) {
     val user by auth.session.user.collectAsStateWithLifecycle()
     val profileState by profile.state.collectAsStateWithLifecycle()
     var tab by rememberSaveable(user?.uid) { mutableStateOf(MainTab.HOME) }
@@ -84,7 +86,7 @@ enum class MainTab(val label: String, @DrawableRes val icon: Int) {
     LaunchedEffect(tab, user?.uid) { if (user != null && tab == MainTab.NOTEBOOK) sync.refreshInBackground() }
     // Học tab section: 0 Ngữ pháp, 1 Từ vựng, 2 Quiz (vocabulary topic quizzes).
     var learnSection by rememberSaveable { mutableIntStateOf(0) }
-    var showAuth by rememberSaveable { mutableStateOf(false) }
+    var showAuth by rememberSaveable { mutableStateOf(openSignIn) }
     LaunchedEffect(user) { if (user != null) showAuth = false }
     val needsProfile = user != null && (tab == MainTab.NOTEBOOK || tab == MainTab.PROFILE || quizRoute != null || studyHandbook != null || studyDue)
     if (showAuth && user == null) {
