@@ -1,0 +1,1772 @@
+[
+  {
+    "collection": "grammar_lessons",
+    "id": "-698730031035804",
+    "data": {
+      "title": "Làm quen với ngữ pháp tiếng Anh",
+      "level": "A1",
+      "summary": "Hiểu vai trò của trật tự từ và dạng đại từ trong câu.",
+      "content": "Ngữ pháp là gì: hệ thống quy tắc giúp ta tạo câu và hiểu câu của người khác.\n• Mọi ngôn ngữ đều có ngữ pháp, kể cả khi người nói chưa từng học quy tắc.\n• Ở đây, ngữ pháp là cách câu thật sự vận hành, không phải lời khuyên văn phong như \"đừng kết thúc câu bằng giới từ\".\nTrật tự từ:\n• Đổi chỗ chủ ngữ và tân ngữ làm đổi nghĩa: Alicia caught Devlin khác Devlin caught Alicia.\n• Có chỗ đổi được mà nghĩa giữ nguyên: Alicia and Devlin = Devlin and Alicia.\nDạng của đại từ:\n• Trước động từ (vị trí chủ ngữ) dùng he, she.\n• Sau động từ (vị trí tân ngữ) dùng him, her.\nLưu ý: tiếng Việt giữ nguyên \"anh ấy\" ở mọi vị trí, còn tiếng Anh đổi dạng đại từ theo vị trí trong câu.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "On Tuesday, Alicia caught Devlin in the wine cellar.",
+          "vi": "Hôm thứ Ba, Alicia bắt gặp Devlin trong hầm rượu."
+        },
+        {
+          "en": "Alicia and Devlin are characters in Hitchcock’s film Notorious.",
+          "vi": "Alicia và Devlin là nhân vật trong phim Notorious của Hitchcock."
+        },
+        {
+          "en": "He caught her in the wine cellar. She caught him in the wine cellar.",
+          "vi": "Anh ấy bắt gặp cô ấy trong hầm rượu. Cô ấy bắt gặp anh ấy trong hầm rượu."
+        }
+      ],
+      "orderIndex": 101,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.01",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.01:_Introduction-_Grammar_What_Grammar",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "a8e52f6eff1af233edc1d800cf0047a692120290bc68326f97904523b18bde4e",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Hiểu vai trò của trật tự từ và dạng đại từ trong câu.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Introduction- Grammar? What Grammar?",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "8c0ea5121b1c15f75b4d0154291e3cc0272a8f4a2509217e3934d7e7207bfb87"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-1389976289153513",
+    "data": {
+      "title": "Chủ ngữ và vị ngữ",
+      "level": "A1",
+      "summary": "Nhận biết chủ ngữ, vị ngữ và các thành phần chính của câu.",
+      "content": "Cấu trúc: Chủ ngữ + Vị ngữ\n• Birds (chủ ngữ) + fly (vị ngữ).\nChủ ngữ:\n• Cho biết câu nói về ai hoặc cái gì.\n• Thường đứng đầu câu, trước vị ngữ.\nVị ngữ:\n• Cho biết chủ ngữ làm gì, đã làm gì, hoặc mô tả chủ ngữ.\nĐơn và đầy đủ:\n• Chủ ngữ đơn là danh từ chính (birds); chủ ngữ đầy đủ là cả cụm (most birds in the United States).\n• Vị ngữ đơn là động từ chính (fly); vị ngữ đầy đủ gồm cả từ bổ nghĩa (fly well).\nLưu ý: bài này nói về câu kể (câu trần thuật), không phải câu hỏi hay câu mệnh lệnh.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "Birds fly.",
+          "vi": "Chim bay."
+        },
+        {
+          "en": "The cat sleeps.",
+          "vi": "Con mèo ngủ."
+        },
+        {
+          "en": "Most birds in the United States fly well.",
+          "vi": "Hầu hết các loài chim ở Mỹ bay giỏi."
+        }
+      ],
+      "orderIndex": 102,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.02",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.02:_Together_Forever_Subjects_and_Predicates",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "adb2760fadae58f7f89b91fffa63897c872f782639b44fe9be7a1d59bb6ffd9c",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết chủ ngữ, vị ngữ và các thành phần chính của câu.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Together Forever, Subjects and Predicates",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "e088ef3a7d17c427c8b83587b66f413e12f3992f3242566d301a3a160f9037be"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-4175336615649289",
+    "data": {
+      "title": "Thì và các dạng của động từ",
+      "level": "A2",
+      "summary": "Ôn các dạng động từ, động từ bất quy tắc và cách diễn đạt thời gian.",
+      "content": "Cấu trúc:\n• Hiện tại đơn: V / V-s (he phones).\n• Quá khứ đơn: V-ed / V2 (phoned, built).\n• Tương lai đơn: will + V (will phone).\n• Hiện tại hoàn thành: have/has + V3 (have called).\n• Quá khứ hoàn thành: had + V3 (had called).\n• Tương lai hoàn thành: will have + V3 (will have called).\n• Tiếp diễn: be + V-ing (am phoning, will be phoning).\nCách dùng:\n• Thì đơn: hành động ở hiện tại, quá khứ hoặc tương lai.\n• Thì hoàn thành: hành động đã xong trước một mốc thời gian.\n• Thì tiếp diễn: hành động đang diễn ra tại một thời điểm.\nDấu hiệu: today, right now, already, by noon yesterday\nQuy tắc thêm -ed: phần lớn động từ thêm -d/-ed (phoned, talked); một số đổi sang -t (build → built).\nLưu ý: quá khứ phân từ (V3) của đa số động từ giống dạng quá khứ (V2); động từ bất quy tắc phải học thuộc (go – went – gone).\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "Today I will phone my mother.",
+          "vi": "Hôm nay tôi sẽ gọi điện cho mẹ."
+        },
+        {
+          "en": "I’m phoning my mother right now.",
+          "vi": "Tôi đang gọi điện cho mẹ ngay lúc này."
+        },
+        {
+          "en": "I have called my mother today.",
+          "vi": "Hôm nay tôi đã gọi cho mẹ rồi."
+        },
+        {
+          "en": "I had called my mother by noon yesterday.",
+          "vi": "Trước trưa hôm qua tôi đã gọi cho mẹ."
+        }
+      ],
+      "orderIndex": 103,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.03",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.03:_Get_Tense_Verb_Tense_Principal_Parts_and_Irregular_Verbs",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "ff2a88fddf9ebf4c89d9ba9da966b6f6bc7e2b800c7c7dc2ce170bca9cffbcab",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Ôn các dạng động từ, động từ bất quy tắc và cách diễn đạt thời gian.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Get Tense Verb Tense, Principal Parts, and Irregular Verbs",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "e6f51b9239bceffcd8edad9091d7cd6a8b66b7484f262a4c7de9f6422ba0cde4"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-2052679124253647",
+    "data": {
+      "title": "Danh từ và động từ",
+      "level": "A1",
+      "summary": "Phân biệt danh từ, động từ và vai trò của chúng trong câu.",
+      "content": "Danh từ: từ gọi tên người, nơi chốn, sự vật hoặc ý niệm.\n• Người: teacher, student, Mr. Morton.\n• Nơi chốn: kitchen, Main Street, St. Louis.\n• Sự vật: pen, computer, smart phone.\n• Ý niệm: science, truth, democracy.\nĐộng từ: từ chỉ hành động hoặc trạng thái.\n• Động từ hành động: sit, run, sing, think, wait.\n• Động từ nối (linking verb): be (am, is, are, was, were…), seem, become.\nCấu trúc: Chủ ngữ (danh từ) + Vị ngữ (động từ)\n• Hammerstein + composed.\nLưu ý: chủ ngữ đơn thường là danh từ, còn vị ngữ đơn luôn là động từ. Phần lớn động từ tiếng Anh là động từ hành động; động từ nối ít hơn nhiều.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "Hammerstein composed.",
+          "vi": "Hammerstein đã sáng tác."
+        },
+        {
+          "en": "George loves Ethel.",
+          "vi": "George yêu Ethel."
+        },
+        {
+          "en": "Pearl painted Mr. Morton’s porch.",
+          "vi": "Pearl đã sơn hiên nhà của ông Morton."
+        }
+      ],
+      "orderIndex": 104,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.04",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.04:_The_Indispensables_Nouns_and_Verbs",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "3be558c53af7e16869825312e407cd0bbffa7946b4ad61c3763e277dcab398bd",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Phân biệt danh từ, động từ và vai trò của chúng trong câu.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "The Indispensables Nouns and Verbs",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "b6f1fa8372f16296ad3c31603472ebbb49b780cea3cb4d4ffd5fed7e8986942d"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-1958826981997677",
+    "data": {
+      "title": "Tính từ và các dạng so sánh",
+      "level": "A1",
+      "summary": "Dùng tính từ để mô tả và so sánh người, sự vật.",
+      "content": "Tính từ: từ bổ nghĩa cho danh từ, mô tả hoặc giới hạn nghĩa của danh từ.\n• Thường đứng trước danh từ: the irritable, unfriendly man.\n• Ví dụ: tall, short, old, new, clean, empty.\nCụm danh từ: danh từ cùng các từ bổ nghĩa, dùng như một khối.\n• The man → the man in our neighborhood → the irritable, unfriendly man in our neighborhood.\nMạo từ: a, an, the (một nhóm nhỏ của tính từ).\n• a/an là mạo từ không xác định; the là mạo từ xác định, chỉ một vật cụ thể.\nQuy tắc a/an: chọn theo âm đầu, không theo chữ cái đầu.\n• a + phụ âm: a child, a union, a unicorn.\n• an + nguyên âm: an honest man, an uninvited guest, an M.D.\nCấu trúc:\n• So sánh hơn: adj-er / more + adj + than (taller than, more careful than).\n• So sánh nhất: the + adj-est / the most + adj (the tallest, the most careful).\nLưu ý: tính từ một âm tiết thêm -er/-est; tính từ dài dùng more/most. Bất quy tắc: good – better – best, bad – worse – worst.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "The irritable, unfriendly man in our neighborhood never smiles.",
+          "vi": "Người đàn ông cáu kỉnh, khó gần trong khu phố chúng tôi chẳng bao giờ cười."
+        },
+        {
+          "en": "An honest man told us the truth.",
+          "vi": "Một người đàn ông trung thực đã nói sự thật với chúng tôi."
+        },
+        {
+          "en": "My brother is taller than me.",
+          "vi": "Anh trai tôi cao hơn tôi."
+        }
+      ],
+      "orderIndex": 105,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.05",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.05:_Tall_Dark_and_Wordsome_--_Adjectives",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "213900607e1a169fcac03ec00b69907c50fe3ab44032b8dca88f55cfa8d42524",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Dùng tính từ để mô tả và so sánh người, sự vật.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Tall, Dark, and Wordsome -- Adjectives",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "2736833c87fbe6b0e40abe26dc7136209d391dfc8d371fe943dd38baf52b4707"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-2608063713321280",
+    "data": {
+      "title": "Trạng từ và cách bổ nghĩa",
+      "level": "A2",
+      "summary": "Nhận biết trạng từ chỉ cách thức, thời gian, nơi chốn và mức độ.",
+      "content": "Trạng từ: từ bổ nghĩa cho động từ, tính từ hoặc trạng từ khác.\nCách dùng:\n• Bổ nghĩa động từ: cho biết khi nào, ở đâu, vì sao, như thế nào (He ran quickly).\n• Bổ nghĩa tính từ: đứng ngay trước tính từ (bright red).\n• Bổ nghĩa trạng từ khác: đứng ngay trước trạng từ đó (quite quickly).\nCấu trúc: trợ động từ + trạng từ + động từ chính\n• He had finally stopped the noise.\nLưu ý: từ đứng giữa trợ động từ và động từ chính là trạng từ. Nhiều trạng từ có đuôi -ly (quickly, slowly), nhưng không phải tất cả (very, quite, soon).\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "He ran quickly.",
+          "vi": "Anh ấy chạy nhanh."
+        },
+        {
+          "en": "He had finally stopped the noise.",
+          "vi": "Cuối cùng anh ấy đã dập tắt tiếng ồn."
+        },
+        {
+          "en": "The bright red car sped away.",
+          "vi": "Chiếc xe đỏ tươi phóng đi."
+        },
+        {
+          "en": "Mr. Morton ran quite quickly.",
+          "vi": "Ông Morton chạy khá nhanh."
+        }
+      ],
+      "orderIndex": 106,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.06",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.06:_Inevitably_Adverbs",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "03d2401bf8974c794b992a72646a4f63f85a9a23b2169c498499ce86eb7e5d4a",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết trạng từ chỉ cách thức, thời gian, nơi chốn và mức độ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Inevitably, Adverbs",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "65b20572d3b69057971055c091cf99320fa18137a10c1eda752c30bf7df8b733"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-3337517789121797",
+    "data": {
+      "title": "Giới từ và cụm giới từ",
+      "level": "A2",
+      "summary": "Xác định giới từ, tân ngữ của giới từ và chức năng của cụm giới từ.",
+      "content": "Giới từ: từ ngắn nối một cụm danh từ (tân ngữ của giới từ) với từ khác trong câu.\nCấu trúc: giới từ + tân ngữ = cụm giới từ\n• in + the room\n• to + our house\n• for + your birthday\nCách dùng:\n• Cụm giới từ thường bổ nghĩa cho danh từ hoặc động từ.\n• Đôi khi bổ nghĩa cho tính từ hoặc trạng từ.\nGiới từ thường gặp: about, above, after, at, before, between, by, for, from, in, into, of, on, to, under, with, without.\nLưu ý: giới từ thường đứng trước tân ngữ của nó. Tiếng Anh chỉ có khoảng một trăm giới từ, nên rất đáng học thuộc.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "The book is in the room.",
+          "vi": "Quyển sách ở trong phòng."
+        },
+        {
+          "en": "We walked to our house.",
+          "vi": "Chúng tôi đi bộ về nhà."
+        },
+        {
+          "en": "This gift is for your birthday.",
+          "vi": "Món quà này dành cho sinh nhật của bạn."
+        }
+      ],
+      "orderIndex": 107,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.07",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.07:_Among_the_Prepositions",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "c4414a2fb39325c4a08c1bbd94f818be0c94ebffecfb824c9d877740ea30e5a5",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Xác định giới từ, tân ngữ của giới từ và chức năng của cụm giới từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Among the Prepositions",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "cd6ace0fb989335a00bfd3bc7536bbf5ace687e9e8440e6b7b263d1cdcd6ab65"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-3433874493463316",
+    "data": {
+      "title": "Đại từ nhân xưng",
+      "level": "A1",
+      "summary": "Phân biệt ngôi, số và các dạng chủ ngữ, tân ngữ, sở hữu của đại từ.",
+      "content": "Đại từ: từ thay cho một danh từ đã nhắc trước đó (gọi là tiền ngữ).\n• George loves Ethel → He loves her.\nNgôi:\n• Ngôi thứ nhất: I, me, my, mine; we, us, our, ours.\n• Ngôi thứ hai: you, your, yours (số ít và số nhiều giống nhau).\n• Ngôi thứ ba: he, she, it; they, them, their, theirs.\nGiống (ngôi thứ ba số ít):\n• Giống đực: he, him, his. Giống cái: she, her, hers. Trung tính: it, its.\nCấu trúc:\n• Chủ ngữ: I, you, he, she, it, we, they.\n• Tân ngữ: me, you, him, her, it, us, them.\n• Sở hữu: my/mine, your/yours, his, her/hers, its, our/ours, their/theirs.\nLưu ý: chọn dạng theo vị trí. Trước động từ dùng dạng chủ ngữ (He loves…), sau động từ dùng dạng tân ngữ (…loves her).\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "Gershwin composed. He composed.",
+          "vi": "Gershwin sáng tác. Ông ấy sáng tác."
+        },
+        {
+          "en": "George loves Ethel. He loves her.",
+          "vi": "George yêu Ethel. Anh ấy yêu cô ấy."
+        },
+        {
+          "en": "Pearl painted Mr. Morton’s porch. She painted his porch.",
+          "vi": "Pearl sơn hiên nhà ông Morton. Cô ấy sơn hiên nhà ông ấy."
+        }
+      ],
+      "orderIndex": 108,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.08",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.08:_You_and_I_and_the_Personal_Pronouns",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "14abf673103ccf9340aa2be63a6739af58a1377339c15327f71be82a04fce90c",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Phân biệt ngôi, số và các dạng chủ ngữ, tân ngữ, sở hữu của đại từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "You and I and the Personal Pronouns",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "93d5e6ef4150a29b12a759375a0cadd31f611265494c7ab79cdbe7a842eda815"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-1807651504540543",
+    "data": {
+      "title": "Động từ, tân ngữ và bổ ngữ",
+      "level": "B1",
+      "summary": "Phân tích tân ngữ và các thành phần bổ sung ý nghĩa cho động từ.",
+      "content": "Bổ ngữ: thành phần hoàn chỉnh nghĩa của động từ. Thiếu nó, câu như He seems… hay She gave… còn dang dở.\nCấu trúc:\n• Tính từ vị ngữ: S + động từ nối + tính từ (He seems friendly).\n• Danh từ vị ngữ: S + động từ nối + danh từ (We are teachers).\n• Tân ngữ trực tiếp: S + V + O (She wrote a novel).\n• Tân ngữ gián tiếp: S + V + O gián tiếp + O trực tiếp (He gave me a book).\n• Bổ ngữ của tân ngữ: S + V + O + bổ ngữ (They elected her president).\nĐộng từ nối thường gặp: be, seem, become, appear, look, feel.\nCách dùng:\n• Sau động từ nối, bổ ngữ mô tả chủ ngữ (tính từ hoặc danh từ).\n• Sau động từ hành động, tân ngữ nhận hành động.\nLưu ý: động từ có tân ngữ trực tiếp là ngoại động từ (transitive); không có là nội động từ (intransitive). Động từ nối không bao giờ là ngoại động từ.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "This chapter looks easy.",
+          "vi": "Chương này trông dễ."
+        },
+        {
+          "en": "He seems friendly.",
+          "vi": "Anh ấy có vẻ thân thiện."
+        },
+        {
+          "en": "They became calm and quiet.",
+          "vi": "Họ trở nên bình tĩnh và im lặng."
+        },
+        {
+          "en": "We are also teachers.",
+          "vi": "Chúng tôi cũng là giáo viên."
+        }
+      ],
+      "orderIndex": 109,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.09",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.09:_You_Did_What_Verbs_and_Their_Complements",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "9785de2873dbcc1829b14ffe6dcb9ee601cf8805bb34beabae1d99b47133e117",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Phân tích tân ngữ và các thành phần bổ sung ý nghĩa cho động từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "You Did What? Verbs and Their Complements",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "5fc7655935c07c3964afb697eb464b0aaad9a2f7356b7d462f67de535bd9b83a"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-956171213480874",
+    "data": {
+      "title": "Liên từ và cách nối thành phần câu",
+      "level": "A2",
+      "summary": "Dùng liên từ để nối từ, cụm từ và các phần vị ngữ.",
+      "content": "Liên từ: từ nối một từ hoặc nhóm từ với một từ hoặc nhóm từ tương đương.\nLiên từ đẳng lập: and, but, or, nor, for, so, yet.\n• Nối hai thành phần ngang hàng: từ với từ, cụm với cụm, câu với câu.\nCấu trúc:\n• Chủ ngữ ghép: You or I + have to clean up.\n• Động từ ghép: We hiked, swam and sailed.\n• Câu ghép: I went to the garage, and I found my bike.\nLiên từ phụ thuộc: because, before, after, although, if, when, while.\n• Mở đầu một mệnh đề phụ và nối nó vào mệnh đề chính.\nLưu ý: liên từ đẳng lập (FANBOYS) nối các phần ngang hàng; liên từ phụ thuộc làm một mệnh đề phụ thuộc vào mệnh đề khác.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "You or I have to clean up this mess.",
+          "vi": "Bạn hoặc tôi phải dọn chỗ bừa bộn này."
+        },
+        {
+          "en": "We hiked, swam and sailed until dark.",
+          "vi": "Chúng tôi leo núi, bơi và chèo thuyền đến tối."
+        },
+        {
+          "en": "You can behave or leave.",
+          "vi": "Bạn hãy cư xử đàng hoàng hoặc đi về."
+        }
+      ],
+      "orderIndex": 110,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.10",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.10:_All_Together_Now_Conjunctions_Compounds_and_Subordinate_Clauses",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "658a4057cd62226e1c443ffd84492ad05582da2bf0586a92082cb4c5e9bf1722",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Dùng liên từ để nối từ, cụm từ và các phần vị ngữ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "All Together Now Conjunctions, Compounds, and Subordinate Clauses",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "f0ae8015a3b7e4de536894f52174bca4b8062b9eaef4379a45c99d029effbb3d"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-206959870549364",
+    "data": {
+      "title": "Câu đơn, câu ghép và câu phức",
+      "level": "B1",
+      "summary": "Phân biệt mệnh đề độc lập, mệnh đề phụ thuộc và các kiểu câu.",
+      "content": "Mệnh đề: đơn vị gồm một chủ ngữ và một vị ngữ.\n• Mệnh đề độc lập: tự đứng thành câu hoàn chỉnh.\n• Mệnh đề phụ thuộc: không tự đứng được, phải gắn vào mệnh đề độc lập.\nCấu trúc:\n• Câu đơn: 1 mệnh đề độc lập.\n• Câu ghép: 2+ mệnh đề độc lập + liên từ đẳng lập (and, but, or…).\n• Câu phức: 1 mệnh đề độc lập + 1+ mệnh đề phụ thuộc (because, before, when…).\nDấu hiệu: and, but, or, because, before, when, although\nLưu ý: câu đơn vẫn có thể dài, với chủ ngữ ghép hoặc động từ ghép (Alphonse and I went…, found…, and drove…), miễn là chỉ có một mệnh đề.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "I went to the garage.",
+          "vi": "Tôi đi ra gara."
+        },
+        {
+          "en": "Alphonse and I went to the garage, found his car, and drove it home.",
+          "vi": "Alphonse và tôi ra gara, tìm thấy xe của anh ấy và lái về nhà."
+        },
+        {
+          "en": "I went to the garage, and I found my bike.",
+          "vi": "Tôi ra gara, và tôi tìm thấy xe đạp."
+        },
+        {
+          "en": "I went to the garage because I needed my bike.",
+          "vi": "Tôi ra gara vì tôi cần xe đạp."
+        }
+      ],
+      "orderIndex": 111,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.11",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.11:_Sentencing_Guidelines_Building_Sentences_with_Clauses",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "111cff53de2b13ef7aefa3b455d793b669255464b79901860a24da73c103e523",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Phân biệt mệnh đề độc lập, mệnh đề phụ thuộc và các kiểu câu.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Sentencing Guidelines Building Sentences with Clauses",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "c9b07edc77440d28f1b6a74fdba629adada1866929ca3fbfccd050f22cd54b7a"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-4001687141874830",
+    "data": {
+      "title": "Mệnh đề quan hệ",
+      "level": "B1",
+      "summary": "Nhận biết mệnh đề bổ nghĩa cho danh từ và cách dùng đại từ quan hệ.",
+      "content": "Đại từ quan hệ: who, whom, whose, which, that.\n• who: chỉ người, làm chủ ngữ (the man who spoke to you).\n• whom: chỉ người, làm tân ngữ (the man whom you saw).\n• whose: chỉ sở hữu (the woman whose car you hit).\n• which: chỉ vật (the car, which is a total wreck).\n• that: chỉ người hoặc vật (the car that you hit).\nTrạng từ quan hệ: where, when, why (the restaurant where we first met).\nCấu trúc: danh từ + đại từ quan hệ + phần còn lại của mệnh đề\n• The man + who + spoke to you + is my uncle.\nCách dùng:\n• Mệnh đề quan hệ bổ nghĩa cho danh từ đứng ngay trước nó, giống một tính từ.\n• Dùng để gộp hai câu thành một câu phức.\nLưu ý: mệnh đề quan hệ luôn đứng sau danh từ nó bổ nghĩa và không di chuyển được như mệnh đề trạng ngữ. Đại từ quan hệ thay cho chính danh từ đó.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "The man who spoke to you is my uncle.",
+          "vi": "Người đàn ông nói chuyện với bạn là chú tôi."
+        },
+        {
+          "en": "I got the job, which is part-time.",
+          "vi": "Tôi được nhận công việc đó, một việc bán thời gian."
+        },
+        {
+          "en": "I borrowed the broom from the woman whose house I rent.",
+          "vi": "Tôi mượn cây chổi của người phụ nữ có căn nhà tôi đang thuê."
+        }
+      ],
+      "orderIndex": 112,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.12",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.12:_Relative_Clauses_Which_We_Need",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "b76b32d7cac11469252b6914b1720cc3395d1b4fbd17ab605c9efb5f1b09a89f",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết mệnh đề bổ nghĩa cho danh từ và cách dùng đại từ quan hệ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Relative Clauses, Which We Need",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "3758ed0e1083d85881490fe385a6f843aae9ab436243eb6fb80ac09c99ac311b"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-1866751447738440",
+    "data": {
+      "title": "Phân biệt các loại mệnh đề phụ thuộc",
+      "level": "B2",
+      "summary": "Phân tích chức năng của mệnh đề trạng ngữ, quan hệ và danh từ.",
+      "content": "Cấu trúc:\n• Mệnh đề trạng ngữ: liên từ phụ thuộc + S + V (because I needed my bike).\n• Mệnh đề quan hệ: danh từ + who/which/that/where + … (the man who told me).\n• Mệnh đề danh từ: that/if/whether/từ để hỏi + S + V (that he will come).\nCách dùng:\n• Mệnh đề trạng ngữ bổ nghĩa cho động từ, tính từ, trạng từ và thường di chuyển được trong câu.\n• Mệnh đề quan hệ bổ nghĩa cho danh từ đứng trước và không di chuyển được.\n• Mệnh đề danh từ đóng vai trò danh từ: chủ ngữ, tân ngữ…\nMẹo: thử thay mệnh đề bằng something. Nếu câu vẫn đúng, đó là mệnh đề danh từ (I think that he will come → I think something).\nLưu ý: that mở đầu được cả mệnh đề quan hệ (the car that you hit) lẫn mệnh đề danh từ (I think that he will come). Xem nó đứng sau danh từ hay sau động từ.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "Ed is the man who told me that story.",
+          "vi": "Ed là người đã kể cho tôi câu chuyện đó."
+        },
+        {
+          "en": "We ate at the restaurant in Portland where we first met.",
+          "vi": "Chúng tôi ăn ở nhà hàng tại Portland, nơi lần đầu chúng tôi gặp nhau."
+        },
+        {
+          "en": "I wonder if he will come to the party.",
+          "vi": "Tôi tự hỏi liệu anh ấy có đến bữa tiệc không."
+        },
+        {
+          "en": "I think that he will come.",
+          "vi": "Tôi nghĩ là anh ấy sẽ đến."
+        }
+      ],
+      "orderIndex": 114,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.14",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.14:_Theyre_So_Dependent_Distinguishing_Dependent_Clauses",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "ac9395516cdec06a5dbf00d7ec8fd20ec128af8c282968442b0d52ab7247fbea",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Phân tích chức năng của mệnh đề trạng ngữ, quan hệ và danh từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "They’re So Dependent Distinguishing Dependent Clauses",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "43c294f2b31e49b356db34681348eeb01fcdf82aaba1eae727c01a7855a8c377"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-902698471538092",
+    "data": {
+      "title": "Câu chủ động và câu bị động",
+      "level": "B1",
+      "summary": "Nhận biết thể bị động và cấu trúc trợ động từ đi cùng quá khứ phân từ.",
+      "content": "Cấu trúc:\n• Chủ động: S + V + O (The batter hit the ball).\n• Bị động: O + be + V3 (+ by S) (The ball was hit by the batter).\nCách dùng:\n• Chủ động: chủ ngữ thực hiện hành động.\n• Bị động: chủ ngữ nhận hành động; người thực hiện bị lược bỏ hoặc chuyển ra cuối câu sau by.\nNgoại động từ: chỉ động từ có tân ngữ trực tiếp mới chuyển sang bị động được.\n• He sang a song (có tân ngữ) → A song was sung.\n• He sang (không có tân ngữ) → không có dạng bị động.\nLưu ý: trong câu bị động, động từ chính luôn ở dạng quá khứ phân từ (V3) và trợ động từ ngay trước nó là một dạng của be. Động từ nối không có dạng bị động.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "The batter hit the ball.",
+          "vi": "Cầu thủ đánh bóng đã đánh trúng quả bóng."
+        },
+        {
+          "en": "The ball was hit.",
+          "vi": "Quả bóng đã bị đánh."
+        },
+        {
+          "en": "The ball was hit by the batter.",
+          "vi": "Quả bóng đã bị cầu thủ đánh bóng đánh."
+        }
+      ],
+      "orderIndex": 115,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.15",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.15:_What_More_Verbs_and_Voice_Infinitives_and_Passive_Complements",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "46ad97825ec6dd200dd491a718f4098940fdb5190d9362d9522c98fbdbefec36",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết thể bị động và cấu trúc trợ động từ đi cùng quá khứ phân từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "What, More? Verbs and Voice, Infinitives, and Passive Complements",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "502d8f9c670baf952d93b2112e504b51bb0f44a86b70eeaabdfe1bad27e8f847"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-1770053837860890",
+    "data": {
+      "title": "Thán từ và cách bộc lộ cảm xúc",
+      "level": "A1",
+      "summary": "Nhận biết thán từ diễn tả ngạc nhiên, đau đớn và các phản ứng khác.",
+      "content": "Thán từ: từ hoặc cụm từ bộc lộ cảm xúc như ngạc nhiên, đau, vui hay khen ngợi.\n• Ví dụ: Wow!, Oh!, Ouch!, Cool!, Good grief!\nCách dùng:\n• Đứng một mình, kết thúc bằng dấu chấm, chấm hỏi hoặc chấm than.\n• Gắn vào câu bằng dấu phẩy hoặc gạch ngang: Oh, I forgot!\nTám từ loại: danh từ, đại từ, động từ, tính từ, trạng từ, giới từ, liên từ, thán từ.\nLưu ý: thán từ không đóng vai trò ngữ pháp trong câu. Khi phân tích câu, có thể bỏ qua thán từ.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "Good grief! Cool!",
+          "vi": "Trời đất ơi! Tuyệt!"
+        },
+        {
+          "en": "What now?",
+          "vi": "Giờ sao nữa đây?"
+        },
+        {
+          "en": "Wow!",
+          "vi": "Chà!"
+        },
+        {
+          "en": "Oy!",
+          "vi": "Ôi trời!"
+        }
+      ],
+      "orderIndex": 117,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.17",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.17:_Zowie_Interjections_and_the_Eight_Parts_of_Speech",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "28e46519a62bedb1f6193f64a9ecfaa0a62309288fb5a0b992dd674c281b70f0",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết thán từ diễn tả ngạc nhiên, đau đớn và các phản ứng khác.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Zowie! Interjections and the Eight Parts of Speech",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "5d4dc1c922ae1961a3445a541d70b6f8ddab03e0e8ec6027ee2a045874f5741c"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-634339497262230",
+    "data": {
+      "title": "Danh động từ và chức năng trong câu",
+      "level": "A2",
+      "summary": "Nhận biết dạng động từ thêm đuôi -ing được dùng như danh từ.",
+      "content": "Danh động từ (gerund): động từ thêm -ing dùng như danh từ.\nCấu trúc:\n• Làm chủ ngữ: V-ing + V (Swimming is fun).\n• Làm tân ngữ: S + V + V-ing (I enjoy baking).\n• Có tân ngữ riêng: S + V + V-ing + O (I enjoy baking cakes).\nĐộng từ thường đi với V-ing: enjoy, finish, avoid, mind, keep, suggest.\nPhân từ (participle): dạng -ing hoặc -ed dùng như tính từ (a running man, a broken cup).\nLưu ý: danh động từ vẫn giữ tính chất động từ, nên có thể có tân ngữ và được trạng từ bổ nghĩa (reading books quickly).\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "I enjoy baking. And I enjoy hiking.",
+          "vi": "Tôi thích làm bánh. Và tôi thích đi bộ đường dài."
+        },
+        {
+          "en": "And I also enjoy reading.",
+          "vi": "Và tôi cũng thích đọc sách."
+        },
+        {
+          "en": "I enjoy baking cakes. I enjoy reading books.",
+          "vi": "Tôi thích nướng bánh ngọt. Tôi thích đọc sách."
+        }
+      ],
+      "orderIndex": 118,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.18",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.18:_Those_Verbing_Verbals_Gerunds_and_Participles",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "57b91d06f2c08f68e4c04550ebe3cbcb9fcfed3749e963353ec303e8e25eef28",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết dạng động từ thêm đuôi -ing được dùng như danh từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Those Verbing Verbals Gerunds and Participles",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "1a3380f3b111c9a49b235240a8b387ec6fda54ff933977ac2c58998e65987abc"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-1959161190146212",
+    "data": {
+      "title": "Động từ nguyên mẫu và chức năng trong câu",
+      "level": "B1",
+      "summary": "Phân tích cụm động từ nguyên mẫu khi làm chủ ngữ hoặc bổ nghĩa cho danh từ.",
+      "content": "Động từ nguyên mẫu: to + động từ (to laugh, to be, to read).\nCấu trúc:\n• Làm chủ ngữ: To V + … (To quit now would be a mistake).\n• Làm tân ngữ: S + V + to V (He likes to run).\n• Bổ nghĩa danh từ: N + to V (a book to read).\n• Chỉ mục đích: S + V + to V (She came to help).\nMẹo: nếu thay to V bằng V-ing mà nghĩa không đổi (He likes to run → He likes running), đó là nguyên mẫu dùng như danh từ.\nLưu ý: nguyên mẫu không bao giờ là động từ chính của câu. Động từ khuyết thiếu (can, must, will…) không có dạng to V.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "To quit now would be a mistake.",
+          "vi": "Bỏ cuộc lúc này sẽ là một sai lầm. (to quit làm chủ ngữ)"
+        },
+        {
+          "en": "He likes to run.",
+          "vi": "Anh ấy thích chạy. (to run làm tân ngữ)"
+        },
+        {
+          "en": "I need a book to read.",
+          "vi": "Tôi cần một cuốn sách để đọc. (to read bổ nghĩa cho book)"
+        }
+      ],
+      "orderIndex": 119,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.19",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.19:_To_Boldly_Verb_Infinitives",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "bbf628f1b31209f665b83d327a27814a53b896f5af86d0fc694a24e3da543aba",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Phân tích cụm động từ nguyên mẫu khi làm chủ ngữ hoặc bổ nghĩa cho danh từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "To Boldly Verb Infinitives",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "cbd0e4ac9bf36d57c769195661ce675cd4dbb972625d769fdabad69d25e77a5b"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-2425877179468242",
+    "data": {
+      "title": "Đại từ phản thân và đại từ chỉ định",
+      "level": "A2",
+      "summary": "Dùng đại từ để nói về chính chủ thể và chỉ người, sự vật.",
+      "content": "Đại từ phản thân: đại từ nhân xưng + -self/-selves.\n• myself, yourself, himself, herself, itself, oneself.\n• ourselves, yourselves, themselves.\nCách dùng:\n• Nhấn mạnh: I’ll do the job myself! (bỏ đi câu vẫn đúng nghĩa).\n• Hành động tác động lên chính chủ ngữ: Jim hurt himself.\nĐại từ chỉ định: this, that, these, those.\n• this/these chỉ người, vật ở gần; that/those chỉ người, vật ở xa.\n• Dùng cho thứ có ngay trong ngữ cảnh: This is mine. Those are yours.\nLưu ý: không có ourself, themself hay hisself. Khi phần đầu là số nhiều thì phần sau cũng số nhiều (ourselves, themselves).\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "I’ll do the job myself!",
+          "vi": "Tôi sẽ tự mình làm việc này!"
+        },
+        {
+          "en": "All right, do it yourself.",
+          "vi": "Được rồi, bạn tự làm đi."
+        },
+        {
+          "en": "Jim hurt himself.",
+          "vi": "Jim tự làm mình bị thương."
+        },
+        {
+          "en": "June found herself in an enviable situation.",
+          "vi": "June thấy mình ở trong một hoàn cảnh đáng ghen tị."
+        }
+      ],
+      "orderIndex": 120,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.20",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.20:_Whats_That_More_Pronouns",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "f8fbc7bd5e0542c46bf38a9cf8948426ddf13cfc3a90f4e46d4ac0e461aac019",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Dùng đại từ để nói về chính chủ thể và chỉ người, sự vật.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "What’s That? More Pronouns",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "582b223177578a2190b87f27ec9ee595f47bd6c123262d80a390dd14fea6234a"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-1126557612826906",
+    "data": {
+      "title": "Chủ ngữ giả và cách sắp xếp câu",
+      "level": "B1",
+      "summary": "Nhận biết cấu trúc dùng chủ ngữ giả để đưa nội dung dài về cuối câu.",
+      "content": "Chủ ngữ giả it: đưa chủ ngữ dài về cuối câu để câu tự nhiên hơn.\nCấu trúc:\n• It + be + tính từ + to V (It is difficult to admit my mistakes).\n• It + be + tính từ + that + mệnh đề (It is true that I made mistakes).\nCách dùng:\n• Chủ ngữ thật là cụm to V hoặc mệnh đề that, đứng sau động từ.\n• Câu dùng it thường nghe tự nhiên hơn câu đặt chủ ngữ dài ở đầu.\nChủ ngữ giả there: There is/are + danh từ (There is a book on the table).\nLưu ý: it trong câu về thời tiết, thời gian (It is raining, It is five o’clock) không phải chủ ngữ giả mà là đại từ không xác định.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "To admit my mistakes is difficult. It is difficult to admit my mistakes.",
+          "vi": "Thừa nhận sai lầm của mình thật khó."
+        },
+        {
+          "en": "That I made mistakes is true. It is true that I made mistakes.",
+          "vi": "Đúng là tôi đã mắc sai lầm."
+        },
+        {
+          "en": "To trust him is difficult. It is difficult to trust him.",
+          "vi": "Tin anh ta thật khó."
+        },
+        {
+          "en": "To understand the theory requires patience. It requires patience to understand the theory.",
+          "vi": "Hiểu được lý thuyết này cần sự kiên nhẫn."
+        }
+      ],
+      "orderIndex": 121,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.21",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.21:_Many_Things_(But_no_Cabbages_or_Kings)",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "ad282f55b18e3dc3f80ed073491b90281ea0de52cab56bab71df0e92bcf23856",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết cấu trúc dùng chủ ngữ giả để đưa nội dung dài về cuối câu.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Many Things (But no Cabbages or Kings)",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "02555eb4ce9a103e1a3ac0b0b7b6796400d5e6daf485da30678a4affaae8e376"
+    }
+  },
+  {
+    "collection": "grammar_lessons",
+    "id": "-3126738140425883",
+    "data": {
+      "title": "Dấu phẩy trong thành phần chen vào",
+      "level": "A2",
+      "summary": "Đặt đủ cặp dấu phẩy để tách phần giải thích chen giữa câu.",
+      "content": "Dấu phẩy chen: cặp dấu phẩy tách phần giải thích chen giữa câu, giống một cặp ngoặc đơn.\nCấu trúc: S, phần chen, V…\n• My brother, a doctor, lives in Hanoi.\n• The car, which is a total wreck, is a Chevrolet.\nCách dùng:\n• Bỏ phần chen đi, câu vẫn đúng và đủ nghĩa.\n• Có thể thay cặp phẩy bằng cặp ngoặc đơn hoặc cặp gạch ngang.\nLưu ý: lỗi hay gặp nhất là quên dấu phẩy thứ hai. Đã mở phẩy thì phải đóng phẩy.\nNguồn: phỏng theo Steven Brehe, Brehe’s Grammar Anatomy (2019), University of North Georgia Press. Bản tiếng Việt: nhóm EngMate, giấy phép CC BY-SA 4.0.",
+      "examples": [
+        {
+          "en": "My brother, a doctor, lives in Hanoi.",
+          "vi": "Anh trai tôi, một bác sĩ, sống ở Hà Nội."
+        },
+        {
+          "en": "The car, which is a total wreck, is a Chevrolet.",
+          "vi": "Chiếc xe, giờ đã nát hoàn toàn, là một chiếc Chevrolet."
+        },
+        {
+          "en": "Our teacher, Ms. Lan, gave us extra homework.",
+          "vi": "Cô giáo của chúng tôi, cô Lan, giao thêm bài tập về nhà."
+        }
+      ],
+      "orderIndex": 122,
+      "updatedAt": null,
+      "provenance": {
+        "sourceId": "brehe:libretexts:1.22",
+        "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.22:_Keeping_Those_Little_Puncs_in_A_Brief_Review_of_Punctuation",
+        "author": "Steven Brehe",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://oer.galileo.usg.edu/english-textbooks/20/",
+        "changes": "Rewritten in Vietnamese by the EngMate team as structured lesson cards; examples translated; adapted from the selected source chapter.",
+        "sourceHash": "d71fcdd478fe2c97b6e04a0feb39aaa5ad5390ccdc2c64e0172734a182e963db",
+        "contentVersion": 1
+      },
+      "dataset": "brehe-grammar-anatomy",
+      "contentVersion": 5,
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Đặt đủ cặp dấu phẩy để tách phần giải thích chen giữa câu.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Keeping Those Little Puncs in A Brief Review of Punctuation",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "a1d249c2a54e1d4a927578a35fb29cbdf3dd347bd95ed356f6fa755d62e5b5de"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-698730031035804",
+    "data": {
+      "title": "Làm quen với ngữ pháp tiếng Anh",
+      "level": "A1",
+      "summary": "Hiểu vai trò của trật tự từ và dạng đại từ trong câu.",
+      "orderIndex": 101,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.01",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.01:_Introduction-_Grammar_What_Grammar",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Hiểu vai trò của trật tự từ và dạng đại từ trong câu.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Introduction- Grammar? What Grammar?",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "6706bb722c7f060b1abff02678d65b942abaf13eb966d73ecf9eade74540f988"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-1389976289153513",
+    "data": {
+      "title": "Chủ ngữ và vị ngữ",
+      "level": "A1",
+      "summary": "Nhận biết chủ ngữ, vị ngữ và các thành phần chính của câu.",
+      "orderIndex": 102,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.02",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.02:_Together_Forever_Subjects_and_Predicates",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết chủ ngữ, vị ngữ và các thành phần chính của câu.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Together Forever, Subjects and Predicates",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "a0a82994cde0f859a788383f56e3a3afe0bd17d71c8a0b458d56223390ee4622"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-4175336615649289",
+    "data": {
+      "title": "Thì và các dạng của động từ",
+      "level": "A2",
+      "summary": "Ôn các dạng động từ, động từ bất quy tắc và cách diễn đạt thời gian.",
+      "orderIndex": 103,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.03",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.03:_Get_Tense_Verb_Tense_Principal_Parts_and_Irregular_Verbs",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Ôn các dạng động từ, động từ bất quy tắc và cách diễn đạt thời gian.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Get Tense Verb Tense, Principal Parts, and Irregular Verbs",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "be10600c0db871034860c4784534d1c00f2e41093c23631a2758c3cad0430f93"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-2052679124253647",
+    "data": {
+      "title": "Danh từ và động từ",
+      "level": "A1",
+      "summary": "Phân biệt danh từ, động từ và vai trò của chúng trong câu.",
+      "orderIndex": 104,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.04",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.04:_The_Indispensables_Nouns_and_Verbs",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Phân biệt danh từ, động từ và vai trò của chúng trong câu.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "The Indispensables Nouns and Verbs",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "fad2ac39c558e3e32379a886982363e52300aa847c8e8b5415f5581decb1c6fc"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-1958826981997677",
+    "data": {
+      "title": "Tính từ và các dạng so sánh",
+      "level": "A1",
+      "summary": "Dùng tính từ để mô tả và so sánh người, sự vật.",
+      "orderIndex": 105,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.05",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.05:_Tall_Dark_and_Wordsome_--_Adjectives",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Dùng tính từ để mô tả và so sánh người, sự vật.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Tall, Dark, and Wordsome -- Adjectives",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "d445e79a74f85d72ad06c6c4c57375ba194411f3ae682bff3f03a149d20ac2c0"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-2608063713321280",
+    "data": {
+      "title": "Trạng từ và cách bổ nghĩa",
+      "level": "A2",
+      "summary": "Nhận biết trạng từ chỉ cách thức, thời gian, nơi chốn và mức độ.",
+      "orderIndex": 106,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.06",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.06:_Inevitably_Adverbs",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết trạng từ chỉ cách thức, thời gian, nơi chốn và mức độ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Inevitably, Adverbs",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "6dbab458ed37d4a110032507033851cf011beeef6a37bacab8bb2f4ae92269c9"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-3337517789121797",
+    "data": {
+      "title": "Giới từ và cụm giới từ",
+      "level": "A2",
+      "summary": "Xác định giới từ, tân ngữ của giới từ và chức năng của cụm giới từ.",
+      "orderIndex": 107,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.07",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.07:_Among_the_Prepositions",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Xác định giới từ, tân ngữ của giới từ và chức năng của cụm giới từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Among the Prepositions",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "d46a086871d72457fdd84f5fba9f05df270465c7c2aeff40cad405263c068ad1"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-3433874493463316",
+    "data": {
+      "title": "Đại từ nhân xưng",
+      "level": "A1",
+      "summary": "Phân biệt ngôi, số và các dạng chủ ngữ, tân ngữ, sở hữu của đại từ.",
+      "orderIndex": 108,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.08",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.08:_You_and_I_and_the_Personal_Pronouns",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Phân biệt ngôi, số và các dạng chủ ngữ, tân ngữ, sở hữu của đại từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "You and I and the Personal Pronouns",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "26de9ff4b669eba5a30921ffe8c8f9278349d25adbde0c80020ab8cd6dad6032"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-1807651504540543",
+    "data": {
+      "title": "Động từ, tân ngữ và bổ ngữ",
+      "level": "B1",
+      "summary": "Phân tích tân ngữ và các thành phần bổ sung ý nghĩa cho động từ.",
+      "orderIndex": 109,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.09",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.09:_You_Did_What_Verbs_and_Their_Complements",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Phân tích tân ngữ và các thành phần bổ sung ý nghĩa cho động từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "You Did What? Verbs and Their Complements",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "356135f5c3d697f18b3bcb26bbce1596126c9396280ce8d413f9ba9953a9a72f"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-956171213480874",
+    "data": {
+      "title": "Liên từ và cách nối thành phần câu",
+      "level": "A2",
+      "summary": "Dùng liên từ để nối từ, cụm từ và các phần vị ngữ.",
+      "orderIndex": 110,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.10",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.10:_All_Together_Now_Conjunctions_Compounds_and_Subordinate_Clauses",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Dùng liên từ để nối từ, cụm từ và các phần vị ngữ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "All Together Now Conjunctions, Compounds, and Subordinate Clauses",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "14f4bd8968b589c290b9b9995f74c481da7adc83d46d1c7b7583d179079d12b0"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-206959870549364",
+    "data": {
+      "title": "Câu đơn, câu ghép và câu phức",
+      "level": "B1",
+      "summary": "Phân biệt mệnh đề độc lập, mệnh đề phụ thuộc và các kiểu câu.",
+      "orderIndex": 111,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.11",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.11:_Sentencing_Guidelines_Building_Sentences_with_Clauses",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Phân biệt mệnh đề độc lập, mệnh đề phụ thuộc và các kiểu câu.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Sentencing Guidelines Building Sentences with Clauses",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "5d20dfa756091b102d08dc5297fb91c0f35cdc685592550c07a97ecbba501423"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-4001687141874830",
+    "data": {
+      "title": "Mệnh đề quan hệ",
+      "level": "B1",
+      "summary": "Nhận biết mệnh đề bổ nghĩa cho danh từ và cách dùng đại từ quan hệ.",
+      "orderIndex": 112,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.12",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.12:_Relative_Clauses_Which_We_Need",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết mệnh đề bổ nghĩa cho danh từ và cách dùng đại từ quan hệ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Relative Clauses, Which We Need",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "48ccaada7e51192c152b3724da15e92a5665e476a2092620bab14a29448c4a35"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-1866751447738440",
+    "data": {
+      "title": "Phân biệt các loại mệnh đề phụ thuộc",
+      "level": "B2",
+      "summary": "Phân tích chức năng của mệnh đề trạng ngữ, quan hệ và danh từ.",
+      "orderIndex": 114,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.14",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.14:_Theyre_So_Dependent_Distinguishing_Dependent_Clauses",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Phân tích chức năng của mệnh đề trạng ngữ, quan hệ và danh từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "They’re So Dependent Distinguishing Dependent Clauses",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "fd8cb7572810e1297d0ef88eacfe28c35749346be79b8fd4ae53950495e90f59"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-902698471538092",
+    "data": {
+      "title": "Câu chủ động và câu bị động",
+      "level": "B1",
+      "summary": "Nhận biết thể bị động và cấu trúc trợ động từ đi cùng quá khứ phân từ.",
+      "orderIndex": 115,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.15",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.15:_What_More_Verbs_and_Voice_Infinitives_and_Passive_Complements",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết thể bị động và cấu trúc trợ động từ đi cùng quá khứ phân từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "What, More? Verbs and Voice, Infinitives, and Passive Complements",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "e1d4836cf9582b11b37c931e6b64702303c4df2e2603e08bb26e5a509f38fd20"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-1770053837860890",
+    "data": {
+      "title": "Thán từ và cách bộc lộ cảm xúc",
+      "level": "A1",
+      "summary": "Nhận biết thán từ diễn tả ngạc nhiên, đau đớn và các phản ứng khác.",
+      "orderIndex": 117,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.17",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.17:_Zowie_Interjections_and_the_Eight_Parts_of_Speech",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết thán từ diễn tả ngạc nhiên, đau đớn và các phản ứng khác.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Zowie! Interjections and the Eight Parts of Speech",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "6775bc7d7c46e05b66ff32fb01ac1b34f63592bc2e5c0f1f75c4f57decfc8c57"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-634339497262230",
+    "data": {
+      "title": "Danh động từ và chức năng trong câu",
+      "level": "A2",
+      "summary": "Nhận biết dạng động từ thêm đuôi -ing được dùng như danh từ.",
+      "orderIndex": 118,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.18",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.18:_Those_Verbing_Verbals_Gerunds_and_Participles",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết dạng động từ thêm đuôi -ing được dùng như danh từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Those Verbing Verbals Gerunds and Participles",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "a5d7f73281016916290399bb5503537c07c7ad29f8ae5eeb3727c0bf39684afe"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-1959161190146212",
+    "data": {
+      "title": "Động từ nguyên mẫu và chức năng trong câu",
+      "level": "B1",
+      "summary": "Phân tích cụm động từ nguyên mẫu khi làm chủ ngữ hoặc bổ nghĩa cho danh từ.",
+      "orderIndex": 119,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.19",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.19:_To_Boldly_Verb_Infinitives",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Phân tích cụm động từ nguyên mẫu khi làm chủ ngữ hoặc bổ nghĩa cho danh từ.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "To Boldly Verb Infinitives",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "a53ef7cadc20458bac22e90b5bece75fede3e705419853bceba536850ea9ba20"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-2425877179468242",
+    "data": {
+      "title": "Đại từ phản thân và đại từ chỉ định",
+      "level": "A2",
+      "summary": "Dùng đại từ để nói về chính chủ thể và chỉ người, sự vật.",
+      "orderIndex": 120,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.20",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.20:_Whats_That_More_Pronouns",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Dùng đại từ để nói về chính chủ thể và chỉ người, sự vật.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "What’s That? More Pronouns",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "d969095eb00bb1864dc5197ee1ca674b943e2167ee640669e412032c024d5576"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-1126557612826906",
+    "data": {
+      "title": "Chủ ngữ giả và cách sắp xếp câu",
+      "level": "B1",
+      "summary": "Nhận biết cấu trúc dùng chủ ngữ giả để đưa nội dung dài về cuối câu.",
+      "orderIndex": 121,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.21",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.21:_Many_Things_(But_no_Cabbages_or_Kings)",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Nhận biết cấu trúc dùng chủ ngữ giả để đưa nội dung dài về cuối câu.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Many Things (But no Cabbages or Kings)",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "bdd333296b5625ba432291be62b598150a1ec74a2b775ae08f4b9c1ed58a0977"
+    }
+  },
+  {
+    "collection": "grammar_catalog",
+    "id": "-3126738140425883",
+    "data": {
+      "title": "Dấu phẩy trong thành phần chen vào",
+      "level": "A2",
+      "summary": "Đặt đủ cặp dấu phẩy để tách phần giải thích chen giữa câu.",
+      "orderIndex": 122,
+      "contentVersion": 5,
+      "dataset": "brehe-grammar-anatomy",
+      "sourceId": "brehe:libretexts:1.22",
+      "source": "https://human.libretexts.org/Bookshelves/Composition/Grammar/Grammar_Anatomy_(Brehe)/01:_Chapters/1.22:_Keeping_Those_Little_Puncs_in_A_Brief_Review_of_Punctuation",
+      "author": "Steven Brehe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "practiceDataset": "engmate-brehe-practice-v1",
+      "levelAssignment": {
+        "kind": "EngMate editorial estimate",
+        "basis": "Đặt đủ cặp dấu phẩy để tách phần giải thích chen giữa câu.",
+        "references": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2",
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2",
+          "https://www.teachingenglish.org.uk/sites/teacheng/files/pub-british-council-eaquals-core-inventoryv2.pdf"
+        ],
+        "note": "Estimated from the selected lesson content and prerequisite complexity; not a CEFR label supplied by Brehe or an external certification."
+      },
+      "originalTitle": "Keeping Those Little Puncs in A Brief Review of Punctuation",
+      "practiceExpansion": "engmate-brehe-practice-expanded-v1",
+      "vietnameseBodies": "engmate-brehe-vietnamese-bodies-v1",
+      "contentHash": "9527faf0cbf5ccba988c0932ce9a5e31d1753bc11d40777729eda62effa3921e"
+    }
+  }
+]
