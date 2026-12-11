@@ -74,7 +74,7 @@ internal fun SearchContent(search: SearchState, recent: List<String>, onQueryCha
                 }
                 // Not saved yet: the meaning is fetched when the word is opened.
                 items(search.suggestions, key = { "s:$it" }) { word ->
-                    ListRow(word, supporting = "Xem nghĩa", headlineLines = 1, onClick = { onOpen(word) })
+                    ListRow(word, headlineLines = 1, onClick = { onOpen(word) })
                     HorizontalDivider(Modifier.padding(horizontal = screenPadding), color = MaterialTheme.colorScheme.outlineVariant)
                 }
             }
