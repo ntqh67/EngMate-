@@ -2,7 +2,10 @@ package com.engmate.app.feature.grammar
 
 import com.engmate.app.feature.grammar.presentation.lesson.LessonBlock
 import com.engmate.app.feature.grammar.presentation.lesson.LessonContent
+import com.google.gson.JsonParser
+import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LessonContentTest {
@@ -40,5 +43,18 @@ class LessonContentTest {
         // A list in brackets is part of the name, not an English title.
         assertEquals("Động từ to be (am, is, are)" to null, LessonContent.splitTitle("Động từ to be (am, is, are)"))
         assertEquals(1, LessonContent.readingMinutes("ngắn"))
+    }
+
+    @Test fun `every rewritten Vietnamese lesson renders as cards, never plain text`() {
+        val file = File("../docs/grammar/vietnamese-lesson-bodies-firestore.json")
+        val lessons = JsonParser.parseString(file.readText(Charsets.UTF_8)).asJsonArray.map { it.asJsonObject }
+            .filter { it["collection"].asString == "grammar_lessons" }
+        assertEquals(20, lessons.size)
+        lessons.forEach { doc ->
+            val blocks = LessonContent.parse(doc["data"].asJsonObject["content"].asString)
+            val title = doc["data"].asJsonObject["title"].asString
+            assertTrue(title, blocks.none { it is LessonBlock.Paragraph })
+            assertTrue(title, blocks.size >= 4)
+        }
     }
 }
