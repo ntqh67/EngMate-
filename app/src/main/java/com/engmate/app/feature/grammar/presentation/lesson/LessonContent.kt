@@ -28,6 +28,7 @@ object LessonContent {
             t.startsWith("cấu trúc") -> "formula"
             t.startsWith("dấu hiệu") -> "markers"
             t.startsWith("lưu ý") || t.startsWith("mẹo") || t.startsWith("quy tắc") -> "note"
+            t == "nguồn" -> "source"
             else -> "points"
         }
     }
@@ -45,6 +46,7 @@ object LessonContent {
         fun flushSection() {
             val t = title ?: return
             val l = lead?.takeIf { it.isNotBlank() }
+            if (kind(t) == "source") { title = null; lead = null; items.clear(); return }
             blocks += when (kind(t)) {
                 "formula" -> LessonBlock.Formula((listOfNotNull(l) + items).map { line ->
                     val label = formLabels.firstOrNull { line.startsWith("$it:") }
@@ -76,6 +78,10 @@ object LessonContent {
         flushSection(); flushLoose()
         return blocks
     }
+
+    /** The "Nguồn: …" credit line, shown as a footnote instead of a card; null when the lesson has none. */
+    fun source(content: String): String? = content.lines().map { it.trim() }
+        .firstOrNull { it.startsWith("Nguồn:") }?.removePrefix("Nguồn:")?.trim()?.takeIf { it.isNotEmpty() }
 
     /** Minutes to read: 150 words per minute, at least 1. */
     fun readingMinutes(content: String): Int = content.split(Regex("\\s+")).count { it.isNotBlank() } / 150 + 1
