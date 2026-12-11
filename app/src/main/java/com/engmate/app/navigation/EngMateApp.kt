@@ -96,7 +96,7 @@ enum class MainTab(val label: String, @DrawableRes val icon: Int) {
         WordDetailScreen(viewModel(), openWord!!, onBack = { openWord = null }, onPronunciationScored = actions::pronunciationScored)
     } else if (searching) {
         BackHandler { searching = false }
-        SearchScreen(viewModel(), onBack = { searching = false }, onOpenWord = { openWord = it.word })
+        SearchScreen(viewModel(), onBack = { searching = false }, onOpenWord = { openWord = it })
     } else if (studyHandbook != null) {
         BackHandler { studyHandbook = null }
         FlashcardScreen(viewModel(), studyHandbook!!, onClose = { studyHandbook = null }, onFindWords = { studyHandbook = null; searching = true })

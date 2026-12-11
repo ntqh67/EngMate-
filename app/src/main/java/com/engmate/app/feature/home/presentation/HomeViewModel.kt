@@ -9,8 +9,10 @@ import com.engmate.app.feature.profile.domain.ProfileRepository
 import com.engmate.app.feature.profile.domain.UserProfile
 import com.engmate.app.feature.quiz.domain.AttemptSummary
 import com.engmate.app.feature.quiz.domain.QuizAttemptRepository
+import com.engmate.app.feature.dictionary.data.WordList
+import com.engmate.app.feature.dictionary.data.WordListSource
 import com.engmate.app.feature.dictionary.domain.DictionaryRepository
-import com.engmate.app.feature.dictionary.domain.LookupResult
+import com.engmate.app.feature.dictionary.domain.SpellSuggester
 import com.engmate.app.feature.vocabulary.domain.Word
 import com.engmate.app.feature.vocabulary.domain.WordKey
 import com.engmate.app.feature.vocabulary.domain.WordRepository
@@ -103,30 +105,48 @@ internal fun buildHomeState(
 internal fun recentAfterOpen(recent: List<String>, word: String): List<String> =
     (listOf(word) + recent.filterNot { it.equals(word, ignoreCase = true) }).take(8)
 
-/** [notice] explains an empty or partial result: not found, offline, or a failed lookup. */
-data class SearchState(val query: String = "", val results: List<Word> = emptyList(), val searching: Boolean = false, val notice: String? = null)
+/**
+ * [results]: saved words, shown with their meaning. [suggestions]: words from the bundled list, opened (and fetched) on tap.
+ * [didYouMean]: spelling fixes when nothing matches. [notice] explains an empty result.
+ */
+data class SearchState(
+    val query: String = "",
+    val results: List<Word> = emptyList(),
+    val searching: Boolean = false,
+    val notice: String? = null,
+    val suggestions: List<String> = emptyList(),
+    val didYouMean: List<String> = emptyList(),
+) {
+    /** What the keyboard's search key opens: the first thing shown. */
+    val first: String? get() = results.firstOrNull()?.word ?: suggestions.firstOrNull() ?: didYouMean.firstOrNull()
+}
 
 /**
- * Local matches first; when the exact word is not on the device, ask the dictionary and put the hit on top.
- * The hit is not saved here (lookup without save); the word detail screen saves it when the learner opens it.
- * A word the dictionary does not know is not shown.
+ * Typing never calls dictionaryapi.dev: saved words and the bundled word list answer instantly,
+ * and the phone's spell checker (then the word list) suggests fixes when nothing matches.
+ * A word is fetched only when the learner opens it (word detail saves it).
  */
-internal fun searchFlow(q: String, words: WordRepository, dictionary: DictionaryRepository): Flow<SearchState> = flow {
+internal fun searchFlow(q: String, words: WordRepository, wordList: suspend () -> WordList?, spell: SpellSuggester): Flow<SearchState> = flow {
     val key = WordKey.of(q)
     if (key.isEmpty()) { emit(SearchState(q)); return@flow }
     val local = runCatching { words.search(key) }.getOrDefault(emptyList())
-    if (local.any { it.word == key } || !DictionaryRepository.canLookup(key)) {
-        emit(SearchState(q, local, notice = if (local.isEmpty()) "Không tìm thấy “$key”." else null)); return@flow
+    val list = runCatching { wordList() }.getOrNull()
+    val saved = local.map { it.word }.toSet()
+    var suggestions = list?.startingWith(key, MAX_SUGGESTIONS + saved.size).orEmpty().filter { it !in saved }.take(MAX_SUGGESTIONS)
+    // Phrases ("look up") are not in a single-word list: offer the typed text itself.
+    if (' ' in key && key !in saved && DictionaryRepository.canLookup(key)) suggestions = listOf(key) + suggestions
+    if (local.isNotEmpty() || suggestions.isNotEmpty() || !DictionaryRepository.canLookup(key)) {
+        emit(SearchState(q, local, suggestions = suggestions,
+            notice = if (local.isEmpty() && suggestions.isEmpty()) "Không tìm thấy “$key”." else null))
+        return@flow
     }
-    emit(SearchState(q, local, searching = true))
-    emit(when (val result = dictionary.lookup(key)) {
-        // Matched by text: an unsaved hit has no database id yet.
-        is LookupResult.Found -> SearchState(q, listOf(result.word) + local.filter { it.word != result.word.word })
-        LookupResult.NotFound -> SearchState(q, local, notice = if (local.isEmpty()) "Không tìm thấy “$key”." else null)
-        LookupResult.Offline -> SearchState(q, local, notice = "Không có kết nối Internet. Đang hiện từ đã lưu trong máy.")
-        LookupResult.Failed -> SearchState(q, local, notice = "Không tra được từ điển trực tuyến. Hãy thử lại.")
-    })
+    emit(SearchState(q, searching = true))
+    val fixes = (spell.suggest(key) + list?.closeTo(key, MAX_SUGGESTIONS).orEmpty())
+        .map(WordKey::of).filter { it != key && DictionaryRepository.canLookup(it) }.distinct().take(MAX_SUGGESTIONS)
+    emit(SearchState(q, didYouMean = fixes, notice = if (fixes.isEmpty()) "Không tìm thấy “$key”." else null))
 }
+
+private const val MAX_SUGGESTIONS = 6
 
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
 @HiltViewModel
@@ -136,7 +156,8 @@ class HomeViewModel @Inject constructor(
     attempts: QuizAttemptRepository,
     grammar: GrammarRepository,
     private val words: WordRepository,
-    private val dictionary: DictionaryRepository,
+    private val wordList: WordListSource,
+    private val spell: SpellSuggester,
     study: StudyDao,
     reviews: ReviewRepository,
     clock: Clock,
@@ -160,8 +181,8 @@ class HomeViewModel @Inject constructor(
 
     private val query = MutableStateFlow("")
 
-    // 400 ms debounce: one API call per pause in typing, not per keystroke.
-    val search: StateFlow<SearchState> = query.debounce(400).flatMapLatest { q -> searchFlow(q, words, dictionary) }
+    // Short debounce: lookups are local; it only spares the spell checker a call per keystroke.
+    val search: StateFlow<SearchState> = query.debounce(200).flatMapLatest { q -> searchFlow(q, words, wordList::get, spell) }
         .combine(query) { found, typed ->
         // Typing shows "searching" until the debounced result for the same text arrives.
         if (found.query == typed) found else found.copy(query = typed, searching = typed.isNotBlank())
@@ -174,8 +195,8 @@ class HomeViewModel @Inject constructor(
     val recentSearches: StateFlow<List<String>> = _recent.asStateFlow()
 
     /** Remembers [word] as a recent search and opens it; the word detail screen saves an API hit on the device. */
-    fun open(word: Word, onReady: (Word) -> Unit) {
-        _recent.update { recentAfterOpen(it, word.word) }
+    fun open(word: String, onReady: (String) -> Unit) {
+        _recent.update { recentAfterOpen(it, word) }
         onReady(word)
     }
 }
