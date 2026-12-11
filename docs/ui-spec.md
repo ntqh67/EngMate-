@@ -472,6 +472,26 @@ Tab Hồ sơ                            Sửa hồ sơ (màn riêng)
 - Chưa có bài tập → ẩn khối độ chính xác.
 - **Trường thêm vào `ProgressState`:** `goalMinutes`, `range`, `days` (danh sách theo khoảng), `activeDays7`, `quizCount` (test).
 
+### 10.1 Bảng xếp hạng tuần (Huân) — SRS FR16, UC07
+
+Mở từ Hồ sơ (dòng "Bảng xếp hạng tuần" ngay dưới thẻ hồ sơ).
+
+```
+│ [←] Bảng xếp hạng tuần             │
+│ ┌ Tuần 7/12 – 13/12 ─────────────┐ │ ← HeroCard
+│ │ Hạng 4                         │ │
+│ │ 150 XP tuần này                │ │
+│ └────────────────────────────────┘ │
+│ Top 5 tuần này                     │
+│ (1) Minh Anh             ⚡320 XP  │ ← hạng 1–3 nền accent
+│ (4) Eastern (bạn)        ⚡150 XP  │ ← dòng của mình nền primaryContainer
+```
+
+- Tuần từ thứ Hai đến Chủ nhật (ISO), id `2026-W50`. XP tuần = tổng `daily_study_stat.xp_earned` trong tuần.
+- Firestore `leaderboard/{tuần}/entries/{uid}` {name, xp, updatedAt}; mỗi máy chỉ ghi dòng của mình (Rules kiểm tra uid).
+- Bằng XP thì cùng hạng (1, 2, 2, 4); người 0 XP không hiện, trừ chính mình. Tối đa 50 người; thấp hơn thì "Ngoài top 50".
+- Chưa có XP: hero thêm câu nhắc + `[Học ngay]`. **Tải:** skeleton. **Lỗi/mất mạng:** `ErrorState` + `[Thử lại]`.
+
 ## 11. Cài đặt (Huân + Đông)
 
 ```

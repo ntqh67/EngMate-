@@ -55,6 +55,7 @@ class FirestoreContentSync @Inject constructor(
     private val seeder: ContentSeeder,
     private val topics: VocabularyDao,
     private val retired: RetiredTopicTitles,
+    private val leaderboard: FirestoreLeaderboard,
 ) : ContentSync {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val started = AtomicBoolean(false)
@@ -63,6 +64,7 @@ class FirestoreContentSync @Inject constructor(
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun start() {
         userData.start()
+        leaderboard.start()
         scope.launch { runCatching { seeder.seedRoom() }.onFailure { Log.w(FirestoreContent.TAG, "Seeding lessons failed", it) } }
         val lessonsRef = remote.catalog()?.whereEqualTo("published", true) ?: return
         val topicsRef = remote.topics() ?: return

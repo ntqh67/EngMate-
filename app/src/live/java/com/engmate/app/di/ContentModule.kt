@@ -20,6 +20,7 @@ abstract class ContentModule {
     @Binds @Singleton abstract fun grammar(implementation: SyncedGrammarRepository): GrammarRepository
     @Binds @Singleton abstract fun questions(implementation: SyncedQuestionRepository): QuestionRepository
     @Binds @Singleton abstract fun adminTopics(implementation: com.engmate.app.sync.SyncedAdminTopicRepository): com.engmate.app.feature.admin.domain.AdminTopicRepository
+    @Binds @Singleton abstract fun leaderboard(implementation: com.engmate.app.sync.FirestoreLeaderboard): com.engmate.app.feature.progress.domain.LeaderboardRepository
     @Binds @Singleton abstract fun sync(implementation: FirestoreContentSync): ContentSync
     @Binds @Singleton abstract fun refresher(implementation: UserDataSync): SyncRefresher
     @Binds @Singleton abstract fun handbookGuard(implementation: UserDataSync): HandbookGuard

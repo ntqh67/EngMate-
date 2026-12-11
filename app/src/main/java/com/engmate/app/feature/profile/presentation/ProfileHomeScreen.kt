@@ -8,6 +8,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -30,6 +31,7 @@ fun ProfileHomeScreen(
     onReviewDue: () -> Unit,
     refreshing: Boolean = false,
     onRefresh: () -> Unit = {},
+    onLeaderboard: (() -> Unit)? = null,
 ) {
     val p by profile.state.collectAsStateWithLifecycle()
     val s by progress.state.collectAsStateWithLifecycle()
@@ -55,6 +57,13 @@ fun ProfileHomeScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
                 user?.let { LevelChip(it.englishLevel) }
                 user?.let { Text("Mục tiêu ${it.dailyGoalMinutes}'/ngày", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
+        }
+        onLeaderboard?.let {
+            SurfaceGroup {
+                ListRow("Bảng xếp hạng tuần", supporting = "So XP tuần này với những người học khác", onClick = it, headlineLines = 1,
+                    leading = { Icon(painterResource(R.drawable.ic_trophy), null, tint = MaterialTheme.colorScheme.primary) },
+                    trailing = { RowChevron() })
             }
         }
         SectionHeader("Tiến độ")

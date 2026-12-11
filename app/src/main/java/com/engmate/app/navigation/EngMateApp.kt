@@ -38,6 +38,7 @@ import com.engmate.app.feature.progress.presentation.*
 import com.engmate.app.feature.quiz.domain.QuizSource
 import com.engmate.app.feature.quiz.presentation.topics.TopicQuizzesScreen
 import com.engmate.app.feature.admin.presentation.AdminScreen
+import com.engmate.app.feature.progress.presentation.LeaderboardScreen
 
 /** Bottom bar, in design order. */
 enum class MainTab(val label: String, @DrawableRes val icon: Int) {
@@ -64,6 +65,7 @@ enum class MainTab(val label: String, @DrawableRes val icon: Int) {
     var settingsOpen by rememberSaveable(user?.uid) { mutableStateOf(false) }
     var editProfile by rememberSaveable(user?.uid) { mutableStateOf(false) }
     var adminOpen by rememberSaveable(user?.uid) { mutableStateOf(false) }
+    var leaderboardOpen by rememberSaveable(user?.uid) { mutableStateOf(false) }
     // Đông's quiz, result, placement and reminder pages (see QuizRoutes.kt).
     var quizRouteKey by rememberSaveable(user?.uid) { mutableStateOf<String?>(null) }
     val quizRoute = QuizRoute.decode(quizRouteKey)
@@ -119,6 +121,9 @@ enum class MainTab(val label: String, @DrawableRes val icon: Int) {
             if (wasEditing && !profileState.editing && !profileState.busy) editProfile = false
             wasEditing = profileState.editing || (wasEditing && profileState.busy)
         }
+    } else if (leaderboardOpen && user != null) {
+        BackHandler { leaderboardOpen = false }
+        LeaderboardScreen(viewModel(), onBack = { leaderboardOpen = false }, onStudy = { leaderboardOpen = false; learnSection = 0; tab = MainTab.LEARN })
     } else if (adminOpen && user?.isAdmin == true) {
         BackHandler { adminOpen = false }
         AdminScreen(viewModel(), onBack = { adminOpen = false })
@@ -191,7 +196,7 @@ enum class MainTab(val label: String, @DrawableRes val icon: Int) {
                             refreshing = syncing, onRefresh = sync::refresh)
                         MainTab.PROFILE -> if (user == null) LoginPrompt("Hồ sơ và tiến độ học", onLogin = { showAuth = true }, icon = R.drawable.ic_chart) else ProfileHomeScreen(profile, progress, onEdit = { editProfile = true }, onSettings = { settingsOpen = true },
                             onStudy = { learnSection = 0; tab = MainTab.LEARN }, onReviewDue = { studyDue = true },
-                            refreshing = syncing, onRefresh = sync::refresh)
+                            refreshing = syncing, onRefresh = sync::refresh, onLeaderboard = { leaderboardOpen = true })
                     }
                 }
             }
