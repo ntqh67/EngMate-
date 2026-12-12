@@ -74,7 +74,7 @@ class VocabularyScreensOnDeviceTest {
     @After fun close() { db.close() }
 
     private fun waitFor(what: () -> Boolean) = compose.waitUntil(5_000) { what() }
-    // shortcut: fixed pause so a person can follow each step; drop it for CI.
+    // Fixed pause so a person can follow each step; drop it for CI.
     private fun pause() = Thread.sleep(800)
     private fun waitForText(text: String) = waitFor { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
     private fun dailyHandbook() = runBlocking { handbooks.create("alice", "Daily").also { h -> listOf("nuance", "hello", "bank").forEach { handbooks.addWord("alice", h, it) } } }

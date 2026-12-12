@@ -43,7 +43,7 @@ class RoomHandbookRepository @Inject constructor(
         return dao.observeCollectionIdsWithWord(uid, WordKey.of(word)).map { it.toSet() }
     }
 
-    // shortcut: uniqueness is checked here, not by a DB index (none on main yet); a v4 unique (user_id, title) would close the race.
+    // Uniqueness is checked here, not by a DB index (none on main yet); a v4 unique (user_id, title) would close the race.
     private suspend fun validTitle(uid: String, title: String, exceptId: Long = 0): String {
         val taken = dao.collectionsOf(uid).filter { it.id != exceptId }.map { it.title }
         NotebookRules.titleError(title, taken)?.let { throw InvalidHandbook(it) }

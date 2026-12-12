@@ -36,13 +36,13 @@ class RoomReviewRepository @Inject constructor(
         }
     }
 
-    // shortcut: "now" is read once when collection starts (FlashcardDao.observeDue contract); screens re-subscribe per session.
+    // "now" is read once when collection starts (FlashcardDao.observeDue contract); screens re-subscribe per session.
     override fun observeDueCount(uid: String): Flow<Int> {
         session.requireOwner(uid)
         return dueIds(uid).map { it.size }
     }
 
-    // shortcut: the new-word cap counts per list, not words started today; track first-review dates if the daily limit must be exact.
+    // The new-word cap counts per list, not words started today; track first-review dates if the daily limit must be exact.
     /** Due reviews first, then up to [Sm2.NEW_PER_DAY] never-reviewed handbook words, as in the BlackBerry app. */
     private fun dueIds(uid: String): Flow<List<Long>> =
         combine(dao.observeDue(uid, clock.millis()), dao.observeNewWordIds(uid)) { due, new -> due.map { it.wordId } + new.take(Sm2.NEW_PER_DAY) }
