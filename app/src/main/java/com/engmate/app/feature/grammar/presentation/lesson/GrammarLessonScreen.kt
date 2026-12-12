@@ -99,6 +99,9 @@ private fun LessonBody(lesson: GrammarLesson, modifier: Modifier) {
                 }
             }
         }
+        LessonContent.source(lesson.content)?.let {
+            Text("Nguồn: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 
